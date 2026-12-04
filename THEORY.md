@@ -187,6 +187,19 @@ condition rather than imposed.  The slice 'slows down' where gravity
 wins: time stops first, geometry follows.  **[std mechanism, new toy
 implementation, v24]**
 
+**T20 — The golden ratio is a real quantum dimension.**  Fibonacci
+anyons (`tau x tau = 1 + tau`) have fusion matrix `N_tau =
+[[0,1],[1,1]]` — the SAME matrix as the v21 golden-mean shift and the
+v3 coupling ladder.  Verified: fusion-space dims are `F_{n-1}`/`F_n`
+exactly; topological entropy per anyon -> **ln phi = 0.4812** (third
+appearance of the constant); `d_tau = phi`; F-symbol entries are
+`1/phi, 1/sqrt(phi)`; R-symbols are pentagon phases
+`e^{+-4pi i/5, 3pi i/5}`.  Braid orbit on the qubit space is dense
+(max gap 0.0004) because the eigenphase ratio is irrational — the
+v2 'most irrational => never closes' property is literally what makes
+Fibonacci braiding UNIVERSAL for quantum computation (candidate
+platform: nu = 12/5 FQH).  **[std anyon theory, new synthesis]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)

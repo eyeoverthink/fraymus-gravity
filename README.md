@@ -47,6 +47,7 @@ calibrated relativity → horizon → entropy audit → quantum boundary.
 | v22 | dynamical fiber: `Ψ` on base×S¹ with golden potential `Σφ⁻ⁿcos(Fₙw)` — **100% of excited-mode power lands on Fibonacci k**; ladder emerges, steepened by KK mass `1/k²` |
 | v23 | **3+1 ADM**: nonlinear Hamiltonian constraint `∇²u = −e^{2u}(8πρ+K²/4−Λ)` (exact in 2+1D); Λ self-determined by closed universe; K executes real Riccati blow-up → trapped-region freeze |
 | v24 | collapse of the lapse: 1+log-type slicing `α_t = α²K` → α dips to 0.03 at collapse sites, freezing them dynamically — the internal frozen-star mechanism |
+| v25 | Fibonacci anyons: `τ×τ = 1+τ` makes `N_τ` = the v21 transfer matrix; fusion dims `= Fₙ`, `d_τ = φ`, topological entropy `ln φ`; golden F-symbols + pentagon R-phases; braid orbit dense → universal gates |
 
 ## Headline numbers
 
