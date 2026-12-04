@@ -44,6 +44,12 @@ v8  Relativity suite:
         C) Deep well ray capture: 0/40 bound — a smooth conformal bump
            scatters hard (temporary photon-sphere orbits) but forms NO
            event horizon; capture needs g00 → 0 or dissipation.
+v9  Horizon formation: separate lapse g00 = -(1-2u). Where u>0.5 the
+        lapse goes negative -> a true horizon at r_h~0.53. Light follows
+        n = e^u/sqrt(f) -> n diverges at the horizon: rays freeze
+        (frozen-star picture). 43/44 rays captured, b_crit/r_h = 14.8
+        vs Schwarzschild's 2.6 — real capture, overcaptured coefficient
+        (the toy's lapse/spatial factors aren't Schwarzschild-consistent).
 ```
 
 ## Key results
