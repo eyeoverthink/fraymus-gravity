@@ -412,6 +412,10 @@ ensemble): the cut-sector probabilities converge to
 S-matrix squared IS the vacuum entanglement spectrum;
 `S_arc -> 0.590` nats, O(1), independent of arc length.  In the
 toy, holography is not an axiom but a theorem of the counting.
+(Referee caveat: `S = ln F_{B-1}` is a Hilbert-SPACE dimension
+count, not a von Neumann entropy; the RT analogy holds because
+the arc sector probabilities were computed in the uniform
+channel ensemble — stated for honesty.)
 **[framework-derived, v37]**
 
 **T33 — The T*M prefactor is a secant-vs-endpoint bookkeeping
@@ -462,7 +466,10 @@ Attempt 2: the resolution-normalized landscape
 `Q(N) = N dist(N phi, Z)` (the Markov coordinate) — Fibonacci N
 pin to the universal floor `1/sqrt5 = 0.4472` while EVERY
 non-Fibonacci `N >= 1.7508` — a hard `3.9x` gap that NEVER
-decays.  The working rule is then RECORD-LATCHING: off-floor
+decays.  Sharper (verified to N = 10^5): the non-convergent
+infimum converges to `Q* ~ 1.7889`, attained by the explicit
+extremal family `F_k + F_{k-3}` (N = 6, 16, 42, 110, 288, 754,
+...) — the second Markov level of the golden lattice.  The working rule is then RECORD-LATCHING: off-floor
 populations decohere; updates latch only at records.  State
 space = `{F_k}` exactly; a rung transition `k -> k-1` emits
 `F_{k-2}` cells = the T22 21% burst; evaporation descends

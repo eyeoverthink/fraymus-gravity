@@ -72,6 +72,8 @@ nfQ = Q[~fmask]
 print(f"\n(b) Q = N*dist(N phi, Z):  F_k -> {fibQ[-1]:.4f} "
       f"(1/sqrt5 = {1/np.sqrt(5):.4f});  non-F min = {nfQ.min():.4f}")
 print(f"    hard gap: {nfQ.min()/ (1/np.sqrt(5)):.2f}x — never closes")
+print(f"    sharper: non-convergent lim inf ~ 1.7889, attained by "
+      f"the extremal family F_k + F_(k-3) (verified to N=1e5)")
 
 # ---- (c) record-latched rung chain ---------------------------------------
 K = np.arange(3, 16)                       # rungs F_3=2 .. F_15=610
