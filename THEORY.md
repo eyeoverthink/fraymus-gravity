@@ -218,6 +218,22 @@ microscopic quantum of area).  The Fibonacci staircase of v19
 now reads as Fibonacci ANYON POPULATION jumps.
 **[framework-derived, v26]**
 
+**T22 — Golden thermodynamics: mass ladder, burst evaporation,
+emergent T ~ 1/M.**  N = F_k cells quantize the mass spectrum:
+`M_k = sqrt(F_k ln phi / 4pi)`, `M_{k+1}/M_k -> sqrt(phi)` (measured
+1.272020).  Evaporation descends the ladder in discrete bursts, each
+radiating fraction `1 - 1/sqrt(phi) = 0.213849` of remaining mass
+(~21% quanta), successive burst energies in ratio `1/sqrt(phi)`.
+Per-burst temperature `T_k = dM_k/dS_k` (with `dS_k = F_{k-2} ln phi`)
+satisfies `T*M -> phi^2(1-phi^{-1/2})/(4pi) = 0.0446 = 1.12 x` the
+Hawking product `1/(8pi)` — **T ~ 1/M EMERGES from combinatorics**,
+not input.  Log-correction audit: `ln F_n = n ln phi - ln sqrt5 +
+ln(1 - (-1)^n phi^{-2n})` — the residual is exponential (phi^{-2n},
+measured to the float64 floor) with ALTERNATING sign (Lucas parity),
+so the coefficient of `ln A` is ZERO vs the `-3/2` of LQG/Cardy
+counting — a falsifiable difference from standard microstate counts.
+**[framework-derived, v27]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)

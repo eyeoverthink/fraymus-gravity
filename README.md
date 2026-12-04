@@ -49,6 +49,7 @@ calibrated relativity → horizon → entropy audit → quantum boundary.
 | v24 | collapse of the lapse: 1+log-type slicing `α_t = α²K` → α dips to 0.03 at collapse sites, freezing them dynamically — the internal frozen-star mechanism |
 | v25 | Fibonacci anyons: `τ×τ = 1+τ` makes `N_τ` = the v21 transfer matrix; fusion dims `= Fₙ`, `d_τ = φ`, topological entropy `ln φ`; golden F-symbols + pentagon R-phases; braid orbit dense → universal gates |
 | v26 | Golden TEE correction: τ-anyon per cell → `S = ln F_{N−1} = N·lnφ − ln√5` (measured −0.808 vs −0.8047); Fibonacci TEE `−ln D = −0.643`, `D=√(φ+2)`; predicts `S = A/4 − γ_φ` and cell area `4 ln φ = 1.925 l_p²` |
+| v27 | Golden thermodynamics: mass ladder `M_k = √(F_k·lnφ/4π)`, ratio → `√φ`; evaporation in bursts of `21.4%` of mass (`1−1/√φ`); burst temperature recovers `T·M → 0.045 = 1.12×` Hawking — `T~1/M` emerges; **zero `ln A` correction** vs LQG's `−3/2` |
 
 ## Headline numbers
 
