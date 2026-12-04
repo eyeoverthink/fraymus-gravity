@@ -104,6 +104,14 @@ v16 The Tsirelson bound — why everything settles at 2*sqrt(2).  CHSH
         commutators.  2-sqrt(2) = maximal incompatibility consistent
         with unit-vector structure.  Same theorem as v15: a 1-D fiber
         is a classical hidden variable — quantum needs the dimension up.
+v17 The Hopf promotion: fiber goes complex.  Spinor field chi on the
+        Hopf bundle S^3 -> S^2 (every qubit state IS this bundle; the
+        fiber is phase w).  Sampled overlap |<a|b>|^2 = cos^2(d/2)
+        (Malus law verified) -> E = -cos d -> CHSH reaches 2.825 vs
+        bound 2.828.  Entropy consequence: a fiber over a 2-D base
+        CAN tile area — S ~ A/4 is no longer obstructed.  The v14-v16
+        wall was dimensionality: real 1-D fiber = classical hidden
+        variable; complex fiber over S^2 = qubit geometry.
 ```
 
 ## Key results
