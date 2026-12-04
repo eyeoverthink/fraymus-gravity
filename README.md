@@ -50,6 +50,10 @@ v9  Horizon formation: separate lapse g00 = -(1-2u). Where u>0.5 the
         (frozen-star picture). 43/44 rays captured, b_crit/r_h = 14.8
         vs Schwarzschild's 2.6 — real capture, overcaptured coefficient
         (the toy's lapse/spatial factors aren't Schwarzschild-consistent).
+v10 Accretion disk: 400 particles on calibrated Keplerian orbits with
+        weak dissipation inspiral into the hole; swallowed particles
+        pile into a frozen shell just outside r_h — the 'frozen infall'
+        view. Cumulative accretion ~ linear to 100%.
 ```
 
 ## Key results
