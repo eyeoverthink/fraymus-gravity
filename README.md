@@ -4,6 +4,10 @@ Golden-ratio (φ) harmonic field models for toy quantum-gravity experiments —
 from a 5D "harmonic correction" function to a self-consistent
 matter↔geometry simulation loop.
 
+See `THEORY.md` for the formal write-up: axioms, twelve numbered theorems
+with their verification status, the standard-vs-novel ledger, and open
+problems.
+
 The central idea: the golden ratio plays three distinct roles, and the
 model explores each:
 

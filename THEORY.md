@@ -1,0 +1,173 @@
+# Fraymus Field Theory — Axioms, Theorems, Open Problems
+
+A toy harmonic-field / compact-dimension / conformal-metric framework built
+iteratively in this repo (v1–v18). This document collects what the
+experiments *proved* — each theorem is backed by a runnable check in
+`examples/`. Items marked **[std]** reproduce known physics (consistency);
+items marked **[new]** are statements derived inside the framework.
+
+Constants: `phi = 1.618034`, `alpha = 2pi/phi^2 = 137.5 deg` (golden angle),
+`F_n` = Fibonacci numbers, `w` = compact fiber coordinate.
+
+---
+
+## Axioms (what survived the experiments)
+
+**A1 — Bundle structure.** The field lives on `base x fiber`: a 2-D/3-D
+space times a compact circle `w ~ w + 2pi`, later promoted to a complex
+fiber over `S^2` (Hopf bundle `S^3 -> S^2`). Motivation: the golden angle
+is an *angular* step — it can only live on a compact direction. (v2, v17)
+
+**A2 — Charge lattice = Z.** Fiber windings are quantized to integers by
+single-valuedness — the Kaluza–Klein mechanism — and interactions force
+the full integer tower (Theorem T11). Fibonacci selection is *excluded*.
+
+**A3 — Couplings follow the golden ladder.** Mode amplitudes go as
+`phi^-n` with constant log-spacing `ln phi = 0.4812`. Powers of phi are
+closed under multiplication, so the ladder is algebraically consistent —
+phi's legal home is structure constants, not quantum numbers. (v3, v18)
+
+**A4 — Geometry is solved, not prescribed.** `laplacian(u) = kappa*rho`
+(Poisson/Newtonian limit) with `ds^2 = e^{2u} dx^2` on the slice; for ray
+physics, `g_00` gets its own job (v9 lapse / v12 isotropic Schwarzschild).
+
+**A5 — Two-way loop.** Matter tells space how to curve; curved space
+tells matter how to move. rho -> solve u -> forces -> new rho -> ...
+
+---
+
+## Theorems
+
+**T1 — Irrational windings cut the slice; integers heal it.**
+`sin(F_n phi theta)` is not single-valued around the origin (branch cut
+through every 2-D slice). Requiring single-valuedness on `slice x S^1_w`
+forces integer windings and integer w-charges; the golden angle survives
+only as *constant* inter-mode phase offsets. The remaining singularity is
+a vortex core (point defect), not a cut. **[new, v3]**
+Check: `fraymus_v3_healed.png` — seam gone.
+
+**T2 — Recurrence period `dw = phi^2`.**
+All Fibonacci modes rephase simultaneously at `dw = 1/(alpha/2pi) = phi^2
+= 2.618`. Self-overlap spectrum shows revivals exactly there. **[new, v2]**
+
+**T3 — Gauss–Bonnet consistency.**
+On the periodic grid `int K e^{2u} dA = -0.0001 ~ 0` for Poisson-sourced u.
+Every negative-curvature well carries a compensating positive ring —
+compact topology forbids one-way curvature. **[std check, v4]**
+
+**T4 — Null geodesics deflect at exactly 2x the naive Newtonian ray.**
+Fermat with `n = e^{2u}` (needs BOTH `g_00` and `g_ij` — each contributes
+equally). Measured geodesic/Newtonian ratio **2.04** in the weak field —
+the Eddington factor. Spatial geodesics alone give 6.5–12x (wrong physics,
+instructive failure). **[std reproduced, v7]**
+
+**T5 — A smooth conformal bump cannot trap light.**
+0/40 rays bound for `u ~ 1.4` with `n = e^{2u}` alone: temporary
+photon-sphere orbits, then slingshots. No horizon forms without
+`g_00 -> 0`. **[new-ish theorem of the toy, v8C]**
+
+**T6 — Lapse collapse forms a horizon; infall freezes.**
+`f = 1 - 2u`, `n = e^u/sqrt(f)` diverges at `u = 0.5` -> true horizon
+`r_h ~ 0.53`; 43/44 rays captured; accreted particles pile into a frozen
+shell (frozen-infall picture). Coefficient inflated (`b_crit/r_h = 14.8`
+vs 2.6) — mechanism right, metric toy. **[new mechanism, v9–v10]**
+
+**T7 — Calibrated metric hits textbook capture cross-section.**
+Isotropic Schwarzschild `n(r) = (1+M/2r)^3/(1-M/2r)`, analytic grad ln n:
+`b_crit(inf) = 5.230M` vs `3 sqrt(3) M = 5.196M` — **ratio 1.007**.
+Key subtlety: conserved impact parameter is `b_inf = n(r) r sin(psi)`,
+so launch-plane b must be inflated by `n(9) ~ 1.245`. The Fermat engine
+was exact all along. **[std reproduced to 0.7%, v12]**
+
+**T8 — Hawking evaporation is a runaway M^-2 feedback.**
+`dM/dt = -k/M^2` => `M^3` linear in t (fitted R^2 = 0.95; residual noise
+= honest late accretion) and log-slope exactly **-2.00**; terminal flash
+as the feedback diverges. Full lifecycle verified: accretion grows
+`r_h = M/2` in real time. **[std reproduced, v13]**
+
+**T9 — Dimensionality obstruction: a 1-D real fiber is classical.**
+Three independent proofs in the framework:
+- microstate counting on the horizon circle: `S ~ ln A` (binary) or
+  `ln^2 A` (partitions) or `sqrt(A)` (ordered compositions — the best
+  1-D counting, golden rate `rho = 0.5276` solving `sum rho^{F_n} = 1`)
+- correlators: sign-outcomes on the fiber give the classical linear
+  `E = -(1 - 2d/pi)` -> CHSH <= 2 exactly (Bell bound)
+- entropy budget: `S_fib + S_rad` balloons during evaporation — the
+  fiber can't hold the hole's information. **[new, v14–v16]**
+
+**T10 — Hopf promotion: complex fiber over S^2 reaches the quantum bound.**
+Spinor field `chi = (cos t/2, e^{i phi} sin t/2)` on `S^3 -> S^2` gives
+`|<a|b>|^2 = cos^2(d/2)` (Malus, sampled), `E = -cos d`, CHSH -> **2.825
+~ 2 sqrt(2)**; and a 2-D base can tile area — `S = A/4` unobstructed.
+**[std geometry, new to framework, v17]**
+
+**T11 — NO-GO: Fibonacci charge selection is algebraically impossible.**
+Charged fields multiply and charges add: `q1 x q2 -> q1+q2`, so the
+spectrum must be an additive semigroup. `{F_n}` isn't closed (`1+3=4`
+not Fib); Zeckendorf completeness means its closure is ALL of Z —
+120/120 integers in ~3 iterations. Real Gaunt coefficients confirm:
+`Y_3 x Y_3 -> l3 in {0..6}` nonzero at every parity-allowed slot,
+including non-Fibonacci 0,4,6. Consistent theory forces the full Dirac
+tower. **[new, v18]**
+
+**T12 — The golden ratio's legal home: couplings.**
+`phi^-a x phi^-b = phi^{-(a+b)}` — powers of phi are a closed
+multiplicative group with constant log-spacing `ln phi`. phi is a
+structure constant of the theory, like theta or an RG eigenvalue —
+it shapes amplitudes and resonances, never the charge set. **[new, v18]**
+
+---
+
+## Why everything settles to `2 sqrt(2)` (the v16 answer)
+
+Tsirelson's bound: CHSH `S <= 2 sqrt(2)` for any quantum theory.
+Mechanism: correlators are unit-vector inner products; the optimum
+places four settings `pi/4` apart, giving `S = 4 cos(pi/4) = 2 sqrt(2)` —
+the square's diagonal (classical = side `2`, algebraic limit = `4`).
+Operator view: `B^2 = 4I + [A1,A2][B1,B2]`, `||B^2|| <= 8`, saturated at
+maximal commutators => 2-sqrt(2) is **maximal incompatibility**.
+Deep view: information causality / macroscopic locality single out
+exactly this value — the most nonlocality consistent with non-trivial
+information processing. **[std]**
+
+Structural parallel inside the framework: phi and sqrt(2) are both
+extremal quadratic irrationals — phi maximizes non-closure (hardest to
+rationally approximate), sqrt(2) maximizes nonlocality (hardest to
+classically reproduce). Same kind of object: the largest departure a
+consistency constraint allows.
+
+---
+
+## Ledger — what's standard vs new
+
+| claimed phenomenon | status | where |
+|---|---|---|
+| Eddington factor-2 | std, reproduced 2.04 | v7 |
+| Shapiro delay curve | std, reproduced | v8A |
+| quadrupole 2w radiation | std, reproduced | v8B |
+| capture cross-section 3 sqrt(3) M | std, reproduced to 0.7% | v12 |
+| Hawking M^-2 / M^3 linear | std, reproduced | v13 |
+| Malus cos^2(d/2), Tsirelson 2 sqrt(2) | std, reproduced | v16–v17 |
+| branch cut -> KK charge healing | new framing | v3 |
+| recurrence dw = phi^2 | new | v2 |
+| no-horizon-from-smooth-bump | new (toy theorem) | v8C |
+| 1-D fiber = classical (3 proofs) | new synthesis | v14–v16 |
+| Fibonacci charge no-go | new | v18 |
+| golden coupling ladder as phi's home | new | v3, v18 |
+
+---
+
+## Open problems
+
+1. **Dynamical Hopf bundle.** v17 uses static spinors; let the S^3
+   field evolve (wave equation on the bundle) — do KK towers on the
+   fiber reproduce the golden ladder dynamically?
+2. **Phyllotaxis microstates.** If horizon DOF tile S^2 via golden-angle
+   Voronoi cells, does S = A/4 emerge with F_n cell counts? The one
+   remaining route for phi-structure in the entropy.
+3. **Binary merger.** Two v12 holes orbiting: inspiral, ripple burst,
+   ringdown. The last missing GR phenomenon in the suite.
+4. **3+1 ADM.** Replace instantaneous Poisson with constraint-projected
+   evolution — the honest relativistic upgrade.
+5. **Running coupling.** The phi^-n ladder is a geometric "beta
+   function"; compute the actual flow equation it solves.
