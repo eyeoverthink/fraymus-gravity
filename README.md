@@ -1,25 +1,72 @@
 # fraymus-gravity
 
-Golden-ratio (φ) harmonic field models for toy gravity experiments —
-from a 5D "harmonic correction" function to a calibrated relativistic
-ray-tracer and an audited microstate theory, with an honest ledger of
-what's standard physics vs what's derived inside the framework.
+A toy quantum-gravity monograph built end-to-end from one constant,
+**ln φ = 0.4812**: 39 runnable experiments, 34 numbered theorems, and an
+honest ledger separating standard physics, framework-derived results,
+conditional claims, and honest negatives.
 
-**See [`THEORY.md`](THEORY.md)** for the formal write-up: axioms, twelve
-numbered theorems with verification status, and open problems.
+Starts from a 5D "harmonic correction" field and ends with a lattice
+microstate theory where the Bekenstein–Hawking constant, the topological
+entanglement term, an RT-type area law, and the Hawking `T·M` product
+are **derived, not posited** — on a phyllotactic net sampled at the
+golden angle.
 
-The central idea: φ plays three distinct roles —
+**Reader's edition:** [`PAPER.html`](PAPER.html) — single-file synthesis
+(dark/gold, sticky nav, all theorems, falsifiable table, corrections
+history). **Source of truth:** [`THEORY.md`](THEORY.md).
 
-| role | where | effect |
+## The result chain
+
+```
+ΦRes(N) record highs          coherence extremality — best approximants of φ
+      │                              ── T34 (v39)
+      ▼
+  N = F_k  →  fusion channels on punctured net  =  F_{B−1}   ── T31 (v36)
+      │        (F-move invariant across tree shapes)
+      ▼
+  S = B·ln d_τ − 2 ln D        pure boundary function        ── T21/T32
+      │        = RT form: min-cut legs × ln d_τ − TEE         (v37)
+      ▼
+  mass ladder M_k ∝ √F_k  →  21.4% bursts  →  T·M → 1/(8π)   ── T22/T33
+      │        (midpoint convention; secant artifact resolved)
+      ▼
+  modular data (S,T,F,R) → c = 14/5 → category = (G2)₁        ── T23/T27
+```
+
+One mechanism — φ-extremality — runs through every layer: the same
+`ΦRes` primitive that selects `N = F_k` has residual
+`F_k φ − F_{k+1} = (−1)^{k+1} φ^{−k}`, the same family as the ring
+residual `±φ^{−2N}` and the Binet detuning of the fusion count.
+
+## The process
+
+The monograph was built as a sequence of **posit → simulate → audit →
+correct** passes, with the audit passes taken as seriously as the
+construction passes:
+
+| stage | what happened | outcome |
 |---|---|---|
-| **frequency** | `sin(x·φ)` | spatial tiling density |
-| **phase** | `sin(x + φ)` | translation; φ ≈ 92.7°, just past quadrature |
-| **angular step** | `2π/φ² ≈ 137.5°` | golden angle → phyllotaxis, quasicrystals |
+| construct | harmonic field → compact fiber → sourced geometry → geodesics → horizon (v1–v13) | calibrated relativity toy; `b_crit` to 0.7% |
+| first entropy | Fibonacci windings count `S ~ ln A` — FAILS the area law (v14–v15) | honest negative; sent back |
+| combinatorics | hard-core lattice gas ⇒ `F_{N+2}`; entropy/site `= ln φ` = coupling slope (v21) | entropy IS the ladder — T15 |
+| category | `τ×τ = 1+τ` Fibonacci anyons; pentagon + hexagon verified; `c = 14/5` ⇒ `(G2)₁` (v25, v28, v33) | full (S,T,F,R) data derived |
+| **audit #1** | golden angle makes ALL N fair — `N = F_k` is not selected by uniformity (v29) | ladder demoted to CONDITIONAL — T24 |
+| ensemble | no canonical ensemble exists (convex summand = negative-heat-capacity pathology); microcanonical forced (v30) | zero `ln A` coefficient stands |
+| **audit #2** | real string-net on the golden sphere: raw labelings give `1.1 nats/cell`, NOT `ln φ` (v35) | honest negative; located the right object |
+| quotient | punctured-disk fusion channels `= F_{B−1}` exactly; TEE `−2 ln D` derived (v36) | T31 — the credibility upgrade |
+| holography | entropy is a pure boundary function; `|S_{0a}|²` = entanglement spectrum (v37) | RT-type law — T32 |
+| bookkeeping | T·M 12% gap = secant-vs-endpoint artifact; midpoint → `1/(8π)` to 0.7% (v38) | open problem closed — T33 |
+| selection | `ΦRes` record highs sit **exactly** on `N = F_k` (best-approximant theorem) (v39) | conditional → stationarity rule — T34 |
 
-## The arc (v1 → v18)
+The pattern worth keeping: **every audit that "failed" located the right
+object.** v14's negative led to T15; v29's demotion led to T34; v35's
+negative led to T31.
+
+## The arc (v1 → v39)
 
 Harmonic toy → compact dimension → sourced geometry → dynamical matter →
-calibrated relativity → horizon → entropy audit → quantum boundary.
+calibrated relativity → horizon → entropy audit → quantum boundary →
+derived microstate theory.
 
 | ver | result |
 |---|---|
@@ -63,8 +110,6 @@ calibrated relativity → horizon → entropy audit → quantum boundary.
 | v38 | **T·M prefactor resolved**: T22's `T_k = ΔM/ΔS` is a rung *secant*; quoting it at endpoint `M_k` gives 1.120× Hawking, at `M_{k−1}` gives 0.880 (Hawking bracketed), midpoint conventions land ~1.00, and the mean-value mass `M* = 0.893 M_k` gives `1/(8π)` exactly — the 12% gap was an evaluation-point artifact, residual ~0.7% is real discreteness |
 | v39 | **Why N = F_k — record-resonance stationarity**: the horizon count is a *record high* of the lattice coherence `ΦRes(N) = 1 − 2·dist(Nφ, ℤ)`; best-approximant theorem gives `ΦRes(N) ≤ ΦRes(F_k)` for all `N < F_{k+1}` (verified to N = 2583), so records = Fibonacci **exactly**; residual `F_k φ − F_{k+1} = (−1)^{k+1} φ^{−k}` — same family as T29/T31; an extremal principle (not yet a dynamics) that upgrades the last open problem |
 
-**`PAPER.html`** — single-file synthesis monograph (reader's edition): axioms, all 31 theorems with std/new/audit/neg ledger, falsifiable-signature table, corrections history, open problems. THEORY.md remains the source of truth.
-
 ## Headline numbers
 
 | check | measured | theory |
@@ -72,32 +117,89 @@ calibrated relativity → horizon → entropy audit → quantum boundary.
 | Eddington deflection factor | 2.04 | 2.00 |
 | capture cross-section `b_crit` | 5.230·M | 3√3·M = 5.196 |
 | evaporation `dM/dt` exponent | −2.00 | −2 |
-| `M³(t)` linearity | R² = 0.95 | 1 |
 | CHSH (complex fiber) | 2.825 | 2√2 = 2.828 |
-| Gauss–Bonnet `∫K dA` | −0.0001 | 0 |
+| T·M product (midpoint) | 0.0401 | 1/(8π) = 0.0398 |
+| entropy slope per leg | 0.4811 | ln φ = 0.4812 |
+| TEE intercept | −1.285 | −2 ln D = −1.2859 |
 
-## Theorem highlights (details in THEORY.md)
+## Falsifiable signatures
 
-- **T5**: a smooth conformal bump scatters but cannot trap — horizons need `g₀₀ → 0`
-- **T9**: a 1-D real fiber is a classical hidden variable (proved 3 ways)
-- **T10**: complex fiber over `S²` ⇒ qubit geometry; `2√2` and `A/4` reachable
-- **T11/T12**: charges must be all of ℤ; φ is a *coupling*, not a quantum number
+Numbers the framework commits to, where it differs from standard counts:
+
+| signature | value | vs |
+|---|---|---|
+| entropy constant per golden cell / leg | `ln φ = 0.4812` | `ln 2` (bits) |
+| coefficient of `ln A` correction | **0 (exact)** | `−3/2` (LQG/Cardy) |
+| cell area | `4 ln φ = 1.925 l_p²` | `4 ln 2 = 2.77 l_p²` |
+| TEE per boundary | `−ln D = −0.6428` | model-dependent |
+| burst fraction | `1 − φ^{−1/2} ≈ 21.4%` | continuum Hawking flux |
+| edge central charge | `c = 14/5` → `κ = (14/5)κ₀T` | `(G2)₁` / FQH ν=12/5 |
+| residual oscillation | `±φ^{−2N}`, alternating | smooth corrections |
+
+## Implications
+
+- **The Fibonacci category already exists in a laboratory.** The
+  fractional quantum Hall state at `ν = 12/5` (Read–Rezayi `k=3`) hosts
+  exactly Fibonacci anyons with edge `c = 14/5`. If the horizon edge is
+  this category, the toy's edge data are measurable quantities, not
+  metaphors — the falsifiable row is an experimental target, not a
+  consistency check.
+- **`ln φ` vs `ln 2`** is a sharp discriminator: any microstate count
+  (lattice, holographic, or thermodynamic) that returns entropy per
+  degree of freedom distinguishes golden counting from bit counting.
+- **Zero `ln A` coefficient** survives every audit (v29, v30): the
+  `±φ^{−2N}` residual decays exponentially with alternating sign.
+  A ln-correction measurement on any sufficiently fine count falsifies
+  or supports it.
+- **Holography as counting theorem**: T32's area law + entanglement
+  spectrum `|S_{0a}|²` is a compact model where RT emerges from fusion
+  combinatorics alone — useful as a testbed for entropy-first
+  approaches to quantum gravity.
+
+## Practicality — honest scope
+
+- **What it is**: a self-consistent toy microstate theory + calibrated
+  relativity demos, where every constant in the entropy chain is either
+  standard or *derived in-repo*. Every claim is a runnable script.
+- **What it isn't**: not a theory of quantum gravity. `N = F_k` is an
+  extremal principle, not yet a dynamics; no full BSSN slicing; no
+  S-matrix scattering; the staircase's `1/φ` undershoot is a real
+  structural gap.
+- **What it's good for**: a testbed for microstate-counting methods;
+  a worked example of honest-ledger methodology (tagged theorems,
+  recorded corrections); an educational ray-tracer; a compact set of
+  numbers (table above) that outside microstate counts could be checked
+  against.
+
+## Next steps
+
+1. **Close the dynamics gap**: T34 is an extremal principle — build the
+   relaxation rule (e.g. ΦRes-gradient coarsening on the net) and verify
+   it lands on `F_k`. That would convert the last conditional into a
+   derivation.
+2. **Full Page curve**: v31 computed the remnant; track radiation-vs-
+   remnant entropy through the whole burst cascade (fusion-channel
+   entanglement from v37 gives the machinery).
+3. **Edge interface**: punctured-disk anyon content vs `(G2)₁` edge
+   modes — sharpen the ν=12/5 contact.
+4. **BSSN/S³**: full slicing conditions and Hopf-S³ fiber dynamics —
+   the largest remaining lift.
 
 ## Layout
 
 ```
 fraymus/model.py     # PHI, ALPHA, FIB, v1–v3 fields, Poisson, curvature
-examples/            # slices_5d, animate_t, coupled_sweep, phase_test,
-                     # spiral, lissajous, v2_evolved … v18_fibonacci_closure
-outputs/             # generated PNGs / GIFs / MP4s + video_transcript.txt
-THEORY.md            # axioms, theorems, ledger, open problems
+examples/            # v1–v39 runnable experiments (each → outputs/*.png)
+outputs/             # generated PNGs / GIFs / MP4s
+THEORY.md            # axioms, 34 theorems, std/new/cond/neg ledger
+PAPER.html           # reader's-edition synthesis monograph
 ```
 
 ## Usage
 
 ```bash
 pip install -r requirements.txt
-python -m examples.v13_lifecycle    # from repo root
+python -m examples.v39_record_resonance    # from repo root
 ```
 
 Scripts save to `outputs/` (use `MPLBACKEND=Agg` headless).
@@ -108,5 +210,8 @@ GIFs → MP4: `ffmpeg -i in.gif -pix_fmt yuv420p out.mp4`.
 - Newtonian-limit gravity on a torus for v4–v6; toy lapse for v9–v11;
   calibrated isotropic Schwarzschild only for v12–v13.
 - "Quantum gravity" language is aspirational — the machinery (compact
-  dimensions, charge quantization, Gauss–Bonnet, geodesics, Hopf bundle)
-  is real; the ontological claim is not.
+  dimensions, charge quantization, Gauss–Bonnet, geodesics, Hopf bundle,
+  fusion categories) is real; the ontological claim is not.
+- Every audit result is kept in the record — including the two that
+  forced corrections (v29 demotion, v35 negative) and the bookkeeping
+  fix (v38). Read the ledger before the headlines.
