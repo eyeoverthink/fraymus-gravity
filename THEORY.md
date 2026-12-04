@@ -395,6 +395,22 @@ of gauge volume; the physical anyon entropy `B ln phi - 2 ln D`
 is the quotient — both halves now computed on the golden sphere.
 **[framework-derived, v36]**
 
+**T32 — Toy holography: the fusion-space entropy is a pure
+boundary function.**  T31's count `S = ln F_{B-1}` depends ONLY
+on B: patches of different interior sizes but equal boundary-leg
+count carry identical entropy — an area law, not a volume law.
+The legs crossing dR are the "area": the fit
+`S = B ln d_tau - 2 ln D` is literally the Ryu-Takayanagi form
+`min-cut x ln d_tau - (boundary points) ln D`, with the
+topological TEE constant as the subleading term.  Contiguous-arc
+entanglement (arc of m legs in a B-leg boundary, uniform channel
+ensemble): the cut-sector probabilities converge to
+`p_a = d_a^2/D^2 = |S_{0a}|^2` — the first row of the T23 modular
+S-matrix squared IS the vacuum entanglement spectrum;
+`S_arc -> 0.590` nats, O(1), independent of arc length.  In the
+toy, holography is not an axiom but a theorem of the counting.
+**[framework-derived, v37]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
