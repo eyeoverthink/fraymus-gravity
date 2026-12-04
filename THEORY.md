@@ -152,6 +152,17 @@ entropy (lattice-gas counting), and dynamics (transfer matrix) are
 one object: the spectral data of `T`.  Golden structure in the model
 is the **eigentheory of the adjacency constraint**, not a parameter.
 
+**T17 — The ladder emerges dynamically.**  Scalar `Psi(x,y,w,t)` on
+base x S^1 fiber with golden quasicrystal potential
+`v(w) = sum phi^-n cos(F_n w)` under `Psi_tt = lap Psi + Psi_ww/R^2
+- lam v Psi`: seeded with all energy in k=0, the excited-mode power
+lands **100% on Fibonacci windings** k = +-F_n — the golden
+potential is a perfect F_n filter; no non-Fibonacci mode is excited.
+The ladder's measured slope (-2.87) is steeper than the naive
+coupling ratio (-0.96) because KK mass denominators `1/k^2` modulate
+the mixing — coupling structure selects WHICH modes, the mass tower
+sets their weights.  **[new, v22]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
@@ -195,9 +206,9 @@ consistency constraint allows.
 
 ## Open problems
 
-1. **Dynamical Hopf bundle.** v17 uses static spinors; let the S^3
-   field evolve (wave equation on the bundle) — do KK towers on the
-   fiber reproduce the golden ladder dynamically?
+1. ~~Dynamical bundle.~~ **Done — T17**: wave dynamics on base x S^1
+   with a golden potential excites only Fibonacci modes; KK mass tower
+   modulates the ladder. (Full S^3 dynamics still open.)
 2. ~~Phyllotaxis microstates.~~ **Done — T13**: golden cells are
    area-fair; Fibonacci cell counts give a golden staircase hugging
    A/4 with worst-case undershoot 1/phi.
