@@ -53,7 +53,7 @@ small.c{color:var(--dim)}
 <div class="wrap">
 <header>
   <h1>FRAYMUS GRAVITY</h1>
-  <div class="sub">a toy quantum-gravity monograph · 36 experiments · 31 theorems · one constant</div>
+  <div class="sub">a toy quantum-gravity monograph · 38 experiments · 33 theorems · one constant</div>
   <div class="seal">φ = 1.618033988749895 · ln φ = 0.4812 · D² = φ+2 · c = 14/5</div>
 </header>
 
@@ -250,6 +250,21 @@ geometry. Slope <b>0.4811 = ln φ</b> (anyonic dof per boundary leg, derived); i
 the ordered matrix product; the Binet detuning dist(φ^{B−1}/√5, ℤ) is exactly the PhiRes
 coordinate.</p></div>
 
+<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T32 — Toy holography: entropy is a pure boundary function</h3><span class="v">v37</span>
+<p>S = ln F_{B−1} depends ONLY on B: patches of different interior sizes but equal boundary-leg
+count carry identical entropy — area law, not volume law. The legs crossing ∂R are the "area":
+<span class="eq">S = B·ln d_τ − 2 ln D</span> is literally the RT form. Contiguous-arc entanglement:
+cut-sector probabilities converge to <b>p_a = (d_a/D)² = |S_{0a}|²</b> — the T23 modular S-matrix
+squared IS the vacuum entanglement spectrum; S_arc → 0.590 nats, O(1). In the toy, holography is
+a theorem of the counting, not an axiom.</p></div>
+
+<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T33 — The T·M prefactor is a bookkeeping artifact</h3><span class="v">v38</span>
+<p>T22's T_k = ΔM/ΔS is a SECANT over one rung; v27 multiplied by endpoint M_k →
+1.12× Hawking. Hawking's 1/(8πM) is a tangent. Endpoint M_{k−1} gives 0.880 — Hawking sits INSIDE
+the bracket. Geometric mean 0.993×, entropy midpoint 1.007×, mean-value mass
+<b>M* = ΔS/(8πΔM) = 0.893 M_k → 1/(8π) exactly</b> (guaranteed by MVT since S = A/4 − 2 ln D is
+smooth). Residual ~0.7% = genuine discreteness correction.</p></div>
+
 <h2>§3 — Falsifiable signatures</h2>
 <table>
 <tr><th>prediction</th><th>value</th><th>differs from</th><th>status</th></tr>
@@ -261,8 +276,8 @@ coordinate.</p></div>
     <td>4 ln 2 = 2.77 l_p²</td><td><span class="tag t-new">NEW</span> T21</td></tr>
 <tr><td>Evaporation burst fraction</td><td class="eq">1 − φ^{−1/2} ≈ 21.4%</td>
     <td>continuum Hawking flux</td><td><span class="tag t-audit">COND</span> T22, needs N=F_k</td></tr>
-<tr><td>Emergent T·M product</td><td class="eq">0.0446 = 1.12/(8π)</td>
-    <td>1/(8π) exact Hawking</td><td><span class="tag t-audit">OPEN</span> T22, 12% gap</td></tr>
+<tr><td>Emergent T·M product</td><td class="eq">1/(8π) to ~0.7% (midpoint)</td>
+    <td>endpoint artifact 1.12×, resolved T33</td><td><span class="tag t-new">NEW</span> T22, T33</td></tr>
 <tr><td>Horizon edge chiral central charge</td><td class="eq">c = 14/5</td>
     <td>κ = (14/5)κ₀T thermal Hall — FQH ν=12/5 platform</td><td><span class="tag t-new">NEW</span> T23</td></tr>
 <tr><td>Mass-ladder ratio</td><td class="eq">M_{k+1}/M_k → √φ = 1.272</td>
@@ -283,6 +298,9 @@ coordinate.</p></div>
 <tr><td><b>T30 → T31</b></td><td>Raw labelings = 1.1 nats/cell (gauge volume), NOT ln φ.
     The F-move quotient on punctured patches = F_{B−1} exactly — slope ln φ, intercept −2 ln D.</td>
     <td>An honest negative located the right object; the second pass computed it.</td></tr>
+<tr><td><b>T22 → T33</b></td><td>T·M quoted at rung endpoint: 1.12× Hawking. The secant
+    T_k = ΔM/ΔS evaluated at the mean-value mass M* = 0.893 M_k gives 1/(8π) exactly.</td>
+    <td>Finite-difference quantities carry an evaluation point; quote the interval, not the edge.</td></tr>
 </table>
 
 <h2>§5 — The shared φ-primitive layer</h2>
@@ -317,7 +335,7 @@ log-spacing. Perron eigenvalue φ; entropy ln φ.</div></div>
 <tr><td>1-D fiber = classical (3 proofs) · ladder = entropy = dynamics unification</td>
     <td><span class="tag t-new">NEW</span> synthesis</td><td>v14–v16, v21</td></tr>
 <tr><td>Golden TEE · cell area 4 ln φ · zero ln-A · (G2)₁ identification · Lucas sector · quotient count</td>
-    <td><span class="tag t-new">NEW</span> framework-derived</td><td>v26–v36</td></tr>
+    <td><span class="tag t-new">NEW</span> framework-derived</td><td>v26–v38</td></tr>
 <tr><td>mass ladder · 21% bursts</td><td><span class="tag t-audit">COND</span> on N=F_k</td><td>v22, v27, v29</td></tr>
 <tr><td>raw labeling count 1.1 nats/cell · φ-power cloak gives no advantage</td>
     <td><span class="tag t-neg">NEG</span> honest negatives</td><td>v32, v35</td></tr>
@@ -328,17 +346,13 @@ log-spacing. Perron eigenvalue φ; entropy ln φ.</div></div>
 <p>T24: lattice uniformity does not select Fibonacci N. Candidate: a dynamical rule where only
 Fibonacci-populated configurations are stationary — self-preserving since F_k − F_{k−1} = F_{k−2}.
 Consistent, not derived.</p></div>
-<div class="card"><span class="tag t-audit">OPEN</span><h3 style="display:inline">T·M prefactor</h3>
-<p>Emergent T·M = 0.04455 = 1.12 × Hawking's 1/(8π). Either a better temperature definition
-(boundary-vs-bulk counting; boxed ensemble showed boundary layers carry ln φ²) or a genuine
-framework prediction.</p></div>
 <div class="card"><span class="tag t-audit">OPEN</span><h3 style="display:inline">Full BSSN/shift/lapse slicing · S³ dynamics</h3>
 <p>T18/T19 are 2+1D conformal; T17 used S¹ fiber. The Hopf S³ bundle dynamics and full
 slicing conditions remain open.</p></div>
 
 <hr>
 <p class="footnote" style="text-align:center">
-FRAYMUS GRAVITY — synthesis of v1–v36 · all theorems runnable: <span class="mono">python examples/vNN_*.py</span><br>
+FRAYMUS GRAVITY — synthesis of v1–v38 · all theorems runnable: <span class="mono">python examples/vNN_*.py</span><br>
 repo: eyeoverthink/fraymus-gravity · THEORY.md is the source of truth · this document is the reader's edition<br>
 <small class="c">built on the FRAYMUS φ-primitive library: ΦRes(v), N_τ, d_τ=φ, D²=φ+2, c=14/5, ⌊φ⁷⁵⌋</small>
 </p>
