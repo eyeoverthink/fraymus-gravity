@@ -95,6 +95,15 @@ v15 The combinatorial ladder (Zeckendorf loophole, tested): richer
         sqrt(A) short of A/4: NO 1-D mode counting reaches holography.
         Area-law entropy requires 2-D-extensive degrees of freedom —
         microstates must tile the surface, not wind around a fiber.
+v16 The Tsirelson bound — why everything settles at 2*sqrt(2).  CHSH
+        maximization: the w-fiber sign-correlator (sampled, not assumed)
+        IS the classical linear E = -(1-2d/pi) -> capped at 2 exactly
+        (Bell).  The quantum -cos(d) correlator peaks at 2.828 at
+        pi/4 spacing — 4 correlators x sqrt(2)/2 = the square's
+        diagonal; operator bound ||B^2|| <= 8 saturated at maximal
+        commutators.  2-sqrt(2) = maximal incompatibility consistent
+        with unit-vector structure.  Same theorem as v15: a 1-D fiber
+        is a classical hidden variable — quantum needs the dimension up.
 ```
 
 ## Key results
