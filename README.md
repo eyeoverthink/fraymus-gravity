@@ -52,6 +52,8 @@ calibrated relativity → horizon → entropy audit → quantum boundary.
 | v27 | Golden thermodynamics: mass ladder `M_k = √(F_k·lnφ/4π)`, ratio → `√φ`; evaporation in bursts of `21.4%` of mass (`1−1/√φ`); burst temperature recovers `T·M → 0.045 = 1.12×` Hawking — `T~1/M` emerges; **zero `ln A` correction** vs LQG's `−3/2` |
 | v28 | Modular data identified: `S=(1/D)[[1,φ],[φ,−1]]`, `S²=I`, `(ST)³=e^{i7π/10}I` → **`c = 14/5 mod 8`** — the category is `(G2)₁`, an exceptional-group WZW; φ = q-dim of G2's 7-dim fundamental; horizon edge → thermal Hall `κ = (14/5)κ₀T` |
 | v29 | **Adversarial audit**: Fibonacci-N quantization is conjecture — uniformity scan of all N∈[180,1200] shows no Fibonacci advantage (percentiles 9–86). Core law `S=A/4−ln√5`, `A_cell=4lnφ`, c=14/5 survive unconditionally; mass ladder/bursts downgraded to conditional |
+| v30 | No canonical ensemble exists: `Z(β)=ΣF_{N−1}e^{−βM_N}` diverges ∀β (convex summand — the real-BH negative-heat-capacity pathology reproduced); boxed ensemble pins to ~2-state boundary layer with `O(1)` offset `= lnφ²` exactly; microcanonical forced → `ln A` coeff = 0 **stands** |
+| v31 | Golden remnant: cascade terminates at `N=2` → `Ω=F₁=1`, `S=0` (N=1 impossible, `F₀=0`; τ self-dual so `τ×τ→1` allowed); `M_rem=0.277` = 18% of mass; radiated entropy totals S₀ exactly; golden Page curve turns over mid-cascade |
 
 ## Headline numbers
 

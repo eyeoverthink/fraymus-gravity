@@ -267,6 +267,38 @@ fair; that is why it is the standard low-discrepancy sampler.
   consistent, not derived.  Status: OPEN problem.
 **[audit theorem, v29]**
 
+**T25 — The canonical ensemble does not exist; microcanonical is
+forced.**  The grand-canonical partition function
+`Z(beta) = sum_N F_{N-1} e^{-beta M_N}` DIVERGES at every
+temperature: the summand `aN - beta c sqrt(N)` (a = ln phi,
+c = sqrt(ln phi/4pi)) is convex — the saddle is a minimum and the
+tail grows without bound.  Degeneracy exponential in area always
+beats a Boltzmann factor in sqrt(area).  This is the EXACT
+pathology of real black holes (negative heat capacity kills the
+canonical ensemble) reproduced with the same mechanism.  With a
+box cutoff, Z pins to a boundary layer ~1/ln phi ~ 2 states wide
+with O(1) offset `ln phi^2 = 0.962` (measured 0.962 — the
+geometric tail of phi^{-j} weights sums to phi^2); the ln-A
+coefficient stays ~0 (measured -0.001).  => The T22 zero-log-term
+prediction STANDS, strengthened: the alternative ensemble is
+impossible, not merely unchosen.  **[framework-derived, v30]**
+
+**T26 — The golden remnant: evaporation ends at a unique
+zero-entropy state.**  Omega(N) = F_{N-1} has a floor: N=1 gives
+F_0 = 0 (a lone tau can never fuse to vacuum — not a state);
+N=2 gives F_1 = 1 — tau x tau -> 1 is allowed since tau is
+self-dual (C = S^2 = I, verified v28).  Both descents (Fibonacci
+staircase and unrestricted) terminate at N = 2: a remnant with
+EXACTLY ONE microstate, S = 0, M_rem = sqrt(2 ln phi/4pi) = 0.277
+(18.3% of the N=60 initial mass; 81.7% radiated).  Radiated
+entropy totals the initial S0 exactly; the golden Page curve
+(radiated vs remaining) turns over at burst 1 of the Fibonacci
+cascade.  Toy answer to the information problem: the final state
+is unique — no degenerate remnant sector exists to hide
+information in.  Honest caveat: unitarity is restored by the
+construction of the counting, a worked example rather than a
+proof.  **[framework-derived, v31]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
