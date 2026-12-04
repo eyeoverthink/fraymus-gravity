@@ -299,6 +299,22 @@ information in.  Honest caveat: unitarity is restored by the
 construction of the counting, a worked example rather than a
 proof.  **[framework-derived, v31]**
 
+**T27 — The cloak and the hole: transformation optics and collapse
+are one math.**  Transformation optics says materials can mimic
+curved space (epsilon' = J eps J^T/det J); the framework's conformal
+factor e^{2u} IS a refractive index, and the conductivity cloak's
+div(sigma grad u) = 0 is the v4 elliptic family.  Demonstrated:
+physical rays = F(straight virtual rays) under the Pendry blow-up
+map r = R1 + (R2-R1)r'/R2 hug the cavity and exit unshifted — and a
+GOLDEN-power map r ~ (r'/R2)^phi cloaks identically (any monotone
+map does; phi supplies no advantage here — honest negative).  The
+singular dictionary: the cloak's det J -> 0 at the inner boundary
+is the same singular limit as the v24 lapse collapse alpha -> 0;
+cavity <-> horizon, virtual point <-> singularity, regularized maps
+<-> capped lapse.  The black hole is the cloak run to its maximal
+singular limit: instead of guiding rays around, it captures them
+(v12 physics).  **[synthesis with std transformation optics, v32]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
