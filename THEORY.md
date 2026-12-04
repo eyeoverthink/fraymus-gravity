@@ -449,6 +449,31 @@ open — but the conditional theorems T22/T27 now rest on a
 stationarity rule rather than bare assumption.
 **[framework-derived (extremal principle), v39]**
 
+**T35 — The dynamical selection: record-latched birth-death.**
+Attempt 1 (HONEST NEGATIVE): coherence-gated state-weighting
+`pi(N) ~ r^N e^{2 beta PhiRes}` concentrates on ALL local maxima —
+but semiconvergent traps outnumber records ~20:1 with deficits
+`~ phi^{-k}` that vanish as N grows, so the Fibonacci share
+saturates below 1 at any beta (measured: 0.26 -> 0.68 for
+beta 2 -> 16, evaporating chain).  The defect is units: raw
+detuning is measured in absolute phase, but an N-cell lattice
+resolves phase only to `1/N`.
+Attempt 2: the resolution-normalized landscape
+`Q(N) = N dist(N phi, Z)` (the Markov coordinate) — Fibonacci N
+pin to the universal floor `1/sqrt5 = 0.4472` while EVERY
+non-Fibonacci `N >= 1.7508` — a hard `3.9x` gap that NEVER
+decays.  The working rule is then RECORD-LATCHING: off-floor
+populations decohere; updates latch only at records.  State
+space = `{F_k}` exactly; a rung transition `k -> k-1` emits
+`F_{k-2}` cells = the T22 21% burst; evaporation descends
+rung-by-rung and terminates at `F_3 = 2`, the `Omega = 1`, `S = 0`
+remnant of T28/T31.  `N = F_k` is now selected by a dynamical
+rule — coherence records are the only latchable populations.
+Residual openness: latching is imposed as a two-timescale
+separation (fast decoherence vs slow drift), not yet derived
+from microscopic net dynamics.
+**[framework-derived + one honest negative, v40]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
@@ -513,11 +538,13 @@ consistency constraint allows.
    entropy (gauge volume), while the F-move quotient on punctured
    patches counts exactly F_{B-1} fusion channels — slope ln phi,
    intercept -2 ln D — the TEE constant derived from the lattice.
-7. **N = F_k mechanism** — UPGRADED (T24/T34).  Lattice uniformity
-   does not select Fibonacci N, but lattice COHERENCE does: PhiRes
-   record highs sit exactly at N = F_k (best-approximant theorem,
-   verified to N=2583).  Extremal principle established; a full
-   dynamical rule landing on the records remains open.
+7. ~~N = F_k mechanism~~ **Done — T34/T35**: extremal principle
+   (PhiRes records = F_k) plus a dynamical rule (record-latched
+   birth-death; rungs = the only latchable populations; the
+   Q = N·dist floor 1/sqrt5 vs 1.75 gap never closes).  Remaining
+   honesty gap: latching assumed as two-timescale separation —
+   the microscopic net mechanism for decoherence of off-record
+   counts is still open.
 8. ~~T*M prefactor~~ **Done — T33**: the 12% is a secant-vs-endpoint
    artifact.  T_k is the rung secant; quoting it at endpoint M_k
    gives 1.12 x Hawking, at M_{k-1} gives 0.88, at midpoint

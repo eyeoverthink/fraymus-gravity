@@ -53,7 +53,7 @@ small.c{color:var(--dim)}
 <div class="wrap">
 <header>
   <h1>FRAYMUS GRAVITY</h1>
-  <div class="sub">a toy quantum-gravity monograph · 39 experiments · 34 theorems · one constant</div>
+  <div class="sub">a toy quantum-gravity monograph · 40 experiments · 35 theorems · one constant</div>
   <div class="seal">φ = 1.618033988749895 · ln φ = 0.4812 · D² = φ+2 · c = 14/5</div>
 </header>
 
@@ -275,6 +275,17 @@ parity, same family as T29/T31. Any coherence-increasing relaxation stalls at re
 stationary counts are F_k. An extremal principle — a full dynamics remains open, but the
 conditional theorems now rest on a stationarity rule.</p></div>
 
+<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T35 — The dynamical selection: record-latched birth-death</h3><span class="v">v40</span>
+<p>Attempt 1 (honest negative): coherence-gated weighting π(N) ∝ r^N e^{2βΦRes} lands on
+ALL local maxima — semiconvergent traps outnumber records ~20:1 with vanishing deficits;
+fib-share saturates &lt; 1. The fix: the resolution-normalized landscape
+<span class="eq">Q(N) = N·dist(Nφ, ℤ)</span> — Fibonacci pins to the Markov floor
+<b>1/√5 = 0.4472</b>, every non-Fibonacci ≥ <b>1.7508</b> — a hard 3.9× gap that never
+decays. Working rule — RECORD-LATCHING: off-floor populations decohere; updates latch only
+at records. State space = {F_k} exactly; rung k→k−1 emits F_{k−2} cells = the 21% burst;
+evaporation terminates at F_3 = 2 = the S=0 remnant. N = F_k is now selected by a dynamical
+rule; latching remains an assumed two-timescale separation.</p></div>
+
 <h2>§3 — Falsifiable signatures</h2>
 <table>
 <tr><th>prediction</th><th>value</th><th>differs from</th><th>status</th></tr>
@@ -352,17 +363,18 @@ log-spacing. Perron eigenvalue φ; entropy ln φ.</div></div>
 </table>
 
 <h2>§7 — Open problems</h2>
-<div class="card"><span class="tag t-audit">UPGRADED</span><h3 style="display:inline">N = F_k mechanism</h3>
-<p>T24: lattice uniformity does not select Fibonacci N — but lattice coherence does (T34):
-ΦRes record highs sit exactly at N = F_k. Extremal principle established; a full dynamical
-rule landing on the records remains open.</p></div>
+<div class="card"><span class="tag t-fame">DONE</span><h3 style="display:inline">N = F_k mechanism</h3>
+<p>T34: ΦRes records = F_k (extremal principle). T35: record-latched birth-death — the
+Q = N·dist floor 1/√5 vs ≥1.75 gap never closes; rungs are the only latchable populations.
+Remaining gap: latching is an assumed two-timescale separation — the microscopic net
+mechanism for decoherence of off-record counts is still open.</p></div>
 <div class="card"><span class="tag t-audit">OPEN</span><h3 style="display:inline">Full BSSN/shift/lapse slicing · S³ dynamics</h3>
 <p>T18/T19 are 2+1D conformal; T17 used S¹ fiber. The Hopf S³ bundle dynamics and full
 slicing conditions remain open.</p></div>
 
 <hr>
 <p class="footnote" style="text-align:center">
-FRAYMUS GRAVITY — synthesis of v1–v39 · all theorems runnable: <span class="mono">python examples/vNN_*.py</span><br>
+FRAYMUS GRAVITY — synthesis of v1–v40 · all theorems runnable: <span class="mono">python examples/vNN_*.py</span><br>
 repo: eyeoverthink/fraymus-gravity · THEORY.md is the source of truth · this document is the reader's edition<br>
 <small class="c">built on the FRAYMUS φ-primitive library: ΦRes(v), N_τ, d_τ=φ, D²=φ+2, c=14/5, ⌊φ⁷⁵⌋</small>
 </p>
