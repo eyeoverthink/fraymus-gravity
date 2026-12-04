@@ -45,6 +45,7 @@ calibrated relativity → horizon → entropy audit → quantum boundary.
 | v20 | binary merger: Peters `a⁴` inspiral → quadrupole chirp (rms ↑3×) → merger → damped ringdown |
 | v21 | the ladder IS the entropy: hard-core lattice gas counted by `F_{N+2}` (rings → Lucas numbers); `S/site → ln φ` = coupling slope; φ = Perron eigenvalue of `T` |
 | v22 | dynamical fiber: `Ψ` on base×S¹ with golden potential `Σφ⁻ⁿcos(Fₙw)` — **100% of excited-mode power lands on Fibonacci k**; ladder emerges, steepened by KK mass `1/k²` |
+| v23 | **3+1 ADM**: nonlinear Hamiltonian constraint `∇²u = −e^{2u}(8πρ+K²/4−Λ)` (exact in 2+1D); Λ self-determined by closed universe; K executes real Riccati blow-up → trapped-region freeze |
 
 ## Headline numbers
 

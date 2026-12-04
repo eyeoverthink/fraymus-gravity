@@ -163,6 +163,20 @@ coupling ratio (-0.96) because KK mass denominators `1/k^2` modulate
 the mixing — coupling structure selects WHICH modes, the mass tower
 sets their weights.  **[new, v22]**
 
+**T18 — Conformal 3+1 is exact in 2+1D, and the closed universe picks
+its own Lambda.**  No gravitational waves in 2 spatial dims => every
+slice is conformally flat, `gamma = e^{2u} delta` — not an
+approximation.  The Hamiltonian constraint becomes the NONLINEAR
+elliptic `lap u = -e^{2u}(8 pi rho + K^2/4 - Lambda)`, solvable on the
+torus only when `Lambda = <e^{2u} Q0>/<e^{2u}>` — the constraint
+fixes the cosmological constant self-consistently (Lambda drifted
+0.80 -> 0.87 as structure formed).  Geodesic-slicing Raychaudhuri
+`K_t = -(K^2/2 + 4 pi rho)` is a real Riccati blow-up: |K| grows
+sigmoidally to the focusing singularity over ~70 frames — exactly the
+caustic formation geodesic slicing is known to hit, capped here as
+the toy's trapped-region criterion.  **[std structure, new toy
+implementation, v23]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
@@ -214,8 +228,10 @@ consistency constraint allows.
    A/4 with worst-case undershoot 1/phi.
 3. ~~Binary merger.~~ **Done — T14**: inspiral chirp -> merger ->
    ringdown reproduced; quadrupole `2*omega` radiation throughout.
-4. **3+1 ADM.** Replace instantaneous Poisson with constraint-projected
-   evolution — the honest relativistic upgrade.
+4. ~~3+1 ADM.~~ **Done — T18**: conformally flat is exact in 2+1D;
+   nonlinear Hamiltonian constraint with self-determined Lambda;
+   Raychaudhuri focusing blow-up reproduced. (Full BSSN/shift/lapse
+   slicing conditions remain open.)
 5. ~~Running coupling / ladder origin.~~ **Done — T15/T16**: the
    ladder is the Perron eigenvalue of the golden-mean-shift transfer
    matrix; ln phi = 0.4812 is simultaneously the coupling slope and
