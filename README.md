@@ -48,7 +48,7 @@ calibrated relativity → horizon → entropy audit → quantum boundary.
 | v23 | **3+1 ADM**: nonlinear Hamiltonian constraint `∇²u = −e^{2u}(8πρ+K²/4−Λ)` (exact in 2+1D); Λ self-determined by closed universe; K executes real Riccati blow-up → trapped-region freeze |
 | v24 | collapse of the lapse: 1+log-type slicing `α_t = α²K` → α dips to 0.03 at collapse sites, freezing them dynamically — the internal frozen-star mechanism |
 | v25 | Fibonacci anyons: `τ×τ = 1+τ` makes `N_τ` = the v21 transfer matrix; fusion dims `= Fₙ`, `d_τ = φ`, topological entropy `ln φ`; golden F-symbols + pentagon R-phases; braid orbit dense → universal gates |
-| v26 | Golden TEE correction: τ-anyon per cell → `S = ln F_{N−1} = N·lnφ − ln√5` (measured −0.808 vs −0.8047); Fibonacci TEE `−ln D = −0.643`, `D=√(φ+2)`; predicts `S = A/4 − γ_φ` and cell area `4 ln φ = 1.925 l_p²` |
+| v26 | Golden TEE correction: τ-anyon per cell → `S = ln F_{N−1}`; constant later identified as `−2 ln D` via `φ√5=φ+2=D²` (v34); Fibonacci TEE `−ln D = −0.643` per boundary; predicts `S = A/4 − n_c ln D` and cell area `4 ln φ = 1.925 l_p²` |
 | v27 | Golden thermodynamics: mass ladder `M_k = √(F_k·lnφ/4π)`, ratio → `√φ`; evaporation in bursts of `21.4%` of mass (`1−1/√φ`); burst temperature recovers `T·M → 0.045 = 1.12×` Hawking — `T~1/M` emerges; **zero `ln A` correction** vs LQG's `−3/2` |
 | v28 | Modular data identified: `S=(1/D)[[1,φ],[φ,−1]]`, `S²=I`, `(ST)³=e^{i7π/10}I` → **`c = 14/5 mod 8`** — the category is `(G2)₁`, an exceptional-group WZW; φ = q-dim of G2's 7-dim fundamental; horizon edge → thermal Hall `κ = (14/5)κ₀T` |
 | v29 | **Adversarial audit**: Fibonacci-N quantization is conjecture — uniformity scan of all N∈[180,1200] shows no Fibonacci advantage (percentiles 9–86). Core law `S=A/4−ln√5`, `A_cell=4lnφ`, c=14/5 survive unconditionally; mass ladder/bursts downgraded to conditional |
@@ -56,6 +56,7 @@ calibrated relativity → horizon → entropy audit → quantum boundary.
 | v31 | Golden remnant: cascade terminates at `N=2` → `Ω=F₁=1`, `S=0` (N=1 impossible, `F₀=0`; τ self-dual so `τ×τ→1` allowed); `M_rem=0.277` = 18% of mass; radiated entropy totals S₀ exactly; golden Page curve turns over mid-cascade |
 | v32 | Cloak ↔ hole dictionary: Pendry blow-up rays `F(straight virtual rays)` hug cavity + exit unshifted (golden-power map cloaks too — any monotone map); `detJ→0` ↔ lapse `α→0`, cavity ↔ horizon — the BH is a cloak run to its singular limit (capture, not guidance) |
 | v33 | **Coherence audit**: golden F-matrix passes pentagon on all 50 channel-tuples (dev 1e-16); hexagon scan on the phase torus **derives** `R^{ττ}_1=e^{4πi/5}`, `R^{ττ}_τ=e^{−3πi/5}` uniquely — pentagon phases are consistency outputs; category fully verified (S,T,F,R) |
+| v34 | Lucas sector: closed-edge horizon counts `tr(T^N)=L_N` → `S=A/4+(−1)^Nφ^{−2N}` no constant; identity `φ√5=φ+2=D²` recasts the open-chain constant as `−2 ln D` = TEE of two boundaries — corrects T21; sphere sector = open string-net problem |
 
 ## Headline numbers
 

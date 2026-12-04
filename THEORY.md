@@ -200,23 +200,19 @@ v2 'most irrational => never closes' property is literally what makes
 Fibonacci braiding UNIVERSAL for quantum computation (candidate
 platform: nu = 12/5 FQH).  **[std anyon theory, new synthesis]**
 
-**T21 — The golden TEE correction: S = A/4 - gamma_phi.**  Placing
+**T21 — The golden TEE correction: S = A/4 - n_c ln D.**  Placing
 one tau-anyon per golden cell (v19 x v25): microstates = fusion
-channels Omega = F_{N-1}, so `S = ln F_{N-1}`.  Binet's formula
-supplies the subleading constant for free:
-`ln F_n = n ln phi - ln sqrt(5) + o(1)`; measured intercept
--0.808 vs -ln sqrt(5) = -0.8047 (slope 0.481244 vs ln phi).  The
-topological-order prediction for the same correction is
-`-ln D` with `D = sqrt(1 + phi^2) = sqrt(phi + 2) = 1.902` ->
-gamma = 0.643.  Either way the model predicts a UNIVERSAL
-NEGATIVE CONSTANT correction to the area law,
-`S = A/4 - O(1)`, which standard microstate counting does not
-produce — a falsifiable-looking signature.  Consistency with the
-A/4 slope fixes the golden cell area `A_cell = 4 ln phi =
-1.925 l_p^2` (vs the bits-value `4 ln 2 = 2.77` — a different
-microscopic quantum of area).  The Fibonacci staircase of v19
-now reads as Fibonacci ANYON POPULATION jumps.
-**[framework-derived, v26]**
+channels Omega = F_{N-1}, so `S = ln F_{N-1}`.  CORRECTED by T29:
+the Binet expansion gives `ln F_{N-1} = N ln phi - ln(phi sqrt5)`
+and the identity `phi sqrt5 = phi + 2 = D^2` turns the constant
+into `-2 ln D` — i.e. -ln D PER BOUNDARY POINT of the fusion
+chain, exactly the topological TEE structure (gamma = ln D per
+boundary component, D = sqrt(phi+2) = 1.902).  An open chain has
+two boundaries; a closed ring (T29) has none.  Consistency with
+the A/4 slope fixes the golden cell area `A_cell = 4 ln phi =
+1.925 l_p^2` (vs the bits-value `4 ln 2 = 2.77`).  The Fibonacci
+staircase of v19 reads as Fibonacci ANYON POPULATION jumps.
+**[framework-derived, v26; corrected v34]**
 
 **T22 — Golden thermodynamics: mass ladder, burst evaporation,
 emergent T ~ 1/M.**  (CONDITIONAL on the N = F_k conjecture — see T24.)
@@ -328,6 +324,21 @@ chirality).  Status: S verified (v28), T verified (v28), F verified
 (v33), R derived (v33).  The category's entire data is either
 checked against or produced by its defining coherence equations.
 **[std category theory, new internal audit, v33]**
+
+**T29 — The sector theorem: a closed-edge horizon counts LUCAS
+numbers, S = A/4 + (-1)^N phi^{-2N}.**  Periodic fusion chains of
+tau-anyons are counted by `Omega_ring(N) = tr(N_tau^N) = phi^N +
+(-phi)^{-N} = L_N` — Lucas numbers (the ring sector of the v21
+golden-mean shift, same matrix).  `ln L_N = N ln phi +
+ln(1+(-1)^N phi^{-2N})`: the area law with NO constant term, only
+an alternating parity oscillation — the SAME +-phi^{-2N} residual
+found in v27, one phenomenon in two sectors.  Boundary counting:
+open chain -> -2 ln D (one -ln D per boundary, D^2 = phi+2;
+identity phi sqrt5 = phi+2 verified to 1e-15); ring -> 0.
+The model's entropy is robust to boundary topology at
+O(phi^{-2N}).  Spherical sector = string-net count on the
+phyllotactic triangulation — OPEN (the microscopic derivation).
+**[framework-derived, v34]**
 
 ---
 
