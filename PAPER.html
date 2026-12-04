@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRAYMUS GRAVITY — Synthesis Monograph</title>
+<style>
+:root{
+  --bg:#07090f; --panel:#0d101a; --panel2:#0a0d15; --line:#1c2433;
+  --gold:#e8c356; --cyan:#4fd1d9; --txt:#c8d2e0; --dim:#5a6a80;
+  --new:#7be0a3; --std:#7aa7e0; --audit:#e0a34f; --neg:#e07a7a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 Georgia,'Times New Roman',serif}
+.mono{font-family:'Consolas','JetBrains Mono',monospace}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 24px 100px}
+h1{font-size:26px;letter-spacing:.25em;color:var(--gold);font-weight:700}
+.sub{color:var(--dim);letter-spacing:.15em;font-size:11px;text-transform:uppercase;margin-top:6px}
+h2{font-size:13px;letter-spacing:.3em;color:var(--cyan);margin:48px 0 16px;
+   padding-bottom:8px;border-bottom:1px solid var(--line);text-transform:uppercase}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+      padding:18px 20px;margin:12px 0}
+.tag{display:inline-block;font-size:9px;letter-spacing:.15em;padding:2px 8px;
+     border-radius:3px;margin-right:8px;vertical-align:middle;font-family:monospace}
+.t-new{background:#0d2a1a;color:var(--new);border:1px solid #1d5a38}
+.t-std{background:#10203a;color:var(--std);border:1px solid #274a7a}
+.t-audit{background:#2a1f0d;color:var(--audit);border:1px solid #5a4520}
+.t-neg{background:#2a1212;color:var(--neg);border:1px solid #5a2828}
+.t-fame{background:#241a30;color:#c9a4f0;border:1px solid #4a3570}
+h3{font-size:15px;color:#e8eef8;margin-bottom:8px}
+.v{color:var(--dim);font-size:11px;font-family:monospace;margin-left:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:10px;letter-spacing:.15em;color:var(--dim);text-align:left;
+   padding:8px 10px;border-bottom:1px solid var(--line);text-transform:uppercase}
+td{padding:8px 10px;border-bottom:1px solid #131826;vertical-align:top}
+tr:hover td{background:#0f1420}
+.eq{font-family:monospace;color:var(--gold);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.kv{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px}
+.kv .k{font-size:9px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.kv .v2{font-family:monospace;font-size:17px;color:var(--gold);margin-top:4px}
+.kv .d{font-size:11px;color:var(--dim);margin-top:2px}
+.footnote{font-size:12px;color:var(--dim);margin-top:8px}
+.arrow{color:var(--cyan);font-family:monospace}
+hr{border:none;border-top:1px solid var(--line);margin:40px 0}
+header{text-align:center;padding:60px 0 30px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.seal{display:inline-block;border:1px solid var(--gold);color:var(--gold);
+      padding:4px 14px;border-radius:4px;font-size:10px;letter-spacing:.2em;margin-top:18px}
+small.c{color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>FRAYMUS GRAVITY</h1>
+  <div class="sub">a toy quantum-gravity monograph · 36 experiments · 31 theorems · one constant</div>
+  <div class="seal">φ = 1.618033988749895 · ln φ = 0.4812 · D² = φ+2 · c = 14/5</div>
+</header>
+
+<p class="footnote" style="text-align:center;margin-top:20px">
+Every claim below is backed by a runnable script in <span class="mono">examples/</span>.
+Ledger convention: <span class="tag t-std">STD</span> reproduces known physics (consistency check);
+<span class="tag t-new">NEW</span> derived inside the framework;
+<span class="tag t-audit">AUDIT</span> a self-correction; <span class="tag t-neg">NEG</span> an honest negative result.
+</p>
+
+<h2>§1 — Axioms (what survived the experiments)</h2>
+<div class="card"><h3>A1 · Bundle structure</h3>
+The field lives on base × fiber: a 2-D/3-D space times a compact circle <span class="eq">w ~ w+2π</span>,
+promoted to a complex fiber over S² (Hopf bundle S³→S²). The golden angle is an angular step —
+it can only live on a compact direction. <span class="v">v2, v17</span></div>
+<div class="card"><h3>A2 · Charge lattice = ℤ</h3>
+Fiber windings are quantized to integers by single-valuedness (Kaluza–Klein). Interactions force
+the full integer tower (T11); Fibonacci charge selection is excluded. <span class="v">v18</span></div>
+<div class="card"><h3>A3 · Couplings follow the golden ladder</h3>
+Mode amplitudes go as <span class="eq">φ⁻ⁿ</span> with constant log-spacing <span class="eq">ln φ</span>.
+Powers of φ are closed under multiplication — φ's legal home is structure constants.
+<span class="v">v3, v18</span></div>
+<div class="card"><h3>A4 · Geometry is solved, not prescribed</h3>
+<span class="eq">∇²u = κρ</span> (Poisson/Newtonian limit), <span class="eq">ds² = e^{2u}dx²</span>
+on the slice; for rays, g₀₀ gets its own job (v9 lapse / v12 isotropic Schwarzschild).</div>
+<div class="card"><h3>A5 · Two-way loop</h3>
+Matter tells space how to curve; curved space tells matter how to move.
+<span class="eq">ρ → solve u → forces → new ρ → …</span></div>
+
+<h2>§2 — Theorems</h2>
+
+<div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T1 — Irrational windings cut the slice; integers heal it</h3><span class="v">v3</span>
+<p><span class="eq">sin(Fₙφθ)</span> is not single-valued around the origin — a branch cut through every 2-D slice.
+Single-valuedness on slice × S¹ forces integer windings and integer w-charges; the golden angle
+survives only as constant inter-mode phase offsets. Remaining singularity: a vortex core, not a cut.</p></div>
+
+<div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T2 — Recurrence period dw = φ²</h3><span class="v">v2</span>
+<p>All Fibonacci modes rephase simultaneously at <span class="eq">dw = φ² = 2.618</span>.
+Self-overlap spectrum shows revivals exactly there.</p></div>
+
+<div class="card"><span class="tag t-std">STD</span><h3 style="display:inline">T3 — Gauss–Bonnet consistency</h3><span class="v">v4</span>
+<p>On the periodic grid <span class="eq">∫K e^{2u}dA ≈ 0</span>: every negative-curvature well
+carries a compensating positive ring. Compact topology forbids one-way curvature.</p></div>
+
+<div class="card"><span class="tag t-std">STD</span><h3 style="display:inline">T4 — Null geodesics deflect at exactly 2× the naive ray</h3><span class="v">v7</span>
+<p>Fermat with <span class="eq">n = e^{2u}</span> needs both g₀₀ and gᵢⱼ. Measured ratio
+<b>2.04</b> — the Eddington factor. Spatial geodesics alone give 6.5–12× (wrong physics, instructive).</p></div>
+
+<div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T5 — A smooth conformal bump cannot trap light</h3><span class="v">v8C</span>
+<p>0/40 rays bound for <span class="eq">u ~ 1.4</span>: temporary photon-sphere orbits, then slingshots.
+No horizon without <span class="eq">g₀₀ → 0</span>.</p></div>
+
+<div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T6 — Lapse collapse forms a horizon; infall freezes</h3><span class="v">v9–v10</span>
+<p><span class="eq">f = 1−2u, n = e^u/√f</span> diverges at u=0.5 → true horizon r_h ~ 0.53;
+43/44 rays captured; accreted particles pile into a frozen shell.</p></div>
+
+<div class="card"><span class="tag t-std">STD</span><h3 style="display:inline">T7 — Calibrated metric hits textbook capture cross-section</h3><span class="v">v12</span>
+<p>Isotropic Schwarzschild <span class="eq">n(r) = (1+M/2r)³/(1−M/2r)</span>;
+<span class="eq">b_crit(∞) = 5.230M</span> vs <span class="eq">3√3 M = 5.196M</span> — ratio <b>1.007</b>.
+Subtlety: conserved impact parameter is <span class="eq">b∞ = n(r) r sin ψ</span>.</p></div>
+
+<div class="card"><span class="tag t-std">STD</span><h3 style="display:inline">T8 — Hawking evaporation is a runaway M⁻² feedback</h3><span class="v">v13</span>
+<p><span class="eq">dM/dt = −k/M²</span> ⇒ M³ linear in t (log-slope −2.00), terminal flash as
+the feedback diverges. Full lifecycle: accretion grows r_h = M/2 in real time.</p></div>
+
+<div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T9 — Dimensionality obstruction: a 1-D real fiber is classical</h3><span class="v">v14–v16</span>
+<p>Three proofs: microstate counting on the horizon circle (best 1-D: ordered compositions at golden
+rate ρ=0.5276); correlators give classical <span class="eq">E = −(1−2d/π)</span>, CHSH ≤ 2;
+entropy budget balloons — the fiber can't hold the hole's information.</p></div>
+
+<div class="card"><span class="tag t-std">STD</span><h3 style="display:inline">T10 — Hopf promotion reaches the quantum bound</h3><span class="v">v17</span>
+<p>Spinor <span class="eq">χ = (cos t/2, e^{iφ} sin t/2)</span> on S³→S² gives
+<span class="eq">|⟨a|b⟩|² = cos²(d/2)</span> (Malus), <span class="eq">E = −cos d</span>,
+CHSH → <b>2.825 ≈ 2√2</b>; a 2-D base tiles area — S = A/4 unobstructed.</p></div>
+
+<div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T11 — NO-GO: Fibonacci charge selection is impossible</h3><span class="v">v18</span>
+<p>Charges add: q₁×q₂ → q₁+q₂, so the spectrum must be an additive semigroup. {Fₙ} isn't closed
+(1+3=4 ∉ Fib); Zeckendorf completeness means its closure is all of ℤ — 120/120 integers in ~3
+iterations. Real Gaunt coefficients confirm. Consistent theory forces the full Dirac tower.</p></div>
+
+<div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T12 — The golden ratio's legal home: couplings</h3><span class="v">v18</span>
+<p><span class="eq">φ⁻ᵃ × φ⁻ᵇ = φ^{−(a+b)}</span> — a closed multiplicative group.
+φ is a structure constant like θ or an RG eigenvalue: it shapes amplitudes, never the charge set.</p></div>
+
+<div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T13 — Phyllotaxis microstates: the area law survives golden quantization</h3><span class="v">v19</span>
+<p>Golden-angle cells on the horizon sphere are area-fair (dispersion std/mean = 0.027), so
+<span class="eq">S ∝ A</span> holds unconditionally. If N quantizes to Fibonacci, entropy is a golden
+staircase hugging A/4, jumps at <span class="eq">M ∝ √Fₙ</span>, worst-case undershoot 1/φ.
+<span class="footnote">(Staircase part conditional on N = F_k — T24.)</span></p></div>
+
+<div class="card"><span class="tag t-std">STD</span><h3 style="display:inline">T14 — The merger trilogy</h3><span class="v">v20</span>
+<p>Two calibrated holes on a Peters <span class="eq">a⁴ = a₀⁴ − 4Ct</span> inspiral radiate quadrupole
+waves at 2ω: chirp upward (amp ~ a⁻¹, freq ~ a^{−3/2}), then damped ringdown. Full morphology.</p></div>
+
+<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T15 — The ladder IS the entropy</h3><span class="v">v21</span>
+<p>Hard-core lattice gas on N sites is counted exactly by Fibonacci numbers
+(<span class="eq">Ω_open = F_{N+2}</span>, <span class="eq">Ω_ring = tr(T^N)</span> = Lucas).
+Entropy/site → <b>ln φ = 0.4812 — the same constant as the v3 coupling ladder's log-spacing</b>.
+φ is the Perron eigenvalue of the golden-mean shift; subleading eigenvalue −1/φ decays as φ⁻²
+per site — the v2 recurrence.</p></div>
+
+<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T16 — φ's three legal homes, unified</h3><span class="v">v21</span>
+<p>Frequency (ladder slope), entropy (lattice-gas counting), dynamics (transfer matrix) are one object:
+the spectral data of T. Golden structure is the <b>eigentheory of the adjacency constraint</b>.</p></div>
+
+<div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T17 — The ladder emerges dynamically</h3><span class="v">v22</span>
+<p>Scalar Ψ on base × S¹ with golden quasicrystal potential
+<span class="eq">v(w) = Σφ⁻ⁿcos(Fₙw)</span>: seeded with all energy in k=0, excited power lands
+<b>100% on Fibonacci windings</b> k = ±Fₙ. KK mass denominators 1/k² modulate the mixing.</p></div>
+
+<div class="card"><span class="tag t-std">STD</span><h3 style="display:inline">T18 — Conformal 3+1 is exact in 2+1D; the closed universe picks Λ</h3><span class="v">v23</span>
+<p>No gravitational waves in 2 spatial dims ⇒ every slice conformally flat. Hamiltonian constraint:
+<span class="eq">∇u = −e^{2u}(8πρ + K²/4 − Λ)</span>, solvable only for
+<span class="eq">Λ = ⟨e^{2u}Q0⟩/⟨e^{2u}⟩</span> — Λ drifts 0.80→0.87 as structure forms.
+Raychaudhuri Riccati blow-up reproduced.</p></div>
+
+<div class="card"><span class="tag t-std">STD</span><h3 style="display:inline">T19 — Collapse of the lapse: the frozen star arises from slicing</h3><span class="v">v24</span>
+<p>1+log-type lapse <span class="eq">α_t = α²K</span>: at collapse sites the lapse plummets
+(0.03 &lt; α_min &lt; 0.1), locally freezing u,K while the bulk evolves. Time stops first,
+geometry follows.</p></div>
+
+<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T20 — φ is a real quantum dimension</h3><span class="v">v25</span>
+<p>Fibonacci anyons <span class="eq">τ×τ = 1+τ</span>: fusion matrix
+<span class="eq">N_τ = [[0,1],[1,1]]</span> — the SAME matrix as the golden-mean shift and the v3
+ladder. Fusion-space dims F_{n−1}/F_n exact; topological entropy/anyon → <b>ln φ</b> (third
+appearance); d_τ = φ; F-symbols {1/φ, 1/√φ}; R-symbols pentagon phases. Braid orbit dense —
+the v2 'never closes' property is literally what makes Fibonacci braiding universal.</p></div>
+
+<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T21 — The golden TEE correction: S = A/4 − n_c ln D</h3><span class="v">v26, corrected v34, derived v36</span>
+<p>One τ-anyon per golden cell: <span class="eq">Ω = F_{N−1}</span>, so
+<span class="eq">S = ln F_{N−1} = N ln φ − 2 ln D + O(φ^{−2N})</span> — i.e. −ln D per boundary
+point, the topological TEE structure (D = √(φ+2) = 1.902). Consistency fixes cell area
+<span class="eq">A_cell = 4 ln φ = 1.925 l_p²</span>.</p></div>
+
+<div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T22 — Golden thermodynamics: mass ladder, burst evaporation, T ~ 1/M</h3><span class="v">v27 · conditional on N=F_k</span>
+<p><span class="eq">M_k = √(F_k ln φ/4π)</span>, M_{k+1}/M_k → √φ (measured 1.272020). Bursts
+radiate fraction <span class="eq">1−φ^{−1/2} = 0.2138</span> (~21% quanta).
+<span class="eq">T·M → φ²(1−φ^{−1/2})/(4π) = 0.0446 = 1.12×</span> Hawking's 1/(8π) —
+T ~ 1/M emerges from combinatorics. Log-correction audit: coefficient of ln A is
+<b>ZERO</b> vs −3/2 of LQG/Cardy — a falsifiable difference.</p></div>
+
+<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T23 — The golden category is IDENTIFIED: (G2)₁</h3><span class="v">v28</span>
+<p><span class="eq">S = (1/D)[[1,φ],[φ,−1]]</span>, <span class="eq">T = diag(1, e^{4πi/5})</span>;
+S² = I; Verlinde regenerates τ×τ = 1+τ; (ST)³ = ΘI with Θ = e^{i7π/10} → chiral central charge
+<b>c = 14/5 mod 8</b>. The WZW model of an exceptional Lie group at level 1 — φ lives inside
+exceptional Lie theory. Edge thermal Hall: <span class="eq">κ = (14/5)κ₀T</span>.</p></div>
+
+<div class="card"><span class="tag t-audit">AUDIT</span><h3 style="display:inline">T24 — Fibonacci population quantization is conjecture, not derivation</h3><span class="v">v29</span>
+<p>Nearest-neighbor-distance CV of the golden-angle lattice for every N ∈ [180,1200]: Fibonacci
+counts show NO uniformity advantage (percentiles 86, 80, 19, 9). The golden angle makes ALL N fair.
+Splits the claims: unconditional = S = A/4 − ln√5, cell area 4 ln φ, zero ln-A term, c = 14/5;
+conditional on N = F_k = mass ladder, ~21% bursts. <b>Status: open problem.</b></p></div>
+
+<div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T25 — The canonical ensemble does not exist; microcanonical is forced</h3><span class="v">v30</span>
+<p><span class="eq">Z(β) = Σ F_{N−1}e^{−βM_N}</span> diverges at every temperature — degeneracy
+exponential in area beats Boltzmann in √area. The exact pathology of real black holes (negative
+heat capacity). Boxed: Z pins to a ~2-state boundary layer, offset ln φ² = 0.962 (measured).
+The zero-log-term prediction STANDS.</p></div>
+
+<div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T26 — The golden remnant: evaporation ends at a unique zero-entropy state</h3><span class="v">v31</span>
+<p>Ω(N) = F_{N−1} has a floor: N=1 gives F₀ = 0 (a lone τ can never fuse to vacuum); N=2 gives
+F₁ = 1 — τ×τ → 1 allowed since τ is self-dual. Both descents terminate at N=2: one microstate,
+S = 0, M_rem = 0.277 (18.3% of initial). No degenerate remnant sector exists to hide information.</p></div>
+
+<div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T27 — The cloak and the hole: transformation optics and collapse are one math</h3><span class="v">v32</span>
+<p>e^{2u} IS a refractive index; the conductivity cloak is the v4 elliptic family. Pendry map rays
+hug the cavity and exit unshifted; a golden-power map r ~ r'^φ cloaks identically (honest negative:
+φ supplies no advantage). Dictionary: det J → 0 ↔ lapse α → 0; cavity ↔ horizon.</p></div>
+
+<div class="card"><span class="tag t-std">STD</span><h3 style="display:inline">T28 — Category fully verified from within: pentagon exact, R-symbols DERIVED</h3><span class="v">v33</span>
+<p>F-symbol satisfies the Mac Lane pentagon for all 50 channel-tuples (max dev 1e-16). Scanning the
+phase torus for hexagon-residual zeros returns the UNIQUE literature solution
+<span class="eq">(e^{4πi/5}, e^{−3πi/5})</span> — R-symbols emerge as outputs of consistency.
+S, T, F, R: all checked against or produced by coherence equations.</p></div>
+
+<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T29 — The sector theorem: a closed-edge horizon counts LUCAS numbers</h3><span class="v">v34</span>
+<p><span class="eq">Ω_ring(N) = tr(N_τ^N) = φ^N + (−φ)^{−N} = L_N</span> — Lucas numbers.
+<span class="eq">ln L_N = N ln φ + ln(1 + (−1)^N φ^{−2N})</span>: area law, NO constant, only an
+alternating parity oscillation — the same ±φ^{−2N} residual as T22's Binet term, one phenomenon
+in two sectors. Identity <span class="eq">φ√5 = φ+2 = D²</span> verified to 1e-15.</p></div>
+
+<div class="card"><span class="tag t-neg">NEG</span><h3 style="display:inline">T30 — Microscopic test: raw string-net labelings carry ~1.1 nats/cell, NOT ln φ</h3><span class="v">v35</span>
+<p>Fibonacci string-net on the golden sphere, built honestly: cells → spherical Delaunay (2N−4
+triangles) → dual trivalent net, fusion-admissible vertex rule. Thermodynamic integration gives
+lnΩ/N = 1.09–1.12 nats/cell — LOCAL constraint entropy = gauge volume, matching the naive estimate
+3ln2 − 2ln(8/5) = 1.14. The anyon entropy lives in the quotient.</p></div>
+
+<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T31 — The quotient count: F_{B−1} ON the real net</h3><span class="v">v36</span>
+<p>Disk patches carry B boundary τ-legs (cyclic order from embedding angles). Fusion-tree DP on
+THREE tree shapes — comb, 3-arc balanced, reversed — gives IDENTICAL counts
+<span class="eq">= (N_τ^B)[1][1] = F_{B−1}</span> on every patch: F-move invariance on the real
+geometry. Slope <b>0.4811 = ln φ</b> (anyonic dof per boundary leg, derived); intercept
+<b>−1.285 ≈ −2 ln D</b> — T21's TEE constant recovered from the lattice. Mixed boundaries match
+the ordered matrix product; the Binet detuning dist(φ^{B−1}/√5, ℤ) is exactly the PhiRes
+coordinate.</p></div>
+
+<h2>§3 — Falsifiable signatures</h2>
+<table>
+<tr><th>prediction</th><th>value</th><th>differs from</th><th>status</th></tr>
+<tr><td>Entropy constant per golden cell / boundary leg</td><td class="eq">ln φ = 0.4812</td>
+    <td>ln 2 = 0.693 (bits)</td><td><span class="tag t-new">NEW</span> T15, T20, T31</td></tr>
+<tr><td>Coefficient of the ln A correction</td><td class="eq">0 (exact)</td>
+    <td>−3/2 (LQG/Cardy)</td><td><span class="tag t-new">NEW</span> T22, T25</td></tr>
+<tr><td>Golden cell area</td><td class="eq">A_cell = 4 ln φ = 1.925 l_p²</td>
+    <td>4 ln 2 = 2.77 l_p²</td><td><span class="tag t-new">NEW</span> T21</td></tr>
+<tr><td>Evaporation burst fraction</td><td class="eq">1 − φ^{−1/2} ≈ 21.4%</td>
+    <td>continuum Hawking flux</td><td><span class="tag t-audit">COND</span> T22, needs N=F_k</td></tr>
+<tr><td>Emergent T·M product</td><td class="eq">0.0446 = 1.12/(8π)</td>
+    <td>1/(8π) exact Hawking</td><td><span class="tag t-audit">OPEN</span> T22, 12% gap</td></tr>
+<tr><td>Horizon edge chiral central charge</td><td class="eq">c = 14/5</td>
+    <td>κ = (14/5)κ₀T thermal Hall — FQH ν=12/5 platform</td><td><span class="tag t-new">NEW</span> T23</td></tr>
+<tr><td>Mass-ladder ratio</td><td class="eq">M_{k+1}/M_k → √φ = 1.272</td>
+    <td>any monotonic spectrum</td><td><span class="tag t-audit">COND</span> T22, needs N=F_k</td></tr>
+<tr><td>Residual oscillation</td><td class="eq">±φ^{−2N}</td>
+    <td>exponential, parity-alternating, no constant</td><td><span class="tag t-new">NEW</span> T29, T31</td></tr>
+</table>
+
+<h2>§4 — Corrections history</h2>
+<table>
+<tr><th>item</th><th>arc</th><th>lesson</th></tr>
+<tr><td><b>T21 → T29</b></td><td>Golden TEE constant recast: Binet of F_{N−1} gives −ln(φ√5);
+    identity φ√5 = φ+2 = D² turns it into −2 ln D = −ln D per boundary point of an open chain.</td>
+    <td>The TEE structure was already in the count — the identity just named it.</td></tr>
+<tr><td><b>T24</b></td><td>Adversarial uniformity audit: the golden angle makes ALL N fair;
+    Fibonacci N gets no advantage. Mass ladder + 21% bursts demoted to CONDITIONAL.</td>
+    <td>Unconditional vs conditional claims must be split, not averaged.</td></tr>
+<tr><td><b>T30 → T31</b></td><td>Raw labelings = 1.1 nats/cell (gauge volume), NOT ln φ.
+    The F-move quotient on punctured patches = F_{B−1} exactly — slope ln φ, intercept −2 ln D.</td>
+    <td>An honest negative located the right object; the second pass computed it.</td></tr>
+</table>
+
+<h2>§5 — The shared φ-primitive layer</h2>
+<p class="footnote">The same machinery appears across the FRAYMUS library — the monograph's φ is the
+library's φ, not a coincidence of notation.</p>
+<div class="grid">
+<div class="kv"><div class="k">resonance primitive</div><div class="v2">ΦRes(v) = 1 − 2·dist(vφ, ℤ)</div>
+<div class="d">triangular-wave gate, continuity threshold ≥ 1/φ. The Binet detuning of T31 is literally
+dist(φ^{B−1}/√5, ℤ): ΦRes(φ^{B−2}/√5) = 1 − 2·detune.</div></div>
+<div class="kv"><div class="k">fusion / shift matrix</div><div class="v2">N_τ = [[0,1],[1,1]]</div>
+<div class="d">golden-mean-shift adjacency (T15) = Fibonacci fusion matrix (T20) = the v3 ladder's
+log-spacing. Perron eigenvalue φ; entropy ln φ.</div></div>
+<div class="kv"><div class="k">quantum dimension</div><div class="v2">d_τ = φ, D = √(φ+2)</div>
+<div class="d">D² = φ√5 = 3.618 (verified to 1e-15). TEE per boundary point = −ln D = −0.6428.</div></div>
+<div class="kv"><div class="k">modular charge</div><div class="v2">c = 14/5</div>
+<div class="d">(G2)₁ WZW category; Gauss–Milgram sum Θ = e^{i7π/10} exact; edge thermal Hall quantized.</div></div>
+<div class="kv"><div class="k">counting floor</div><div class="v2">Ω(N) = F_{N−1}</div>
+<div class="d">open chain; Ω_ring = L_N (Lucas). Floor at N=2 → unique remnant, S=0.</div></div>
+<div class="kv"><div class="k">seal</div><div class="v2">⌊φ⁷⁵⌋ = 4721424167835376</div>
+<div class="d">library provenance constant; ⌊φ·10⁴⌋ = 16180 xor_bind; DIMS 16384 / CHUNKS 256.</div></div>
+</div>
+
+<h2>§6 — Ledger: standard vs new</h2>
+<table>
+<tr><th>claimed phenomenon</th><th>status</th><th>where</th></tr>
+<tr><td>Eddington factor-2 · Shapiro delay · quadrupole 2ω · capture 3√3 M · Hawking M⁻² · Malus/Tsirelson</td>
+    <td><span class="tag t-std">STD</span> reproduced</td><td>v7–v8, v12–v13, v16–v17</td></tr>
+<tr><td>Conformal 3+1 exactness, self-determined Λ, lapse collapse, string-net, category data, TEE structure</td>
+    <td><span class="tag t-std">STD</span> structure, new toy implementation</td><td>v23–v24, v33, v35</td></tr>
+<tr><td>branch cut → KK healing · dw = φ² · no-horizon-from-bump · Fibonacci no-go · φ-in-couplings</td>
+    <td><span class="tag t-new">NEW</span></td><td>v2–v3, v8C, v18</td></tr>
+<tr><td>1-D fiber = classical (3 proofs) · ladder = entropy = dynamics unification</td>
+    <td><span class="tag t-new">NEW</span> synthesis</td><td>v14–v16, v21</td></tr>
+<tr><td>Golden TEE · cell area 4 ln φ · zero ln-A · (G2)₁ identification · Lucas sector · quotient count</td>
+    <td><span class="tag t-new">NEW</span> framework-derived</td><td>v26–v36</td></tr>
+<tr><td>mass ladder · 21% bursts</td><td><span class="tag t-audit">COND</span> on N=F_k</td><td>v22, v27, v29</td></tr>
+<tr><td>raw labeling count 1.1 nats/cell · φ-power cloak gives no advantage</td>
+    <td><span class="tag t-neg">NEG</span> honest negatives</td><td>v32, v35</td></tr>
+</table>
+
+<h2>§7 — Open problems</h2>
+<div class="card"><span class="tag t-audit">OPEN</span><h3 style="display:inline">N = F_k mechanism</h3>
+<p>T24: lattice uniformity does not select Fibonacci N. Candidate: a dynamical rule where only
+Fibonacci-populated configurations are stationary — self-preserving since F_k − F_{k−1} = F_{k−2}.
+Consistent, not derived.</p></div>
+<div class="card"><span class="tag t-audit">OPEN</span><h3 style="display:inline">T·M prefactor</h3>
+<p>Emergent T·M = 0.04455 = 1.12 × Hawking's 1/(8π). Either a better temperature definition
+(boundary-vs-bulk counting; boxed ensemble showed boundary layers carry ln φ²) or a genuine
+framework prediction.</p></div>
+<div class="card"><span class="tag t-audit">OPEN</span><h3 style="display:inline">Full BSSN/shift/lapse slicing · S³ dynamics</h3>
+<p>T18/T19 are 2+1D conformal; T17 used S¹ fiber. The Hopf S³ bundle dynamics and full
+slicing conditions remain open.</p></div>
+
+<hr>
+<p class="footnote" style="text-align:center">
+FRAYMUS GRAVITY — synthesis of v1–v36 · all theorems runnable: <span class="mono">python examples/vNN_*.py</span><br>
+repo: eyeoverthink/fraymus-gravity · THEORY.md is the source of truth · this document is the reader's edition<br>
+<small class="c">built on the FRAYMUS φ-primitive library: ΦRes(v), N_τ, d_τ=φ, D²=φ+2, c=14/5, ⌊φ⁷⁵⌋</small>
+</p>
+</div>
+</body>
+</html>
