@@ -54,6 +54,12 @@ v10 Accretion disk: 400 particles on calibrated Keplerian orbits with
         weak dissipation inspiral into the hole; swallowed particles
         pile into a frozen shell just outside r_h — the 'frozen infall'
         view. Cumulative accretion ~ linear to 100%.
+v11 Inside view: launch null rays in every direction from r_obs —
+        which directions escape? Escape cone theta_c(r) pinches to ZERO
+        for r < ~5 r_h: the sky is fully dark, every direction ends in
+        the hole (overdeep toy potential traps well outside the formal
+        horizon, consistent with v9's inflated cross-section). Window
+        reopens cliff-like at ~5 r_h.
 ```
 
 ## Key results
