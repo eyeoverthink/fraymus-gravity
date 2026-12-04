@@ -31,6 +31,19 @@ v4  F is SOLVED, not prescribed:  ∇²u = κρ  (Newtonian limit)
 v5  Coupled loop: ρ → solve u → force −∇u moves masses → new ρ → …
         Matter tells space how to curve; curved space tells matter how
         to move. Keplerian shear + self-gravitating collapse.
+v6  Jeans instability: 3000 particles, uniform + scale-invariant noise
+        — structure forms from jitter alone; P(k) growth measured.
+v7  Null geodesics: Fermat n = e^{2u}, r̈ = 2∇u − 2(ṙ·∇u)ṙ.
+        alpha(b) measured: geodesic/Newtonian ratio = 2.04 — the
+        Eddington factor-of-2 (needs g00 as well as g_ij).
+v8  Relativity suite:
+        A) Shapiro delay Δt(b) = ∫(n−1)dl vs a distant reference ray.
+        B) Binary quadrupole Q̈(t) ~ −4ω²Mr_b²cos(2ωt) driving
+           Ψ_tt = ∇²Ψ + S — propagating ripples, cos(2ωt) waveform.
+           (Source must orbit subluminally: R_b·ω < c.)
+        C) Deep well ray capture: 0/40 bound — a smooth conformal bump
+           scatters hard (temporary photon-sphere orbits) but forms NO
+           event horizon; capture needs g00 → 0 or dissipation.
 ```
 
 ## Key results
