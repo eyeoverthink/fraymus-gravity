@@ -60,6 +60,13 @@ v11 Inside view: launch null rays in every direction from r_obs —
         the hole (overdeep toy potential traps well outside the formal
         horizon, consistent with v9's inflated cross-section). Window
         reopens cliff-like at ~5 r_h.
+v12 CALIBRATED: swap the toy metric for true isotropic Schwarzschild,
+        n(r) = (1+M/2r)^3/(1-M/2r), analytic grad ln n.  Measured
+        b_crit(infinity) = 5.23M vs textbook 3 sqrt(3) M = 5.196M —
+        ratio 1.007, within 0.7%.  (Key subtlety: the conserved
+        impact parameter is b_inf = n(r)*r*sin(psi); launch-plane b
+        must be corrected by n(9) ~ 1.245.)  The Fermat ray machinery
+        was exact all along — earlier coefficients were toy metrics.
 ```
 
 ## Key results
