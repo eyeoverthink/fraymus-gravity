@@ -112,6 +112,16 @@ v17 The Hopf promotion: fiber goes complex.  Spinor field chi on the
         CAN tile area — S ~ A/4 is no longer obstructed.  The v14-v16
         wall was dimensionality: real 1-D fiber = classical hidden
         variable; complex fiber over S^2 = qubit geometry.
+v18 The no-go: Fibonacci charge selection fails.  Fields of charge
+        q1, q2 multiply to charge q1+q2 — the charge set must be an
+        additive semigroup.  {F_n} isn't closed (1+3=4 not Fib); its
+        additive closure is ALL of Z (Zeckendorf completeness, fills
+        120/120 integers in ~3 iterations).  Real Gaunt coefficients
+        confirm: Y_3 x Y_3 -> every parity-allowed l3 nonzero,
+        including non-Fibonacci 0,4,6 — the algebra refuses gaps.
+        => consistent theory forces the full Dirac integer tower.
+        phi survives as a COUPLING, not a charge: phi^-a x phi^-b =
+        phi^-(a+b) is a closed group (the v3 ladder was already right).
 ```
 
 ## Key results
