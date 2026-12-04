@@ -42,6 +42,7 @@ calibrated relativity → horizon → entropy audit → quantum boundary.
 | v17 | Hopf promotion: complex fiber over `S²` → `cos²(δ/2)`, CHSH → 2.825, `S ~ A` allowed |
 | v18 | **no-go**: Fibonacci charge selection impossible (Zeckendorf closure → ℤ); φ belongs in couplings |
 | v19 | phyllotaxis microstates: golden cells are area-fair → `S ~ A` holds; Fibonacci cell counts → staircase hugging `A/4`, undershoot `1/φ` |
+| v20 | binary merger: Peters `a⁴` inspiral → quadrupole chirp (rms ↑3×) → merger → damped ringdown |
 
 ## Headline numbers
 

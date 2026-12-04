@@ -127,6 +127,13 @@ and worst-case undershoot `1/phi` (the Fibonacci gap ratio).  A
 falsifiable-looking signature: BH entropy in golden quanta.
 **[new, v19]**
 
+**T14 — The merger trilogy.**  Two calibrated holes on a Peters-style
+`a^4 = a0^4 - 4Ct` inspiral radiate quadrupole waves at `2*omega`:
+far waveform chirps upward (rms x3 approaching merger — amp ~ a^-1,
+freq ~ a^-3/2), then the remnant rings down damped.  The full
+inspiral-merger-ringdown morphology is reproduced in the toy.
+**[std morphology, v20]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
@@ -176,8 +183,8 @@ consistency constraint allows.
 2. ~~Phyllotaxis microstates.~~ **Done — T13**: golden cells are
    area-fair; Fibonacci cell counts give a golden staircase hugging
    A/4 with worst-case undershoot 1/phi.
-3. **Binary merger.** Two v12 holes orbiting: inspiral, ripple burst,
-   ringdown. The last missing GR phenomenon in the suite.
+3. ~~Binary merger.~~ **Done — T14**: inspiral chirp -> merger ->
+   ringdown reproduced; quadrupole `2*omega` radiation throughout.
 4. **3+1 ADM.** Replace instantaneous Poisson with constraint-projected
    evolution — the honest relativistic upgrade.
 5. **Running coupling.** The phi^-n ladder is a geometric "beta
