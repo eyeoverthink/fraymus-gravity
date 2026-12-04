@@ -48,6 +48,7 @@ calibrated relativity → horizon → entropy audit → quantum boundary.
 | v23 | **3+1 ADM**: nonlinear Hamiltonian constraint `∇²u = −e^{2u}(8πρ+K²/4−Λ)` (exact in 2+1D); Λ self-determined by closed universe; K executes real Riccati blow-up → trapped-region freeze |
 | v24 | collapse of the lapse: 1+log-type slicing `α_t = α²K` → α dips to 0.03 at collapse sites, freezing them dynamically — the internal frozen-star mechanism |
 | v25 | Fibonacci anyons: `τ×τ = 1+τ` makes `N_τ` = the v21 transfer matrix; fusion dims `= Fₙ`, `d_τ = φ`, topological entropy `ln φ`; golden F-symbols + pentagon R-phases; braid orbit dense → universal gates |
+| v26 | Golden TEE correction: τ-anyon per cell → `S = ln F_{N−1} = N·lnφ − ln√5` (measured −0.808 vs −0.8047); Fibonacci TEE `−ln D = −0.643`, `D=√(φ+2)`; predicts `S = A/4 − γ_φ` and cell area `4 ln φ = 1.925 l_p²` |
 
 ## Headline numbers
 

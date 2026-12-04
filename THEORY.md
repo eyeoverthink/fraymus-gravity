@@ -200,6 +200,24 @@ v2 'most irrational => never closes' property is literally what makes
 Fibonacci braiding UNIVERSAL for quantum computation (candidate
 platform: nu = 12/5 FQH).  **[std anyon theory, new synthesis]**
 
+**T21 — The golden TEE correction: S = A/4 - gamma_phi.**  Placing
+one tau-anyon per golden cell (v19 x v25): microstates = fusion
+channels Omega = F_{N-1}, so `S = ln F_{N-1}`.  Binet's formula
+supplies the subleading constant for free:
+`ln F_n = n ln phi - ln sqrt(5) + o(1)`; measured intercept
+-0.808 vs -ln sqrt(5) = -0.8047 (slope 0.481244 vs ln phi).  The
+topological-order prediction for the same correction is
+`-ln D` with `D = sqrt(1 + phi^2) = sqrt(phi + 2) = 1.902` ->
+gamma = 0.643.  Either way the model predicts a UNIVERSAL
+NEGATIVE CONSTANT correction to the area law,
+`S = A/4 - O(1)`, which standard microstate counting does not
+produce — a falsifiable-looking signature.  Consistency with the
+A/4 slope fixes the golden cell area `A_cell = 4 ln phi =
+1.925 l_p^2` (vs the bits-value `4 ln 2 = 2.77` — a different
+microscopic quantum of area).  The Fibonacci staircase of v19
+now reads as Fibonacci ANYON POPULATION jumps.
+**[framework-derived, v26]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
