@@ -41,6 +41,7 @@ calibrated relativity → horizon → entropy audit → quantum boundary.
 | v16 | Tsirelson: fiber correlator is classical (CHSH ≤ 2); quantum `−cos δ` → **2.828** |
 | v17 | Hopf promotion: complex fiber over `S²` → `cos²(δ/2)`, CHSH → 2.825, `S ~ A` allowed |
 | v18 | **no-go**: Fibonacci charge selection impossible (Zeckendorf closure → ℤ); φ belongs in couplings |
+| v19 | phyllotaxis microstates: golden cells are area-fair → `S ~ A` holds; Fibonacci cell counts → staircase hugging `A/4`, undershoot `1/φ` |
 
 ## Headline numbers
 

@@ -116,6 +116,17 @@ multiplicative group with constant log-spacing `ln phi`. phi is a
 structure constant of the theory, like theta or an RG eigenvalue —
 it shapes amplitudes and resonances, never the charge set. **[new, v18]**
 
+**T13 — Phyllotaxis microstates: the area law survives golden
+quantization.**  Golden-angle cells on the horizon sphere (spherical
+Fibonacci lattice) are area-fair — measured cell-area dispersion
+std/mean = 0.027 — so `S ∝ A` holds with no extra assumptions; the
+v14–v16 dimensional wall is gone on a 2-D base.  If the cell count
+quantizes to Fibonacci numbers, entropy becomes a golden staircase
+hugging `A/4`: jumps at `M ∝ sqrt(F_n)`, relative step `-> sqrt(phi)`,
+and worst-case undershoot `1/phi` (the Fibonacci gap ratio).  A
+falsifiable-looking signature: BH entropy in golden quanta.
+**[new, v19]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
@@ -162,9 +173,9 @@ consistency constraint allows.
 1. **Dynamical Hopf bundle.** v17 uses static spinors; let the S^3
    field evolve (wave equation on the bundle) — do KK towers on the
    fiber reproduce the golden ladder dynamically?
-2. **Phyllotaxis microstates.** If horizon DOF tile S^2 via golden-angle
-   Voronoi cells, does S = A/4 emerge with F_n cell counts? The one
-   remaining route for phi-structure in the entropy.
+2. ~~Phyllotaxis microstates.~~ **Done — T13**: golden cells are
+   area-fair; Fibonacci cell counts give a golden staircase hugging
+   A/4 with worst-case undershoot 1/phi.
 3. **Binary merger.** Two v12 holes orbiting: inspiral, ripple burst,
    ringdown. The last missing GR phenomenon in the suite.
 4. **3+1 ADM.** Replace instantaneous Poisson with constraint-projected
