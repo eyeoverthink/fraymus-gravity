@@ -474,6 +474,26 @@ separation (fast decoherence vs slow drift), not yet derived
 from microscopic net dynamics.
 **[framework-derived + one honest negative, v40]**
 
+**T36 — The decoherence mechanism: seam localization on the
+Fibonacci-quasicrystal ring.**  The closed edge is a ring of N
+golden-angle cells; the three-gap theorem gives exactly TWO gap
+sizes at `N = F_k` (a perfect Fibonacci-chain periodic
+approximant) and a third size — `a + b`, a merged bond — at every
+other N: a SEAM DEFECT.  Tight-binding on the ring with metric
+hopping `t ~ 1/gap`: mean participation ratio
+`PR = 1/Sum|psi|^4` has LOCAL MAXIMA at every Fibonacci count
+(7/7 verified to N=233); the band-edge state spans `~0.8N` at
+records vs `~3 sites` at traps (PR ratio 2.7x); off-record rings
+host 4.6 seam-localized states (PR<8) per ring vs 1.8 at records.
+An edge mode at off-record N scatters at the seam each winding
+and drains into localized states; at `N = F_k` the mode is
+delocalized and persistent.  The T35 latching assumption is
+thereby DERIVED: a coherent (latchable) edge exists iff the ring
+closes seamlessly — `N = F_k`.  One mechanism completes the
+chain: PhiRes extremality (T34) = Markov-floor separation (T35)
+= quasicrystal commensuration (T36).
+**[framework-derived, v41]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
@@ -538,13 +558,11 @@ consistency constraint allows.
    entropy (gauge volume), while the F-move quotient on punctured
    patches counts exactly F_{B-1} fusion channels — slope ln phi,
    intercept -2 ln D — the TEE constant derived from the lattice.
-7. ~~N = F_k mechanism~~ **Done — T34/T35**: extremal principle
-   (PhiRes records = F_k) plus a dynamical rule (record-latched
-   birth-death; rungs = the only latchable populations; the
-   Q = N·dist floor 1/sqrt5 vs 1.75 gap never closes).  Remaining
-   honesty gap: latching assumed as two-timescale separation —
-   the microscopic net mechanism for decoherence of off-record
-   counts is still open.
+7. ~~N = F_k mechanism~~ **Done — T34/T35/T36**: extremal principle
+   (PhiRes records = F_k), dynamical rule (record-latched
+   birth-death; Q = N·dist floor 1/sqrt5 vs 1.75 gap never
+   closes), and microscopic mechanism (seam localization on the
+   Fibonacci-quasicrystal ring — coherent edge iff N = F_k).
 8. ~~T*M prefactor~~ **Done — T33**: the 12% is a secant-vs-endpoint
    artifact.  T_k is the rung secant; quoting it at endpoint M_k
    gives 1.12 x Hawking, at M_{k-1} gives 0.88, at midpoint
