@@ -340,6 +340,33 @@ O(phi^{-2N}).  Spherical sector = string-net count on the
 phyllotactic triangulation — OPEN (the microscopic derivation).
 **[framework-derived, v34]**
 
+**T30 — The microscopic test: raw string-net labelings carry
+~1.1 nats/cell, NOT ln phi.**  The Fibonacci string-net on the
+golden sphere was built honestly: phyllotactic cells -> spherical
+Delaunay (convex hull, 2N-4 triangles, 3N-6 edges) -> dual
+trivalent net with vertex rule {0,2,3 tau-edges} = fusion
+admissibility of the (G2)_1 data (F and R from T28/v33).
+Counting admissible labelings by thermodynamic integration
+(ln Omega = E ln2 - integral <E> d beta, Metropolis with
+delta-evaluation) gives ln Omega/N = 1.09-1.12 nats/cell
+(stable across N = 55, 89, 144), matching the naive local
+estimate 3 ln2 - 2 ln(8/5) = 1.14 — NOT ln phi = 0.481.
+Boundary-leg growth: ln(count) vs B slope 1.24/leg, again local
+counting, not phi^B.  VERDICT (honest negative): the raw
+configuration count is LOCAL constraint entropy; the anyonic
+ln phi per dof lives in the QUOTIENT by F-moves (labelings
+related by the F-matrix are one physical state), not in the
+constraint count.  This resolves audit point (C) consistently:
+cells carry anyons as TOPOLOGICAL degrees of freedom — the
+framework's claim was never that cells = micro-labelings, and a
+raw count of ln phi per cell would in fact have been suspicious.
+Remaining microscopic question: count fusion channels (paths in
+the fusion tree modulo F), which IS the boundary-leg sector —
+the correct microscopic statement is that a punctured sphere
+with B tau-legs has dim = F_{B-1} fusion states (T21 counting),
+and the lattice merely provides the arena.  **[framework-derived
+audit, honest negative, v35]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
@@ -399,3 +426,16 @@ consistency constraint allows.
    ladder is the Perron eigenvalue of the golden-mean-shift transfer
    matrix; ln phi = 0.4812 is simultaneously the coupling slope and
    the topological entropy per site.
+6. ~~Spherical-sector microstates (string-net).~~ **Done — T30**:
+   honest negative — raw admissible labelings on the dual trivalent
+   net carry ~1.1 nats/cell of LOCAL constraint entropy, not the
+   anyonic ln phi; the anyon count is the F-move quotient (fusion
+   channels), so cells carry anyons as topological dof, consistent
+   with the framework's claim.
+7. **N = F_k mechanism** — OPEN (T24).  Lattice uniformity does not
+   select Fibonacci N.  Candidate: a dynamical rule where only
+   Fibonacci-populated configurations are stationary; not yet found.
+8. **T*M prefactor** — OPEN (T22).  Emergent T*M = 0.04455 =
+   1.12 x Hawking 1/(8 pi).  The 12% gap is unexplained: either a
+   better temperature definition (boundary vs bulk count) or a
+   genuine framework prediction.

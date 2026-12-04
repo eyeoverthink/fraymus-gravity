@@ -57,6 +57,7 @@ calibrated relativity → horizon → entropy audit → quantum boundary.
 | v32 | Cloak ↔ hole dictionary: Pendry blow-up rays `F(straight virtual rays)` hug cavity + exit unshifted (golden-power map cloaks too — any monotone map); `detJ→0` ↔ lapse `α→0`, cavity ↔ horizon — the BH is a cloak run to its singular limit (capture, not guidance) |
 | v33 | **Coherence audit**: golden F-matrix passes pentagon on all 50 channel-tuples (dev 1e-16); hexagon scan on the phase torus **derives** `R^{ττ}_1=e^{4πi/5}`, `R^{ττ}_τ=e^{−3πi/5}` uniquely — pentagon phases are consistency outputs; category fully verified (S,T,F,R) |
 | v34 | Lucas sector: closed-edge horizon counts `tr(T^N)=L_N` → `S=A/4+(−1)^Nφ^{−2N}` no constant; identity `φ√5=φ+2=D²` recasts the open-chain constant as `−2 ln D` = TEE of two boundaries — corrects T21; sphere sector = open string-net problem |
+| v35 | **Microscopic test (honest negative)**: Fibonacci string-net on the golden sphere (hull→Delaunay→dual trivalent net, fusion-admissible labelings) → `lnΩ/N ≈ 1.1 nats/cell` = local constraint entropy, **not** `ln φ`; the anyon entropy lives in the F-move quotient (fusion channels), resolving audit point C consistently |
 
 ## Headline numbers
 
