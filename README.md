@@ -55,6 +55,7 @@ calibrated relativity → horizon → entropy audit → quantum boundary.
 | v30 | No canonical ensemble exists: `Z(β)=ΣF_{N−1}e^{−βM_N}` diverges ∀β (convex summand — the real-BH negative-heat-capacity pathology reproduced); boxed ensemble pins to ~2-state boundary layer with `O(1)` offset `= lnφ²` exactly; microcanonical forced → `ln A` coeff = 0 **stands** |
 | v31 | Golden remnant: cascade terminates at `N=2` → `Ω=F₁=1`, `S=0` (N=1 impossible, `F₀=0`; τ self-dual so `τ×τ→1` allowed); `M_rem=0.277` = 18% of mass; radiated entropy totals S₀ exactly; golden Page curve turns over mid-cascade |
 | v32 | Cloak ↔ hole dictionary: Pendry blow-up rays `F(straight virtual rays)` hug cavity + exit unshifted (golden-power map cloaks too — any monotone map); `detJ→0` ↔ lapse `α→0`, cavity ↔ horizon — the BH is a cloak run to its singular limit (capture, not guidance) |
+| v33 | **Coherence audit**: golden F-matrix passes pentagon on all 50 channel-tuples (dev 1e-16); hexagon scan on the phase torus **derives** `R^{ττ}_1=e^{4πi/5}`, `R^{ττ}_τ=e^{−3πi/5}` uniquely — pentagon phases are consistency outputs; category fully verified (S,T,F,R) |
 
 ## Headline numbers
 

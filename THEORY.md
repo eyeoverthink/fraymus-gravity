@@ -315,6 +315,20 @@ cavity <-> horizon, virtual point <-> singularity, regularized maps
 singular limit: instead of guiding rays around, it captures them
 (v12 physics).  **[synthesis with std transformation optics, v32]**
 
+**T28 — The category is fully verified from within: pentagon exact,
+R-symbols DERIVED.**  The Fibonacci F-symbol `M = [[phi^-1,
+phi^-1/2],[phi^-1/2, -phi^-1]]` satisfies the Mac Lane pentagon
+equation for ALL 50 valid channel-tuples with max deviation 1e-16.
+More: leaving `R^{tt}_1, R^{tt}_t` as unknown phases and scanning
+the phase torus for zeros of the hexagon residual returns a UNIQUE
+solution `(e^{0.8 pi i}, e^{1.4 pi i}) = (e^{4 pi i/5},
+e^{-3 pi i/5})` — the literature R-symbols emerge as OUTPUTS of
+consistency, not inputs (plus the complex-conjugate mirror
+chirality).  Status: S verified (v28), T verified (v28), F verified
+(v33), R derived (v33).  The category's entire data is either
+checked against or produced by its defining coherence equations.
+**[std category theory, new internal audit, v33]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
