@@ -67,6 +67,14 @@ v12 CALIBRATED: swap the toy metric for true isotropic Schwarzschild,
         impact parameter is b_inf = n(r)*r*sin(psi); launch-plane b
         must be corrected by n(9) ~ 1.245.)  The Fermat ray machinery
         was exact all along — earlier coefficients were toy metrics.
+v13 Full lifecycle: calibrated metric back in the DYNAMIC loop.
+        Disk accretes -> each swallowed particle adds to M -> r_h = M/2
+        GROWS in real time (horizon formation is an event, not a preset).
+        Then Hawking evaporation dM/dt = -k/M^2 with outgoing flux
+        particles. Checks: fitted slope dM/dt ~ M^-2.00 exactly;
+        M^3(t) linear with R^2 = 0.95 (residual noise = late-accreting
+        stragglers). kappa is calibrated so the lifetime fills the
+        movie — the law is Hawking's, the coefficient is ours.
 ```
 
 ## Key results
@@ -105,6 +113,14 @@ examples/
   v3_quantized.py    # KK healing + warp-factor curvature + ladder
   v4_poisson.py      # matter sources geometry (Gauss–Bonnet checked)
   v5_dynamics.py     # full matter↔geometry loop
+  v6_jeans.py        # structure from noise + P(k) growth
+  v7_geodesic.py     # null geodesics, Eddington factor-2
+  v8_relativity.py   # Shapiro delay, GW analogue, capture test
+  v9_horizon.py      # lapse-collapse horizon, ray capture
+  v10_accretion.py   # Keplerian disk, frozen-infall shell
+  v11_inside.py      # infalling observer's escape cone
+  v12_schwarzschild.py  # calibrated isotropic metric, b_crit
+  v13_lifecycle.py   # birth, growth, Hawking death of a hole
 outputs/             # generated PNGs / GIFs / MP4s
 ```
 
