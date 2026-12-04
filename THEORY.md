@@ -261,7 +261,9 @@ fair; that is why it is the standard low-discrepancy sampler.
 - CONDITIONAL on the N = F_k conjecture: mass ladder (T22) and the
   ~21% burst spectrum.  Only candidate mechanism: Fibonacci-sized
   transitions are self-preserving (F_k - F_{k-1} = F_{k-2}) —
-  consistent, not derived.  Status: OPEN problem.
+  consistent, not derived.  Status: upgraded by T34 — lattice
+  coherence records select exactly N = F_k (extremal principle;
+  a full dynamics remains open).
 **[audit theorem, v29]**
 
 **T25 — The canonical ensemble does not exist; microcanonical is
@@ -428,6 +430,25 @@ between midpoint conventions is a genuine discreteness correction
 of order the ladder's fractional spacing `1 - phi^{-1/2}`.
 **[framework-derived, v38]**
 
+**T34 — Record-resonance stationarity: the horizon count is a
+record of lattice coherence.**  Define coherence by the library
+primitive `PhiRes(N) = 1 - 2 dist(N phi, Z)`.  The best-
+approximant theorem (continued fractions, 2nd kind): for all
+`N < F_{k+1}`, `dist(N phi, Z)` is minimized at `N = F_k` — i.e.
+`PhiRes(N) <= PhiRes(F_k)`, verified exhaustively to `N = 2583`.
+Record highs of PhiRes occur EXACTLY at `N = F_k`; non-Fibonacci
+semiconvergents score high but are never records (threshold
+gating alone admits impostors — record-taking is the correct
+rule).  Exact residual: `F_k phi - F_{k+1} = (-1)^{k+1} phi^{-k}`
+— alternating Lucas parity, the same family as T29's `+-phi^{-2N}`
+ring residual and T31's Binet detuning.  Any coherence-increasing
+relaxation stalls at a record => stationary counts are F_k.
+Scope: this is an EXTREMAL selection principle — a complete
+dynamical derivation (which N a given dynamics lands on) remains
+open — but the conditional theorems T22/T27 now rest on a
+stationarity rule rather than bare assumption.
+**[framework-derived (extremal principle), v39]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
@@ -492,9 +513,11 @@ consistency constraint allows.
    entropy (gauge volume), while the F-move quotient on punctured
    patches counts exactly F_{B-1} fusion channels — slope ln phi,
    intercept -2 ln D — the TEE constant derived from the lattice.
-7. **N = F_k mechanism** — OPEN (T24).  Lattice uniformity does not
-   select Fibonacci N.  Candidate: a dynamical rule where only
-   Fibonacci-populated configurations are stationary; not yet found.
+7. **N = F_k mechanism** — UPGRADED (T24/T34).  Lattice uniformity
+   does not select Fibonacci N, but lattice COHERENCE does: PhiRes
+   record highs sit exactly at N = F_k (best-approximant theorem,
+   verified to N=2583).  Extremal principle established; a full
+   dynamical rule landing on the records remains open.
 8. ~~T*M prefactor~~ **Done — T33**: the 12% is a secant-vs-endpoint
    artifact.  T_k is the rung secant; quoting it at endpoint M_k
    gives 1.12 x Hawking, at M_{k-1} gives 0.88, at midpoint
