@@ -85,6 +85,16 @@ v14 Entropy audit: count the v3 winding modes ON the horizon circle
         side of the ledger.  GSL check: S_BH + S_rad stays ~flat in
         evaporation; S_fib + S_rad balloons — the tower can't hold
         the hole's information.
+v15 The combinatorial ladder (Zeckendorf loophole, tested): richer
+        countings of the same Fibonacci spectrum, exact big-int DP.
+        distinct subsets -> S ~ ln A (slope 0.07); unordered partitions
+        -> S ~ ln^2 A (0.15); ORDERED compositions (paths on the fiber)
+        -> S ~ 0.639*C ~ sqrt(A) — slope 0.500 exactly, exponential in
+        C.  The growth rate rho = 0.5276 solves sum rho^{F_n} = 1 — a
+        constant set purely by phi.  But sqrt(A) is still a full
+        sqrt(A) short of A/4: NO 1-D mode counting reaches holography.
+        Area-law entropy requires 2-D-extensive degrees of freedom —
+        microstates must tile the surface, not wind around a fiber.
 ```
 
 ## Key results
@@ -132,6 +142,7 @@ examples/
   v12_schwarzschild.py  # calibrated isotropic metric, b_crit
   v13_lifecycle.py   # birth, growth, Hawking death of a hole
   v14_entropy.py     # Fibonacci microstates vs Bekenstein-Hawking
+  v15_zeckendorf.py  # combinatorial ladder: subsets→partitions→compositions→tiles
 outputs/             # generated PNGs / GIFs / MP4s
 ```
 
