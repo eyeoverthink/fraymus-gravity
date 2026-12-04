@@ -223,8 +223,9 @@ radiating fraction `1 - 1/sqrt(phi) = 0.213849` of remaining mass
 (~21% quanta), successive burst energies in ratio `1/sqrt(phi)`.
 Per-burst temperature `T_k = dM_k/dS_k` (with `dS_k = F_{k-2} ln phi`)
 satisfies `T*M -> phi^2(1-phi^{-1/2})/(4pi) = 0.0446 = 1.12 x` the
-Hawking product `1/(8pi)` — **T ~ 1/M EMERGES from combinatorics**,
-not input.  Log-correction audit: `ln F_n = n ln phi - ln sqrt5 +
+Hawking product `1/(8pi)` — the prefactor is a secant-vs-endpoint
+evaluation artifact, resolved in T33 — **T ~ 1/M EMERGES from
+combinatorics**, not input.  Log-correction audit: `ln F_n = n ln phi - ln sqrt5 +
 ln(1 - (-1)^n phi^{-2n})` — the residual is exponential (phi^{-2n},
 measured to the float64 floor) with ALTERNATING sign (Lucas parity),
 so the coefficient of `ln A` is ZERO vs the `-3/2` of LQG/Cardy
@@ -411,6 +412,22 @@ S-matrix squared IS the vacuum entanglement spectrum;
 toy, holography is not an axiom but a theorem of the counting.
 **[framework-derived, v37]**
 
+**T33 — The T*M prefactor is a secant-vs-endpoint bookkeeping
+artifact.**  T22's `T_k = dM/dS` is a SECANT slope over one ladder
+rung; v27 multiplied it by the endpoint mass `M_k`, giving
+`2 phi^2 (1 - phi^{-1/2})/(8 pi) = 0.0446 = 1.12 x` Hawking.
+Hawking's `1/(8 pi M)` is a TANGENT.  Evaluating the same T_k at
+the other endpoint gives 0.880 — Hawking sits INSIDE the bracket.
+At the geometric mean the product is 0.993 x, at the entropy
+midpoint 1.007 x, and at the mean-value point
+`M* = dS/(8 pi dM) = 0.8931 M_k` it equals `1/(8 pi)` EXACTLY —
+guaranteed to exist in every rung since `S = A/4 - 2 ln D` is
+smooth (T21/T31).  The 12% was never a discrepancy: it encodes
+where the mass sits in the burst interval.  The residual ~0.7%
+between midpoint conventions is a genuine discreteness correction
+of order the ladder's fractional spacing `1 - phi^{-1/2}`.
+**[framework-derived, v38]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
@@ -478,7 +495,8 @@ consistency constraint allows.
 7. **N = F_k mechanism** — OPEN (T24).  Lattice uniformity does not
    select Fibonacci N.  Candidate: a dynamical rule where only
    Fibonacci-populated configurations are stationary; not yet found.
-8. **T*M prefactor** — OPEN (T22).  Emergent T*M = 0.04455 =
-   1.12 x Hawking 1/(8 pi).  The 12% gap is unexplained: either a
-   better temperature definition (boundary vs bulk count) or a
-   genuine framework prediction.
+8. ~~T*M prefactor~~ **Done — T33**: the 12% is a secant-vs-endpoint
+   artifact.  T_k is the rung secant; quoting it at endpoint M_k
+   gives 1.12 x Hawking, at M_{k-1} gives 0.88, at midpoint
+   conventions ~1.000, and at the mean-value mass M* = 0.893 M_k
+   exactly 1/(8 pi).  Residual ~0.7% = real discreteness correction.
