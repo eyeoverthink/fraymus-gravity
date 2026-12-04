@@ -234,6 +234,22 @@ so the coefficient of `ln A` is ZERO vs the `-3/2` of LQG/Cardy
 counting — a falsifiable difference from standard microstate counts.
 **[framework-derived, v27]**
 
+**T23 — The golden category is IDENTIFIED: it is (G2)_1.**  Complete
+modular data computed: `S = (1/D)[[1,phi],[phi,-1]]` with
+`D = sqrt(phi+2)`, `T = diag(1, e^{4 pi i/5})`.  Verified: `S^2 = I`;
+the Verlinde formula regenerates `tau x tau = 1 + tau` from S alone;
+`(ST)^3 = Theta I` with `Theta = e^{i 7pi/10}` exactly -> the
+Gauss-Milgram sum yields chiral central charge `c = 14/5 mod 8`
+(measured 2.8000).  This modular data is precisely the (G2)_1 WZW
+category (equivalently (F4)_1) — the Wess-Zumino-Witten model of an
+EXCEPTIONAL Lie group at level 1, `c = 14k/(k+4)`.  The quantum
+dimension of G2's 7-dimensional fundamental at level 1 IS phi: the
+golden ratio is not an arbitrary parameter, it lives inside
+exceptional Lie theory.  If the horizon is the edge of this phase,
+its chiral edge CFT has `c = 14/5` -> quantized thermal Hall
+conductance `kappa = (14/5) kappa_0 T` (kappa_0 = pi^2 k_B^2/3h).
+**[std category theory, new synthesis, v28]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
