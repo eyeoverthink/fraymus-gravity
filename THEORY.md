@@ -367,6 +367,34 @@ with B tau-legs has dim = F_{B-1} fusion states (T21 counting),
 and the lattice merely provides the arena.  **[framework-derived
 audit, honest negative, v35]**
 
+**T31 — The quotient count: punctured-disk fusion channels =
+F_{B-1} ON the real net, slope ln phi, intercept -2 ln D.**  T30
+said the anyon count lives in the F-move quotient; v36 computes
+it.  Disk patches of the v35 dual net carry B boundary legs
+(cyclic order from embedding angles); the fusion-space basis is
+labelings of a trivalent fusion tree on those legs, counted by
+tree DP with the v25/v35 admissibility data.  Three different
+tree shapes on the same cyclic boundary — comb (sequential
+fusion), 3-arc balanced, reversed comb — give IDENTICAL counts
+on every patch = the closed form `(N_tau^B)[1][1]` = F_{B-1},
+where N_tau = [[0,1],[1,1]] is the SAME golden-mean-shift
+matrix as v21/T15.  That tree-independence IS F-move invariance
+demonstrated on the real geometry.  Mixed-boundary labelings
+(some legs = 1) match the ordered fusion-matrix product on the
+actual cyclic sequence for every shift — the embedding order is
+the fusion order.  `ln count` vs B: slope 0.4811 = ln phi
+(the anyonic dof per boundary leg, DERIVED from the lattice)
+and intercept -1.285 ~ -2 ln D = -1.286 — T21's TEE constant
+recovered from the quotient, closing T30's open item.  The
+sub-constant correction is the Binet detuning
+`dist(phi^{B-1}/sqrt5, Z)` = the library's PhiRes coordinate:
+`PhiRes(phi^{B-2}/sqrt5) = 1 - 2*detune` exactly; its parity
+oscillation is the open-chain image of T29's `+-phi^{-2N}` ring
+residual.  Net of T30+T31: raw labelings carry ~1.1 nats/cell
+of gauge volume; the physical anyon entropy `B ln phi - 2 ln D`
+is the quotient — both halves now computed on the golden sphere.
+**[framework-derived, v36]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
@@ -426,12 +454,11 @@ consistency constraint allows.
    ladder is the Perron eigenvalue of the golden-mean-shift transfer
    matrix; ln phi = 0.4812 is simultaneously the coupling slope and
    the topological entropy per site.
-6. ~~Spherical-sector microstates (string-net).~~ **Done — T30**:
-   honest negative — raw admissible labelings on the dual trivalent
-   net carry ~1.1 nats/cell of LOCAL constraint entropy, not the
-   anyonic ln phi; the anyon count is the F-move quotient (fusion
-   channels), so cells carry anyons as topological dof, consistent
-   with the framework's claim.
+6. ~~Spherical-sector microstates (string-net).~~ **Done — T30/T31**:
+   raw admissible labelings carry ~1.1 nats/cell of LOCAL constraint
+   entropy (gauge volume), while the F-move quotient on punctured
+   patches counts exactly F_{B-1} fusion channels — slope ln phi,
+   intercept -2 ln D — the TEE constant derived from the lattice.
 7. **N = F_k mechanism** — OPEN (T24).  Lattice uniformity does not
    select Fibonacci N.  Candidate: a dynamical rule where only
    Fibonacci-populated configurations are stationary; not yet found.

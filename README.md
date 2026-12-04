@@ -58,6 +58,7 @@ calibrated relativity → horizon → entropy audit → quantum boundary.
 | v33 | **Coherence audit**: golden F-matrix passes pentagon on all 50 channel-tuples (dev 1e-16); hexagon scan on the phase torus **derives** `R^{ττ}_1=e^{4πi/5}`, `R^{ττ}_τ=e^{−3πi/5}` uniquely — pentagon phases are consistency outputs; category fully verified (S,T,F,R) |
 | v34 | Lucas sector: closed-edge horizon counts `tr(T^N)=L_N` → `S=A/4+(−1)^Nφ^{−2N}` no constant; identity `φ√5=φ+2=D²` recasts the open-chain constant as `−2 ln D` = TEE of two boundaries — corrects T21; sphere sector = open string-net problem |
 | v35 | **Microscopic test (honest negative)**: Fibonacci string-net on the golden sphere (hull→Delaunay→dual trivalent net, fusion-admissible labelings) → `lnΩ/N ≈ 1.1 nats/cell` = local constraint entropy, **not** `ln φ`; the anyon entropy lives in the F-move quotient (fusion channels), resolving audit point C consistently |
+| v36 | **The quotient computed**: punctured disk patches of the real net with B τ-legs → fusion-channel count via tree DP; comb/pairwise/reversed trees give **identical counts = F_{B−1}** on every patch (F-move invariance on the real geometry); slope `0.4811 = ln φ` (anyonic dof per boundary leg, derived) and intercept `−1.285 ≈ −2 ln D` (T21's TEE constant, derived); mixed-boundary labelings match the ordered fusion-matrix product |
 
 ## Headline numbers
 
