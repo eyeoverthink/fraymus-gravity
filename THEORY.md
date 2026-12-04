@@ -117,7 +117,7 @@ structure constant of the theory, like theta or an RG eigenvalue —
 it shapes amplitudes and resonances, never the charge set. **[new, v18]**
 
 **T13 — Phyllotaxis microstates: the area law survives golden
-quantization.**  Golden-angle cells on the horizon sphere (spherical
+quantization.**  (Staircase part CONDITIONAL on N = F_k — see T24.)  Golden-angle cells on the horizon sphere (spherical
 Fibonacci lattice) are area-fair — measured cell-area dispersion
 std/mean = 0.027 — so `S ∝ A` holds with no extra assumptions; the
 v14–v16 dimensional wall is gone on a 2-D base.  If the cell count
@@ -219,7 +219,8 @@ now reads as Fibonacci ANYON POPULATION jumps.
 **[framework-derived, v26]**
 
 **T22 — Golden thermodynamics: mass ladder, burst evaporation,
-emergent T ~ 1/M.**  N = F_k cells quantize the mass spectrum:
+emergent T ~ 1/M.**  (CONDITIONAL on the N = F_k conjecture — see T24.)
+N = F_k cells quantize the mass spectrum:
 `M_k = sqrt(F_k ln phi / 4pi)`, `M_{k+1}/M_k -> sqrt(phi)` (measured
 1.272020).  Evaporation descends the ladder in discrete bursts, each
 radiating fraction `1 - 1/sqrt(phi) = 0.213849` of remaining mass
@@ -249,6 +250,22 @@ exceptional Lie theory.  If the horizon is the edge of this phase,
 its chiral edge CFT has `c = 14/5` -> quantized thermal Hall
 conductance `kappa = (14/5) kappa_0 T` (kappa_0 = pi^2 k_B^2/3h).
 **[std category theory, new synthesis, v28]**
+
+**T24 — AUDIT: Fibonacci population quantization is conjecture, not
+derivation.**  Adversarial test: measured nearest-neighbor-distance
+CV of the golden-angle spherical lattice for EVERY N in [180,1200].
+Fibonacci counts show NO systematic uniformity advantage — percentiles
+86 (233), 80 (610), 19 (377), 9 (987).  The golden angle makes ALL N
+fair; that is why it is the standard low-discrepancy sampler.
+**Consequence — the claims split:**
+- UNCONDITIONAL (need only "one tau-anyon per cell", valid for every
+  integer N since Omega = F_{N-1} for all N): S = A/4 - ln sqrt5,
+  cell area 4 ln phi, zero ln-A term, modular data/c = 14/5.
+- CONDITIONAL on the N = F_k conjecture: mass ladder (T22) and the
+  ~21% burst spectrum.  Only candidate mechanism: Fibonacci-sized
+  transitions are self-preserving (F_k - F_{k-1} = F_{k-2}) —
+  consistent, not derived.  Status: OPEN problem.
+**[audit theorem, v29]**
 
 ---
 

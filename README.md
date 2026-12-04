@@ -51,6 +51,7 @@ calibrated relativity → horizon → entropy audit → quantum boundary.
 | v26 | Golden TEE correction: τ-anyon per cell → `S = ln F_{N−1} = N·lnφ − ln√5` (measured −0.808 vs −0.8047); Fibonacci TEE `−ln D = −0.643`, `D=√(φ+2)`; predicts `S = A/4 − γ_φ` and cell area `4 ln φ = 1.925 l_p²` |
 | v27 | Golden thermodynamics: mass ladder `M_k = √(F_k·lnφ/4π)`, ratio → `√φ`; evaporation in bursts of `21.4%` of mass (`1−1/√φ`); burst temperature recovers `T·M → 0.045 = 1.12×` Hawking — `T~1/M` emerges; **zero `ln A` correction** vs LQG's `−3/2` |
 | v28 | Modular data identified: `S=(1/D)[[1,φ],[φ,−1]]`, `S²=I`, `(ST)³=e^{i7π/10}I` → **`c = 14/5 mod 8`** — the category is `(G2)₁`, an exceptional-group WZW; φ = q-dim of G2's 7-dim fundamental; horizon edge → thermal Hall `κ = (14/5)κ₀T` |
+| v29 | **Adversarial audit**: Fibonacci-N quantization is conjecture — uniformity scan of all N∈[180,1200] shows no Fibonacci advantage (percentiles 9–86). Core law `S=A/4−ln√5`, `A_cell=4lnφ`, c=14/5 survive unconditionally; mass ladder/bursts downgraded to conditional |
 
 ## Headline numbers
 
