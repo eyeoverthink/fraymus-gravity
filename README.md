@@ -75,6 +75,16 @@ v13 Full lifecycle: calibrated metric back in the DYNAMIC loop.
         M^3(t) linear with R^2 = 0.95 (residual noise = late-accreting
         stragglers). kappa is calibrated so the lifetime fills the
         movie — the law is Hawking's, the coefficient is ours.
+v14 Entropy audit: count the v3 winding modes ON the horizon circle
+        (F_n <= C/lambda_P) as microstates.  Verdict: the golden tower
+        gives S ~ ln A (binary) or (ln A)^2 (g_n = phi^n degeneracy),
+        vs Bekenstein-Hawking S = A/4 — undercounted by e^A.  Even a
+        dense integer spectrum only reaches sqrt(A).  Holographic
+        scaling needs EXPONENTIALLY many modes per decade: the
+        Fibonacci spectrum, sparsest possible, is exactly the wrong
+        side of the ledger.  GSL check: S_BH + S_rad stays ~flat in
+        evaporation; S_fib + S_rad balloons — the tower can't hold
+        the hole's information.
 ```
 
 ## Key results
@@ -121,6 +131,7 @@ examples/
   v11_inside.py      # infalling observer's escape cone
   v12_schwarzschild.py  # calibrated isotropic metric, b_crit
   v13_lifecycle.py   # birth, growth, Hawking death of a hole
+  v14_entropy.py     # Fibonacci microstates vs Bekenstein-Hawking
 outputs/             # generated PNGs / GIFs / MP4s
 ```
 
