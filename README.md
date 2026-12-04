@@ -43,6 +43,7 @@ calibrated relativity → horizon → entropy audit → quantum boundary.
 | v18 | **no-go**: Fibonacci charge selection impossible (Zeckendorf closure → ℤ); φ belongs in couplings |
 | v19 | phyllotaxis microstates: golden cells are area-fair → `S ~ A` holds; Fibonacci cell counts → staircase hugging `A/4`, undershoot `1/φ` |
 | v20 | binary merger: Peters `a⁴` inspiral → quadrupole chirp (rms ↑3×) → merger → damped ringdown |
+| v21 | the ladder IS the entropy: hard-core lattice gas counted by `F_{N+2}` (rings → Lucas numbers); `S/site → ln φ` = coupling slope; φ = Perron eigenvalue of `T` |
 
 ## Headline numbers
 

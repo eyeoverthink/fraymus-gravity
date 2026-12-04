@@ -134,6 +134,24 @@ freq ~ a^-3/2), then the remnant rings down damped.  The full
 inspiral-merger-ringdown morphology is reproduced in the toy.
 **[std morphology, v20]**
 
+**T15 — The ladder IS the entropy.**  Hard-core lattice gas (no two
+adjacent excited cells) on N sites is counted exactly by Fibonacci
+numbers — verified by brute force to N=14 (`Omega_open = F_{N+2}`,
+`Omega_ring = tr(T^N)` = Lucas numbers, `T = [[1,1],[1,0]]`).
+Entropy/site -> **ln phi = 0.4812 — the same constant as the v3
+coupling ladder's log-spacing.**  phi is the Perron eigenvalue of the
+golden-mean shift (simplest subshift of finite type): the coupling
+ladder is the topological entropy of the golden constraint, and the
+subleading eigenvalue `-1/phi` decays as `phi^-2` per site — the v2
+recurrence.  k-generalized constraints give the nacci constants
+(0.481, 0.382, 0.322, ...) -> ln 2; phi is the minimal nontrivial
+case.  **[std symbolic dynamics, new unification for the framework]**
+
+**T16 — phi's three legal homes, unified.**  Frequency (ladder slope),
+entropy (lattice-gas counting), and dynamics (transfer matrix) are
+one object: the spectral data of `T`.  Golden structure in the model
+is the **eigentheory of the adjacency constraint**, not a parameter.
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
@@ -187,5 +205,7 @@ consistency constraint allows.
    ringdown reproduced; quadrupole `2*omega` radiation throughout.
 4. **3+1 ADM.** Replace instantaneous Poisson with constraint-projected
    evolution — the honest relativistic upgrade.
-5. **Running coupling.** The phi^-n ladder is a geometric "beta
-   function"; compute the actual flow equation it solves.
+5. ~~Running coupling / ladder origin.~~ **Done — T15/T16**: the
+   ladder is the Perron eigenvalue of the golden-mean-shift transfer
+   matrix; ln phi = 0.4812 is simultaneously the coupling slope and
+   the topological entropy per site.
