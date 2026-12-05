@@ -501,6 +501,23 @@ chain: PhiRes extremality (T34) = Markov-floor separation (T35)
 = quasicrystal commensuration (T36).
 **[framework-derived, v41]**
 
+**T37 — The golden Page curve: a QUANTIZED entanglement peak.**
+Descending the T35 rung ladder, each burst `k -> k-1` emits one
+quantum carrying `e_k = F_{k-2} ln phi` (shrink factor 1/phi per
+rung — the first burst alone carries `1/phi^2 = 38.2%` of S_0:
+front-loaded radiation).  In the random-state model
+`E = min(R, S)`: the turnover `R = S` at `F_k = F_K/2` is jumped
+by the discrete ladder — the two rungs straddling it
+(`F_{K-1} = phi^{-1} F_K` and `F_{K-2} = phi^{-2} F_K`) BOTH give
+`E = phi^{-2} S_0`, since `1 - phi^{-1} = phi^{-2}` is the golden
+identity.  E_max = S_0/phi^2 = 38.2%, FLAT over two rungs — the
+continuum Page value S_0/2 is unreachable.  The cascade then
+dumps to the remnant F_3 (Omega = 1, S = 0), returning E to zero
+exactly.  Falsifiable discriminator: peak entanglement fraction
+`1/phi^2` vs `1/2` — a discrete-lattice signature that would
+survive in any geometric-run ladder model.
+**[framework-derived, v42]**
+
 ---
 
 ## Why everything settles to `2 sqrt(2)` (the v16 answer)
