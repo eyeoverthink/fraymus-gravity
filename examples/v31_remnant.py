@@ -16,36 +16,24 @@ Omega = 1, S = 0 — a UNIQUE microstate.
   * Remnant mass M_rem = sqrt(2 ln phi / 4 pi) ~ 0.277 (model units).
   * Final entropy S = 0: the remnant is a PURE state.
 
-The toy's answer to the information problem: the radiation carried
-out the entropy in golden quanta, and the final state is unique —
-there is no degenerate remnant sector to hide information in.
-(Page-curve check: radiated entropy catches the falling hole entropy
-mid-descent — the turnover real Page curves require.)
-
-Honest caveat: this is unitarity RESTORED BY CONSTRUCTION of the
-counting (Omega -> 1), a worked example of a remnant resolution —
-not a derivation that information survives.
+The dimension-one endpoint fixes the remaining entropy budget.
+Subtracting it from the initial budget defines a cumulative transfer.
+This construction supplies no radiation state or evolution.
 """
 import numpy as np
 import matplotlib.pyplot as plt
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from fraymus.model import PHI
+from fraymus.entropy import vacuum_channels, vacuum_entropy
 
 LNP = np.log(PHI)
 A_CELL = 4 * LNP
 
-_FIBT = [1, 1]
-for _ in range(200):
-    _FIBT.append(_FIBT[-1] + _FIBT[-2])
-_FIBT = np.array(_FIBT, float)          # _FIBT[i] = F_{i+1}
-
 def S_of(N):
-    """ln F_{N-1}, EXACT (Binet fails at small n: F_1 = 1 -> S = 0)."""
-    N = np.asarray(N, int)
-    out = np.zeros(np.shape(N), float)
-    m = N >= 2
-    out[m] = np.log(_FIBT[N[m] - 2])
+    """Log dimension of the vacuum sector for each cell count."""
+    cells = np.asarray(N)
+    out = np.array([vacuum_entropy(count) for count in cells.flat]).reshape(cells.shape)
     return float(out) if out.ndim == 0 else out
 
 def M_of(N):
@@ -67,13 +55,13 @@ print(f"Fibonacci cascade: {len(path_fib)-1} bursts; all-N: {len(path_all)-1} st
 
 # Page curve (radiation carries lost entropy): S_rad = S0 - S(N)
 desc = np.array(path_fib[::-1])                            # 55 -> 2 descending
-S_fib = S_of(desc);  Srad_fib = S0 - S_fib
+S_fib = S_of(desc);  Srad_fib = S_fib[0] - S_fib
 S_all = S_of(np.array(path_all));  Srad_all = S0 - S_all
-page_i = np.argmin(np.abs(S_fib - Srad_fib))
-print(f"\nPage point (Fibonacci): after burst {page_i}, "
-      f"N={desc[page_i]}, S_BH=S_rad={S_fib[page_i]:.1f}")
-print(f"radiated entropy at end = {Srad_all[-1]:.2f} = initial S0 = {S0:.2f}"
-      f"  (all entropy accounted)")
+page_i = np.argmax(np.minimum(S_fib, Srad_fib))
+print(f"\nEnvelope peak (Fibonacci): after burst {page_i}, "
+      f"N={desc[page_i]}, S_remaining={S_fib[page_i]:.2f}, S_transferred={Srad_fib[page_i]:.2f}")
+print(f"Final transferred budget: all-N {Srad_all[-1]:.2f} of {S0:.2f}; "
+      f"Fibonacci {Srad_fib[-1]:.2f} of {S_fib[0]:.2f}")
 
 # ---- figure ---------------------------------------------------------------
 fig = plt.figure(figsize=(16, 9))
@@ -96,7 +84,7 @@ axa.legend(); axa.grid(alpha=0.3)
 
 axb = fig.add_subplot(gs[1, 0])
 Ns = np.arange(1, 13)
-omeg = np.array([0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89])   # F_{N-1}
+omeg = np.array([vacuum_channels(count) for count in Ns])
 cols = ['crimson' if o == 0 else ('gold' if o == 1 else 'steelblue')
         for o in omeg]
 axb.bar(Ns, omeg, color=cols, edgecolor='k', lw=0.5)
@@ -108,10 +96,9 @@ axc = fig.add_subplot(gs[1, 1])
 steps_f = np.arange(len(path_fib))
 axc.plot(steps_f, S_fib, 'o-', color='teal', label='S_BH remaining')
 axc.plot(steps_f, Srad_fib, 's--', color='darkorange', label='S radiated')
-axc.axvline(page_i, color='r', ls=':', label='Page point')
+axc.axvline(page_i, color='r', ls=':', label='envelope peak')
 axc.set(xlabel='burst index (Fibonacci cascade)', ylabel='S',
-        title='C) golden Page curve: radiation entropy overtakes\n'
-              'hole entropy mid-cascade, totals S0 exactly')
+        title='C) Fibonacci descent: remaining and transferred budgets')
 axc.legend(fontsize=8); axc.grid(alpha=0.3)
 
 axt = fig.add_subplot(gs[1, 2]); axt.axis('off')

@@ -12,8 +12,8 @@ S = ln F_{N-1}):
     ~21% of remaining mass per burst.  Successive burst energies in
     ratio 1/sqrt(phi).
 
-  * Entropy drop per transition: dS_k = (F_k - F_{k-1}) ln phi
-                                    = F_{k-2} ln phi
+  * Entropy drop per transition: dS_k = ln F_(F_k-1) - ln F_(F_{k-1}-1).
+    At large k, dS_k approaches F_{k-2} ln phi
     => effective temperature T_k = dM_k / dS_k.
     Check: does T_k ~ 1/M_k (Hawking) fall out?
 
@@ -25,21 +25,16 @@ S = ln F_{N-1}):
 """
 import numpy as np
 import matplotlib.pyplot as plt
-import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+from fraymus.entropy import fibonacci
 from fraymus.model import PHI
-
-FIB = [1, 1]
-for _ in range(120):
-    FIB.append(FIB[-1] + FIB[-2])
-F = np.array(FIB, float)
 
 LNP = np.log(PHI)
 A_CELL = 4 * LNP                       # from v26
 
 # ---- golden mass ladder -----------------------------------------------
-k = np.arange(5, 45)                   # skip tiny holes
-M = np.sqrt(F[k] * LNP / (4 * np.pi))  # M_k^2 = F_k ln phi / 4pi
+k = np.arange(6, 46)
+cells = np.array([fibonacci(rank) for rank in k])
+M = np.sqrt(cells * LNP / (4 * np.pi))
 ratio_M = M[1:] / M[:-1]
 print(f"M_(k+1)/M_k -> {ratio_M[-1]:.6f}   (sqrt(phi) = {np.sqrt(PHI):.6f})")
 
@@ -51,8 +46,9 @@ burstrat = dM[:-1] / dM[1:]
 print(f"successive burst ratio -> {burstrat[-1]:.6f}   (1/sqrt(phi) = {1/np.sqrt(PHI):.6f})")
 
 # ---- effective temperature ---------------------------------------------
-# dS_k = (F_k - F_{k-1}) ln phi = F_{k-2} ln phi
-dS = F[k[1:] - 2] * LNP
+indices = cells - 1
+binet_residual = np.log1p(-(-1.0)**indices * np.exp(-2 * LNP * indices))
+dS = np.diff(cells) * LNP + np.diff(binet_residual)
 T = dM / dS
 TM = T * M[1:]
 hawking = 1 / (8 * np.pi)
@@ -63,8 +59,7 @@ print(f"predicted prefactor phi^2 (1-phi^-1/2)/(4pi) = "
 
 # ---- log-correction audit ----------------------------------------------
 n = np.arange(3, 90)
-lnF = np.array([np.log(float(FIB[i])) for i in n - 1])   # FIB[i] = F_{i+1} -> ln F_n
-res = lnF - (n * LNP - np.log(np.sqrt(5)))               # ln F_n = n ln phi - ln sqrt5 + r_n
+res = np.log1p(-(-1.0)**n * np.exp(-2 * LNP * n))
 print(f"\nresidual ln F_n - [n ln phi - ln sqrt5]:")
 print(f"  at N=10: {res[7]:.2e}   N=40: {res[37]:.2e}   N=80: {res[77]:.2e}")
 nz = np.abs(res) > 1e-17
@@ -104,7 +99,7 @@ axc.axhline(hawking, color='r', ls='--', label=f'Hawking 1/(8pi) = {hawking:.4f}
 axc.axhline(TM[-1], color='teal', ls=':',
             label=f'golden limit {TM[-1]:.4f} = phi^2(1-phi^-1/2)/(4pi)')
 axc.set(xscale='log', xlabel='M', ylabel='T * M',
-        title='C) burst temperature recovers T ~ 1/M, prefactor 1.12x Hawking')
+        title='C) burst temperature recovers T ~ 1/M, upper-endpoint convention (see v38)')
 axc.legend(fontsize=8); axc.grid(alpha=0.3, which='both')
 
 axd = fig.add_subplot(gs[1, 2])
@@ -124,7 +119,7 @@ axt.text(0, 1,
     "Bursts: each transition radiates dM = 0.214 M (fraction 1 - 1/sqrt(phi));\n"
     "        successive burst energies step by 1/sqrt(phi).\n"
     "Temperature:  T_k = dM/dS -> T*M -> phi^2(1-phi^-1/2)/(4pi) = 0.045\n"
-    "        = 1.12 x the Hawking product.  T ~ 1/M EMERGES from combinatorics.\n"
+    "        This uses the upper endpoint. See v38 for the secant convention.\n"
     "Log correction: ln F_{N-1} has NO ln N term (residual exp-small,\n"
     "        alternating sign) -> golden counting predicts ln-A coefficient 0\n"
     "        vs the -3/2 of LQG/Cardy counting.  Falsifiable difference.\n\n"

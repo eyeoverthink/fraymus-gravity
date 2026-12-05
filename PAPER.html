@@ -95,8 +95,7 @@ survives only as constant inter-mode phase offsets. Remaining singularity: a vor
 Self-overlap spectrum shows revivals exactly there.</p></div>
 
 <div class="card"><span class="tag t-std">STD</span><h3 style="display:inline">T3 — Gauss–Bonnet consistency</h3><span class="v">v4</span>
-<p>On the periodic grid <span class="eq">∫K e^{2u}dA ≈ 0</span>: every negative-curvature well
-carries a compensating positive ring. Compact topology forbids one-way curvature.</p></div>
+<p>The periodic Poisson solve projects out mean density and fixes zero mean potential. The periodic five-point Laplacian makes <span class="eq">∫K e^{2u}dA</span> vanish to roundoff by telescoping. An analytic-field regression checks the local curvature separately.</p></div>
 
 <div class="card"><span class="tag t-std">STD</span><h3 style="display:inline">T4 — Null geodesics deflect at exactly 2× the naive ray</h3><span class="v">v7</span>
 <p>Fermat with <span class="eq">n = e^{2u}</span> needs both g₀₀ and gᵢⱼ. Measured ratio
@@ -110,10 +109,8 @@ No horizon without <span class="eq">g₀₀ → 0</span>.</p></div>
 <p><span class="eq">f = 1−2u, n = e^u/√f</span> diverges at u=0.5 → true horizon r_h ~ 0.53;
 43/44 rays captured; accreted particles pile into a frozen shell.</p></div>
 
-<div class="card"><span class="tag t-std">STD</span><h3 style="display:inline">T7 — Calibrated metric hits textbook capture cross-section</h3><span class="v">v12</span>
-<p>Isotropic Schwarzschild <span class="eq">n(r) = (1+M/2r)³/(1−M/2r)</span>;
-<span class="eq">b_crit(∞) = 5.230M</span> vs <span class="eq">3√3 M = 5.196M</span> — ratio <b>1.007</b>.
-Subtlety: conserved impact parameter is <span class="eq">b∞ = n(r) r sin ψ</span>.</p></div>
+<div class="card"><span class="tag t-std">STD</span><h3 style="display:inline">T7 — Schwarzschild capture benchmark</h3><span class="v">v12</span>
+<p>The launch correction uses each ray's actual radius. Using <span class="eq">b∞ = n(hypot(x₀,b)) b</span>, the refined scan brackets <span class="eq">3√3 M ≈ 5.19615 M</span> at time steps 0.03 and 0.015.</p></div>
 
 <div class="card"><span class="tag t-std">STD</span><h3 style="display:inline">T8 — Hawking evaporation is a runaway M⁻² feedback</h3><span class="v">v13</span>
 <p><span class="eq">dM/dt = −k/M²</span> ⇒ M³ linear in t (log-slope −2.00), terminal flash as
@@ -182,11 +179,8 @@ ladder. Fusion-space dims F_{n−1}/F_n exact; topological entropy/anyon → <b>
 appearance); d_τ = φ; F-symbols {1/φ, 1/√φ}; R-symbols pentagon phases. Braid orbit dense —
 the v2 'never closes' property is literally what makes Fibonacci braiding universal.</p></div>
 
-<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T21 — The golden TEE correction: S = A/4 − n_c ln D</h3><span class="v">v26, corrected v34, derived v36</span>
-<p>One τ-anyon per golden cell: <span class="eq">Ω = F_{N−1}</span>, so
-<span class="eq">S = ln F_{N−1} = N ln φ − 2 ln D + O(φ^{−2N})</span> — i.e. −ln D per boundary
-point, the topological TEE structure (D = √(φ+2) = 1.902). Consistency fixes cell area
-<span class="eq">A_cell = 4 ln φ = 1.925 l_p²</span>.</p></div>
+<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T21 — Fibonacci vacuum-channel entropy</h3><span class="v">v26</span>
+<p>The exact vacuum count is <span class="eq">Ω = F_{N−1}</span> for N ≥ 2. Its log approaches <span class="eq">N ln φ − 2 ln D</span>, with D² = φ + 2. Matching the leading A/4 term sets <span class="eq">A_cell = 4 ln φ</span>. Ground-state entanglement requires a specified state and cut.</p></div>
 
 <div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T22 — Golden thermodynamics: mass ladder, burst evaporation, T ~ 1/M</h3><span class="v">v27 · conditional on N=F_k</span>
 <p><span class="eq">M_k = √(F_k ln φ/4π)</span>, M_{k+1}/M_k → √φ (measured 1.272020). Bursts
@@ -204,7 +198,7 @@ exceptional Lie theory. Edge thermal Hall: <span class="eq">κ = (14/5)κ₀T</s
 <div class="card"><span class="tag t-audit">AUDIT</span><h3 style="display:inline">T24 — Fibonacci population quantization is conjecture, not derivation</h3><span class="v">v29</span>
 <p>Nearest-neighbor-distance CV of the golden-angle lattice for every N ∈ [180,1200]: Fibonacci
 counts show NO uniformity advantage (percentiles 86, 80, 19, 9). The golden angle makes ALL N fair.
-Splits the claims: unconditional = S = A/4 − ln√5, cell area 4 ln φ, zero ln-A term, c = 14/5;
+The vacuum count holds for all N ≥ 2. Its large-area intercept is −2 ln D under the area calibration;
 conditional on N = F_k = mass ladder, ~21% bursts. <b>Status: open problem.</b></p></div>
 
 <div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T25 — The canonical ensemble does not exist; microcanonical is forced</h3><span class="v">v30</span>
@@ -213,10 +207,8 @@ exponential in area beats Boltzmann in √area. The exact pathology of real blac
 heat capacity). Boxed: Z pins to a ~2-state boundary layer, offset ln φ² = 0.962 (measured).
 The zero-log-term prediction STANDS.</p></div>
 
-<div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T26 — The golden remnant: evaporation ends at a unique zero-entropy state</h3><span class="v">v31</span>
-<p>Ω(N) = F_{N−1} has a floor: N=1 gives F₀ = 0 (a lone τ can never fuse to vacuum); N=2 gives
-F₁ = 1 — τ×τ → 1 allowed since τ is self-dual. Both descents terminate at N=2: one microstate,
-S = 0, M_rem = 0.277 (18.3% of initial). No degenerate remnant sector exists to hide information.</p></div>
+<div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T26 — Two-cell vacuum sector</h3><span class="v">v31</span>
+<p>A single τ has zero vacuum channels. Two τ anyons have one such channel, giving exactly S = 0. The final cumulative transfer equals each descent's own starting budget. Testing information recovery requires a radiation state and a dynamical map.</p></div>
 
 <div class="card"><span class="tag t-new">NEW</span><h3 style="display:inline">T27 — The cloak and the hole: transformation optics and collapse are one math</h3><span class="v">v32</span>
 <p>e^{2u} IS a refractive index; the conductivity cloak is the v4 elliptic family. Pendry map rays
@@ -250,59 +242,45 @@ geometry. Slope <b>0.4811 = ln φ</b> (anyonic dof per boundary leg, derived); i
 the ordered matrix product; the Binet detuning dist(φ^{B−1}/√5, ℤ) is exactly the PhiRes
 coordinate.</p></div>
 
-<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T32 — Toy holography: entropy is a pure boundary function</h3><span class="v">v37</span>
-<p>S = ln F_{B−1} depends ONLY on B: patches of different interior sizes but equal boundary-leg
-count carry identical entropy — area law, not volume law. The legs crossing ∂R are the "area":
-<span class="eq">S = B·ln d_τ − 2 ln D</span> is literally the RT form. Contiguous-arc entanglement:
-cut-sector probabilities converge to <b>p_a = (d_a/D)² = |S_{0a}|²</b> — the T23 modular S-matrix
-squared IS the vacuum entanglement spectrum; S_arc → 0.590 nats, O(1). In the toy, holography is
-a theorem of the counting, not an axiom.</p></div>
+<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T32 — Boundary counts and arc sector weights</h3><span class="v">v37</span>
+<p>The exact log dimension is <span class="eq">ln F_{B−1}</span>, with large-B form <span class="eq">B ln φ − 2 ln D</span>. For the uniform channel ensemble with both arcs large, cut-sector probabilities approach <span class="eq">d_a²/D² = |S₀ₐ|²</span>. Their Shannon entropy is about 0.590 nats. The full reduced-state spectrum would also resolve states within each sector.</p></div>
 
-<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T33 — The T·M prefactor is a bookkeeping artifact</h3><span class="v">v38</span>
-<p>T22's T_k = ΔM/ΔS is a SECANT over one rung; v27 multiplied by endpoint M_k →
-1.12× Hawking. Hawking's 1/(8πM) is a tangent. Endpoint M_{k−1} gives 0.880 — Hawking sits INSIDE
-the bracket. Geometric mean 0.993×, entropy midpoint 1.007×, mean-value mass
-<b>M* = ΔS/(8πΔM) = 0.893 M_k → 1/(8π) exactly</b> (guaranteed by MVT since S = A/4 − 2 ln D is
-smooth). Residual ~0.7% = genuine discreteness correction.</p></div>
+<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T33 — The entropy secant and its evaluation mass</h3><span class="v">v38</span>
+<p>For the smooth calibrated relation <span class="eq">S = 4πM² − 2 ln D</span>, the secant times the arithmetic mean mass is exactly <span class="eq">1/(8π)</span>. Endpoint and other midpoint values differ by their choice of evaluation mass.</p></div>
 
 <div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T34 — Record-resonance stationarity: why N = F_k</h3><span class="v">v39</span>
-<p>The horizon count is a <b>record high</b> of lattice coherence
+<p>Record highs of the score
 <span class="eq">ΦRes(N) = 1 − 2·dist(Nφ, ℤ)</span>. Best-approximant theorem: for all
 N &lt; F_{k+1}, ΦRes(N) ≤ ΦRes(F_k) — verified exhaustively to N = 2583. Records = Fibonacci
 EXACTLY; non-Fibonacci semiconvergents score high but are never records (threshold gating
 admits impostors). Residual <b>F_k φ − F_{k+1} = (−1)^{k+1} φ^{−k}</b> — alternating Lucas
-parity, same family as T29/T31. Any coherence-increasing relaxation stalls at records →
-stationary counts are F_k. An extremal principle — a full dynamics remains open, but the
-conditional theorems now rest on a stationarity rule.</p></div>
+parity, same family as T29/T31. A local relaxation can stop at a non-record
+maximum. A physical dynamics implementing record selection remains open.</p></div>
 
-<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T35 — The dynamical selection: record-latched birth-death</h3><span class="v">v40</span>
-<p>Attempt 1 (honest negative): coherence-gated weighting π(N) ∝ r^N e^{2βΦRes} lands on
-ALL local maxima — semiconvergent traps outnumber records ~20:1 with vanishing deficits;
-fib-share saturates &lt; 1. The fix: the resolution-normalized landscape
+<div class="card"><span class="tag t-audit">COND</span><h3 style="display:inline">T35 — A birth-death chain on prescribed records</h3><span class="v">v40</span>
+<p>Coherence-gated weighting π(N) ∝ r^N e^{2βΦRes} gives appreciable weight to off-record
+sizes over the tested β range. The resolution-normalized landscape
 <span class="eq">Q(N) = N·dist(Nφ, ℤ)</span> — Fibonacci pins to the Markov floor
 <b>1/√5 = 0.4472</b>, every non-Fibonacci ≥ <b>1.7508</b> — a hard 3.9× gap that never
-decays. Working rule — RECORD-LATCHING: off-floor populations decohere; updates latch only
-at records. State space = {F_k} exactly; rung k→k−1 emits F_{k−2} cells = the 21% burst;
-evaporation terminates at F_3 = 2 = the S=0 remnant. N = F_k is now selected by a dynamical
-rule; latching remains an assumed two-timescale separation.</p></div>
+decays. The latched model assumes state space {F_k}. On that space,
+rung k→k−1 emits F_{k−2} cells, and evaporation ends at the two-cell remnant.
+Off-record decay and the latching timescale are inputs to the model.</p></div>
 
-<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T36 — The decoherence mechanism: seam localization</h3><span class="v">v41</span>
-<p>The closed edge is a Fibonacci quasicrystal: the three-gap theorem gives exactly TWO gap
-sizes at N = F_k (perfect periodic approximant), a third (a+b) at every other N — a
-<b>seam defect</b>. Tight-binding with metric hopping t ~ 1/gap: mean participation has
-LOCAL MAXIMA at every F_k (7/7); the band-edge mode spans <b>~0.8N at records vs ~3 sites
-at traps</b>; off-record rings host 4.6 seam-localized states vs 1.8. Off-record edge modes
-scatter at the seam each winding and drain into localized states — the T35 latching
-assumption is now DERIVED: a coherent edge exists iff the ring closes seamlessly.
-One mechanism, three faces: PhiRes extremality = Markov floor = quasicrystal
-commensuration.</p></div>
+<div class="card"><span class="tag t-new">SPECTRAL</span><h3 style="display:inline">T36 — Eigenmode participation on the golden-angle ring</h3><span class="v">v41</span>
+<p>Mean participation has local maxima at all seven interior Fibonacci counts in the
+sweep and at 70 other sizes. The band-edge eigenmode spans 61.2 sites on average
+on the sampled Fibonacci rings and 22.4 elsewhere. The closed-ring calculation
+measures eigenvectors. The open-ring dwell test in v44 supplies a separate
+dynamical check.</p></div>
 
-<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T37 — The golden Page curve: a quantized entanglement peak</h3><span class="v">v42</span>
-<p>Each burst k→k−1 emits one quantum e_k = F_{k−2}·lnφ (first burst = 1/φ² = 38% of S₀ —
-front-loaded). E = min(R,S) turns over at F_k = F_K/2 — but the ladder jumps past it:
-both straddling rungs give <b>E = S_0/φ² = 38.2%</b> since 1 − φ^{−1} = φ^{−2}. The
-continuum peak S_0/2 is unreachable — <b>the Page peak is quantized</b>. Cascade ends at
-the Ω = 1 remnant, E → 0 exactly.</p></div>
+<div class="card"><span class="tag t-fame">CORE</span><h3 style="display:inline">T37 — A Page-style envelope on the prescribed ladder</h3><span class="v">v42</span>
+<p>The exact budget uses <span class="eq">S_k = ln F_{F_k−1}</span> and defines <span class="eq">E_k = min(S_K−S_k,S_k)</span>. At K=20, the two near-peak rungs give 38.212% and 38.172%. Both fractions approach φ⁻² at large initial rung. At the two-cell endpoint, the remaining entropy and the envelope are exactly zero.</p></div>
+
+<div class="card"><span class="tag t-neg">NEG</span><h3 style="display:inline">v44 — First-passage dwell under local loss</h3>
+<p>Counts around 233, 377, 610, and 987 all use the same one-site growth and local
+loss rules. None of the Fibonacci centers met the 5% advantage over both
+neighbors. Preparing the upper band-edge mode also missed the threshold.
+See <a href="THEORY.md#v44-open-ring-dwell-test">the protocol and controls</a>.</p></div>
 
 <h2>§3 — Falsifiable signatures</h2>
 <table>
@@ -315,16 +293,16 @@ the Ω = 1 remnant, E → 0 exactly.</p></div>
     <td>4 ln 2 = 2.77 l_p²</td><td><span class="tag t-new">NEW</span> T21</td></tr>
 <tr><td>Evaporation burst fraction</td><td class="eq">1 − φ^{−1/2} ≈ 21.4%</td>
     <td>continuum Hawking flux</td><td><span class="tag t-audit">COND</span> T22, needs N=F_k</td></tr>
-<tr><td>Emergent T·M product</td><td class="eq">1/(8π) to ~0.7% (midpoint)</td>
-    <td>endpoint artifact 1.12×, resolved T33</td><td><span class="tag t-new">NEW</span> T22, T33</td></tr>
+<tr><td>Calibrated entropy secant</td><td class="eq">1/(8π) at arithmetic mean mass</td>
+    <td>other evaluation masses</td><td><span class="tag t-audit">COND</span> T33, smooth entropy</td></tr>
 <tr><td>Horizon edge chiral central charge</td><td class="eq">c = 14/5</td>
     <td>κ = (14/5)κ₀T thermal Hall — FQH ν=12/5 platform</td><td><span class="tag t-new">NEW</span> T23</td></tr>
 <tr><td>Mass-ladder ratio</td><td class="eq">M_{k+1}/M_k → √φ = 1.272</td>
     <td>any monotonic spectrum</td><td><span class="tag t-audit">COND</span> T22, needs N=F_k</td></tr>
 <tr><td>Residual oscillation</td><td class="eq">±φ^{−2N}</td>
     <td>exponential, parity-alternating, no constant</td><td><span class="tag t-new">NEW</span> T29, T31</td></tr>
-<tr><td>Page-curve peak entanglement</td><td class="eq">E_max = S_0/φ² = 38.2%</td>
-    <td>S_0/2 (continuum)</td><td><span class="tag t-new">NEW</span> T37</td></tr>
+<tr><td>Page-style envelope peak</td><td class="eq">E_max/S_0 → φ⁻² ≈ 38.2%</td>
+    <td>1/2 (continuum envelope)</td><td><span class="tag t-audit">COND</span> T37, prescribed ladder</td></tr>
 </table>
 
 <h2>§4 — Corrections history</h2>
@@ -383,10 +361,10 @@ log-spacing. Perron eigenvalue φ; entropy ln φ.</div></div>
 </table>
 
 <h2>§7 — Open problems</h2>
-<div class="card"><span class="tag t-fame">DONE</span><h3 style="display:inline">N = F_k mechanism</h3>
-<p>T34: ΦRes records = F_k (extremal principle). T35: record-latched birth-death (Q floor
-1/√5 vs ≥1.75). T36: microscopic mechanism — seam localization on the Fibonacci-
-quasicrystal ring; coherent edge iff N = F_k. Closed.</p></div>
+<div class="card"><span class="tag t-audit">OPEN</span><h3 style="display:inline">N = F_k mechanism</h3>
+<p>T34 establishes the score's record property. T35 prescribes the ladder.
+T36 measures eigenmode participation. The local bath tested in v44 did not
+generate a consistent Fibonacci dwell advantage.</p></div>
 <div class="card"><span class="tag t-audit">OPEN</span><h3 style="display:inline">Full BSSN/shift/lapse slicing · S³ dynamics</h3>
 <p>T18/T19 are 2+1D conformal; T17 used S¹ fiber. The Hopf S³ bundle dynamics and full
 slicing conditions remain open.</p></div>

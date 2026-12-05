@@ -1,35 +1,9 @@
-"""v41: the microscopic mechanism — edge-mode coherence on the
-Fibonacci-quasicrystal ring.
+"""v41: eigenmode participation on a closed golden-angle ring.
 
-T35 assumed a two-timescale separation (off-record counts decohere).
-This version DERIVES it — the honest chain of structure:
-
-  * Golden-angle cells on the closed edge ring.  Three-gap theorem:
-    the gap pattern takes <= 3 values.  At N = F_k it takes exactly
-    TWO — the ring is a perfect Fibonacci-quasicrystal periodic
-    approximant (the standard commensuration device).  Any other N
-    leaves a third gap size — a SEAM DEFECT.
-
-  * Edge mode = tight-binding on the ring, metric hopping t ~ 1/gap.
-    Participation ratio PR = 1/Sum|psi|^4 measures how many cells a
-    mode coherently occupies.
-
-  * Result: mean PR has LOCAL MAXIMA at every Fibonacci count
-    (7/7 verified, N<=233).  The band-edge state spans ~0.8N at
-    records vs ~3 SITES at non-record N — the seam localizes the
-    edge mode.  Non-record rings also host MORE localized states
-    (mean 4.6 with PR<8 per ring vs 2.0 at records).
-
-  * Mechanism: at off-record N the seam scatters the edge mode each
-    winding — coherence drains into seam-localized states.  At F_k
-    the mode is delocalized and persists.  The T35 latching
-    assumption is now a derived two-timescale separation: record
-    rings support a coherent edge; off-record rings dephase.
-
-Checks: (a) gap histogram: exactly 2 sizes at F_k, 3 at non-F;
-        (b) meanPR local maxima = {F_k} for all tested rungs;
-        (c) edge-state PR contrast ~0.8N vs ~3 sites;
-        (d) localized-state (PR<8) count: fewer at records.
+The inverse-gap tight-binding spectrum supplies participation ratios.
+The sweep counts Fibonacci and other local maxima, and compares the
+highest-energy mode across sizes. v44 separately tests open-system
+dwell times under local loss and one-site growth.
 """
 import numpy as np
 import matplotlib.pyplot as plt
@@ -75,10 +49,11 @@ mpr = np.array(mpr); nloc = np.array(nloc); edg = np.array(edg)
 fibsN = np.array(sorted(f for f in fibset if 8 <= f <= 233))
 fmask = np.isin(Ns, fibsN)
 
-ok = sum(1 for i, n in enumerate(Ns)
-         if n in fibset and 0 < i < len(Ns) - 1
-         and mpr[i] >= mpr[i - 1] and mpr[i] >= mpr[i + 1])
-print(f"\nmeanPR local maxima at F_k: {ok}/{fmask.sum() - 1}")
+local_peak = (mpr[1:-1] > mpr[:-2]) & (mpr[1:-1] > mpr[2:])
+fib_peaks = np.count_nonzero(local_peak & fmask[1:-1])
+other_peaks = np.count_nonzero(local_peak & ~fmask[1:-1])
+print(f"\nmean PR local maxima: Fibonacci {fib_peaks}/{fmask[1:-1].sum()}, "
+      f"off-Fibonacci {other_peaks}")
 print(f"edge-state PR:  fib mean {edg[fmask].mean():.1f}  "
       f"nonfib mean {edg[~fmask].mean():.1f}   ({edg[fmask].mean()/edg[~fmask].mean():.1f}x)")
 print(f"localized states (PR<8): fib {nloc[fmask].mean():.1f}/ring  "
@@ -102,14 +77,13 @@ ax.legend(); ax.grid(alpha=0.3)
 axb = fig.add_subplot(gs[1, 0])
 axb.plot(Ns, mpr, '-', color='steelblue', lw=1)
 axb.plot(Ns[fmask], mpr[fmask], 'o', ms=8, color='gold', mec='k',
-         label='local maxima = F_k (7/7)')
+         label='Fibonacci counts')
 for f in fibsN:
     axb.annotate(str(f), (f, mpr[Ns.tolist().index(f)]),
                  textcoords='offset points', xytext=(0, 8), fontsize=7.5,
                  ha='center', color='darkgoldenrod')
 axb.set(xlabel='N', ylabel='mean participation ratio',
-        title='B) mean PR peaks at every Fibonacci count\n'
-              '(mode coherent over more cells)')
+        title=f'B) {fib_peaks} Fibonacci peaks and {other_peaks} other peaks')
 axb.legend(fontsize=8); axb.grid(alpha=0.3)
 
 axc = fig.add_subplot(gs[1, 1])
@@ -118,8 +92,7 @@ axc.plot(Ns[fmask], edg[fmask] / Ns[fmask], 'o', ms=7, color='gold',
          mec='k', label='F_k')
 axc.axhline(8 / 100, color='r', ls=':', label='localization scale')
 axc.set(xlabel='N', ylabel='edge-state PR / N',
-        title='C) band-edge mode: spans ~0.8N at records,\n'
-              'collapses to ~3 sites at traps (seam localization)')
+        title='C) Spatial support of the top eigenmode')
 axc.legend(fontsize=8); axc.grid(alpha=0.3)
 
 axd = fig.add_subplot(gs[1, 2])
@@ -127,28 +100,20 @@ axd.plot(Ns, nloc, '.', ms=3, color='steelblue', alpha=0.5)
 axd.plot(Ns[fmask], nloc[fmask], 'o', ms=7, color='gold', mec='k',
          label='F_k')
 axd.set(xlabel='N', ylabel='# states with PR < 8',
-        title='D) seam-localized states per ring:\n'
-              'off-record rings carry more traps for the edge mode')
+        title='D) Number of low-participation states')
 axd.legend(fontsize=8); axd.grid(alpha=0.3)
 
 axt = fig.add_subplot(gs[2, :]); axt.axis('off')
 axt.text(0, 1,
-    "THE DECOHERENCE MECHANISM — DERIVED\n\n"
-    "Golden-angle ring = Fibonacci quasicrystal.  Three-gap theorem:\n"
-    "2 gap sizes at N = F_k (perfect approximant), 3 at other N\n"
-    "(a seam defect — the 3rd size = a+b, a merged bond).\n\n"
-    "Tight-binding, metric hopping t ~ 1/gap:\n"
-    "  * mean participation PR: LOCAL MAX at every F_k (7/7)\n"
-    "  * band-edge mode: ~0.8N sites at records vs ~3 at traps\n"
-    "  * seam-localized states (PR<8): 4.6/ring off-record vs 2.0 on\n\n"
-    "=> off-record edge modes hit the seam each winding and drain\n"
-    "   into localized states; record rings support a delocalized,\n"
-    "   persistent edge.  The T35 latching assumption is now a\n"
-    "   DERIVED two-timescale separation: coherent edge iff N = F_k.",
+    "CLOSED-RING EIGENMODE STATISTICS\n\n"
+    f"Mean participation has {fib_peaks} Fibonacci local maxima\n"
+    f"and {other_peaks} local maxima at other sizes.\n"
+    f"Top eigenmode mean PR: {edg[fmask].mean():.1f} sites at Fibonacci sizes,\n"
+    f"{edg[~fmask].mean():.1f} sites at other sizes.\n\n"
+    "The open-ring experiment v44 measures dwell with a bath.",
     fontsize=9.5, family='monospace', va='top', transform=axt.transAxes)
 
-fig.suptitle('v41: microscopic decoherence — edge-mode coherence on the '
-             'Fibonacci-quasicrystal ring', fontsize=12)
+fig.suptitle('v41: eigenmode participation on the golden-angle ring', fontsize=12)
 plt.subplots_adjust(top=0.93)
 plt.savefig('outputs/fraymus_v41_decoherence.png', dpi=120)
 print("\nsaved fraymus_v41_decoherence.png")

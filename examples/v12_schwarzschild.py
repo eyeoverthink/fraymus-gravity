@@ -9,24 +9,21 @@ Same Fermat machinery, but now the metric is Einstein-consistent:
 
 Isotropic coords cover only the exterior r_schw > 2M  (r_iso > M/2);
 the horizon is at r_h = M/2.  GR targets:
-    photon capture cross-section b_crit = 3 sqrt(3) M ~ 5.196 M
+    critical impact parameter b_crit = 3 sqrt(3) M ~ 5.196 M
     escape cone -> 0 exactly at r_h.
 """
 import numpy as np
 import matplotlib.pyplot as plt
-from fraymus import bilinear
-
-N, L = 256, 20.0
-g = np.linspace(-L / 2, L / 2, N, endpoint=False)
-X, Y = np.meshgrid(g, g)
-dg = g[1] - g[0]
 
 M = 1.0
 R_H = M / 2
-R = np.hypot(X, Y)
-m = M / (2 * np.maximum(R, 1e-6))
-lnn = 3 * np.log(1 + m) - np.log(1 - m)
-lnn = np.where(1 - m > 0, lnn, 30.0)   # inside horizon: n -> inf (clamped)
+LAUNCH_DISTANCE = 9.0
+
+
+def impact_at_infinity(b_launch):
+    """Convert a launch-plane offset using the local Schwarzschild index."""
+    mass_ratio = M / (2 * np.hypot(LAUNCH_DISTANCE, b_launch))
+    return b_launch * (1 + mass_ratio)**3 / (1 - mass_ratio)
 
 
 def grad_lnn(pos):
@@ -56,7 +53,7 @@ def rk4(s, dt):
 
 def run_beam(b_all, nsteps=2000, dt=0.03):
     s = np.zeros((len(b_all), 4))
-    s[:, 0], s[:, 1], s[:, 2] = -9.0, b_all, 1.0
+    s[:, 0], s[:, 1], s[:, 2] = -LAUNCH_DISTANCE, b_all, 1.0
     hist = np.zeros((len(b_all), nsteps, 2))
     captured = np.zeros(len(b_all), bool)
     for k in range(nsteps):
@@ -75,77 +72,87 @@ def run_beam(b_all, nsteps=2000, dt=0.03):
     return hist, captured
 
 
-# ---- capture cross-section ----
-NB = 36
-b_all = np.linspace(3.0, 6.5, NB)      # fine scan near the critical value
-hist, captured = run_beam(b_all)
-b_crit = b_all[captured].max()
-# conserved impact parameter is b_inf = n(r)*r*sin(psi); at launch r=9,
-# psi=90 -> b_inf = n(9)*b_launch. Correct to the asymptotic value.
-m9 = M / 18.0
-n9 = (1 + m9)**3 / (1 - m9)
-b_crit_inf = b_crit * n9
-target = 3 * np.sqrt(3) * M
-print(f"b_crit(launch)={b_crit:.3f}M  b_crit(infinity)={b_crit_inf:.3f}M  "
-      f"target={target:.3f}M  ratio={b_crit_inf/target:.3f}")
+def capture_bracket(b_all, captured, *, dt=0.03):
+    """Refine the capture crossing and return a bracket at infinity."""
+    lower = np.max(b_all[captured])
+    upper = np.min(b_all[~captured & (b_all > lower)])
+    launch_offsets = np.linspace(lower, upper, 81)
+    _, refined = run_beam(launch_offsets, nsteps=round(60 / dt), dt=dt)
+    lower = np.max(launch_offsets[refined])
+    upper = np.min(launch_offsets[~refined & (launch_offsets > lower)])
+    return impact_at_infinity(lower), impact_at_infinity(upper)
 
-# ---- escape cone vs observer radius ----
-R_LIST = np.linspace(9.0, R_H + 0.06, 50)
-NDIR = 180
-dirs = np.linspace(0, 2 * np.pi, NDIR, endpoint=False)
-cone = np.zeros(len(R_LIST))
-for i, robs in enumerate(R_LIST):
-    s = np.zeros((NDIR, 4))
-    s[:, 0], s[:, 1] = robs, 0.0
-    s[:, 2], s[:, 3] = np.cos(dirs), np.sin(dirs)
-    frozen = np.zeros(NDIR, bool)
-    for k in range(500):
-        st = rk4(s, 0.04)
-        bad = ~np.isfinite(st).all(axis=1)
-        st[bad] = s[bad]
-        st[frozen] = s[frozen]
-        rr = np.hypot(st[:, 0], st[:, 1])
-        frozen |= (rr < R_H + 0.03) | bad
-        s = st
-    esc = np.hypot(s[:, 0], s[:, 1]) > 9.0
-    roll = np.roll(esc, 0)
-    k = 0
-    while k < NDIR and roll[k]:
-        k += 1
-    k2 = 0
-    while k2 < NDIR and roll[-1 - k2]:
-        k2 += 1
-    cone[i] = np.degrees((k + k2) / 2 * (2 * np.pi / NDIR))
 
-# ---------- figure ----------
-fig = plt.figure(figsize=(16, 5.5))
-ax1 = fig.add_subplot(1, 3, 1)
-v = np.clip(u := np.log((1 + m)**4), -1, 3)
-ax1.contourf(X, Y, v, 40, cmap='inferno')
-th = np.linspace(0, 2 * np.pi, 200)
-ax1.plot(R_H * np.cos(th), R_H * np.sin(th), 'w--', lw=1.5,
-         label=f'r_h = M/2 = {R_H}')
-for k in range(NB):
-    ax1.plot(hist[k, :, 0], hist[k, :, 1], lw=0.5,
-             color='red' if captured[k] else 'cyan', alpha=0.6)
-ax1.set(xlim=(-10, 10), ylim=(-10, 10), aspect='equal',
-        title=f"isotropic Schwarzschild rays (M=1)")
-ax1.legend(); ax1.axis('off')
+def main():
+    b_all = np.linspace(3.0, 6.5, 36)
+    hist, captured = run_beam(b_all)
+    lower, upper = capture_bracket(b_all, captured)
+    target = 3 * np.sqrt(3) * M
+    print(f"b_crit(infinity) = [{lower / M:.6f}, {upper / M:.6f}] M; target = {target / M:.6f} M")
 
-ax2 = fig.add_subplot(1, 3, 2)
-ax2.plot(b_all / M, np.where(captured, 1, 0), 'o', ms=4, color='darkred')
-ax2.axvline(target / M / n9, color='k', ls='--',
-            label=f'3√3M/n(9) = {target/n9:.2f}M at launch plane')
-ax2.set(xlabel="b(launch) / M", ylabel="captured",
-        title=f"b_crit(inf)={b_crit_inf:.2f}M vs target {target:.2f}M")
-ax2.legend(); ax2.grid(alpha=0.3)
+    # ---- escape cone vs observer radius ----
+    R_LIST = np.linspace(LAUNCH_DISTANCE, R_H + 0.06, 50)
+    NDIR = 180
+    dirs = np.linspace(0, 2 * np.pi, NDIR, endpoint=False)
+    cone = np.zeros(len(R_LIST))
+    for i, robs in enumerate(R_LIST):
+        s = np.zeros((NDIR, 4))
+        s[:, 0], s[:, 1] = robs, 0.0
+        s[:, 2], s[:, 3] = np.cos(dirs), np.sin(dirs)
+        frozen = np.zeros(NDIR, bool)
+        for k in range(500):
+            st = rk4(s, 0.04)
+            bad = ~np.isfinite(st).all(axis=1)
+            st[bad] = s[bad]
+            st[frozen] = s[frozen]
+            rr = np.hypot(st[:, 0], st[:, 1])
+            frozen |= (rr < R_H + 0.03) | bad
+            s = st
+        esc = np.hypot(s[:, 0], s[:, 1]) > LAUNCH_DISTANCE
+        roll = np.roll(esc, 0)
+        k = 0
+        while k < NDIR and roll[k]:
+            k += 1
+        k2 = 0
+        while k2 < NDIR and roll[-1 - k2]:
+            k2 += 1
+        cone[i] = np.degrees((k + k2) / 2 * (2 * np.pi / NDIR))
 
-ax3 = fig.add_subplot(1, 3, 3)
-ax3.plot(R_LIST / R_H, cone, color='darkred')
-ax3.axvline(1.0, color='k', ls='--')
-ax3.set(xlabel="r_obs / r_h", ylabel="theta_c (deg)",
-        title="escape cone closes AT the horizon")
-ax3.grid(alpha=0.3)
-plt.tight_layout()
-plt.savefig("outputs/fraymus_v12_schwarzschild.png", dpi=150)
-print("saved fraymus_v12_schwarzschild.png")
+    # ---------- figure ----------
+    fig = plt.figure(figsize=(16, 5.5))
+    ax1 = fig.add_subplot(1, 3, 1)
+    grid = np.linspace(-10, 10, 256, endpoint=False)
+    X, Y = np.meshgrid(grid, grid)
+    m = M / (2 * np.maximum(np.hypot(X, Y), 1e-6))
+    v = np.clip(4 * np.log1p(m), -1, 3)
+    ax1.contourf(X, Y, v, 40, cmap='inferno')
+    th = np.linspace(0, 2 * np.pi, 200)
+    ax1.plot(R_H * np.cos(th), R_H * np.sin(th), 'w--', lw=1.5,
+             label=f'r_h = M/2 = {R_H}')
+    for k in range(len(b_all)):
+        ax1.plot(hist[k, :, 0], hist[k, :, 1], lw=0.5,
+                 color='red' if captured[k] else 'cyan', alpha=0.6)
+    ax1.set(xlim=(-10, 10), ylim=(-10, 10), aspect='equal',
+            title=f"isotropic Schwarzschild rays (M=1)")
+    ax1.legend(); ax1.axis('off')
+
+    ax2 = fig.add_subplot(1, 3, 2)
+    ax2.plot(impact_at_infinity(b_all) / M, captured, 'o', ms=4, color='darkred')
+    ax2.axvspan(lower / M, upper / M, color='darkred', alpha=0.35, label='refined bracket')
+    ax2.axvline(target / M, color='k', ls='--', label='target 3√3')
+    ax2.set(xlabel="b(infinity) / M", ylabel="captured",
+            title=f"capture threshold [{lower / M:.4f}, {upper / M:.4f}]M")
+    ax2.legend(); ax2.grid(alpha=0.3)
+
+    ax3 = fig.add_subplot(1, 3, 3)
+    ax3.plot(R_LIST / R_H, cone, color='darkred')
+    ax3.axvline(1.0, color='k', ls='--')
+    ax3.set(xlabel="r_obs / r_h", ylabel="theta_c (deg)",
+            title="escape cone closes AT the horizon")
+    ax3.grid(alpha=0.3)
+    plt.tight_layout()
+    plt.savefig("outputs/fraymus_v12_schwarzschild.png", dpi=150)
+    print("saved fraymus_v12_schwarzschild.png")
+
+if __name__ == '__main__':
+    main()

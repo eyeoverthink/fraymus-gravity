@@ -1,220 +1,209 @@
-# fraymus-gravity
+# Fraymus Gravity
 
-A toy quantum-gravity monograph built end-to-end from one constant,
-**ln φ = 0.4812**: 39 runnable experiments, 34 numbered theorems, and an
-honest ledger separating standard physics, framework-derived results,
-conditional claims, and honest negatives.
+Fraymus Gravity is a collection of Python experiments and a monograph on
+harmonic fields, reduced gravity models, and Fibonacci fusion counting.
+Each example runs as a standalone module and writes plots or animations.
 
-Starts from a 5D "harmonic correction" field and ends with a lattice
-microstate theory where the Bekenstein–Hawking constant, the topological
-entanglement term, an RT-type area law, and the Hawking `T·M` product
-are **derived, not posited** — on a phyllotactic net sampled at the
-golden angle.
+The shared solver handles periodic grids. The Schwarzschild ray tracer
+uses a prescribed exterior metric. The boundary experiments count
+vacuum fusion channels and study models built from those counts.
 
-**Reader's edition:** [`PAPER.html`](PAPER.html) — single-file synthesis
-(dark/gold, sticky nav, all theorems, falsifiable table, corrections
-history). **Source of truth:** [`THEORY.md`](THEORY.md).
+## Run locally
 
-## The result chain
+From the repository root, with Python 3.12 (the verified environment):
 
-```
-ΦRes(N) record highs          coherence extremality — best approximants of φ
-      │                              ── T34 (v39)
-      ▼
-  N = F_k  →  fusion channels on punctured net  =  F_{B−1}   ── T31 (v36)
-      │        (F-move invariant across tree shapes)
-      ▼
-  S = B·ln d_τ − 2 ln D        pure boundary function        ── T21/T32
-      │        = RT form: min-cut legs × ln d_τ − TEE         (v37)
-      ▼
-  mass ladder M_k ∝ √F_k  →  21.4% bursts  →  T·M → 1/(8π)   ── T22/T33
-      │        (midpoint convention; secant artifact resolved)
-      ▼
-  modular data (S,T,F,R) → c = 14/5 → category = (G2)₁        ── T23/T27
-```
-
-One mechanism — φ-extremality — runs through every layer: the same
-`ΦRes` primitive that selects `N = F_k` has residual
-`F_k φ − F_{k+1} = (−1)^{k+1} φ^{−k}`, the same family as the ring
-residual `±φ^{−2N}` and the Binet detuning of the fusion count.
-
-## The process
-
-The monograph was built as a sequence of **posit → simulate → audit →
-correct** passes, with the audit passes taken as seriously as the
-construction passes:
-
-| stage | what happened | outcome |
-|---|---|---|
-| construct | harmonic field → compact fiber → sourced geometry → geodesics → horizon (v1–v13) | calibrated relativity toy; `b_crit` to 0.7% |
-| first entropy | Fibonacci windings count `S ~ ln A` — FAILS the area law (v14–v15) | honest negative; sent back |
-| combinatorics | hard-core lattice gas ⇒ `F_{N+2}`; entropy/site `= ln φ` = coupling slope (v21) | entropy IS the ladder — T15 |
-| category | `τ×τ = 1+τ` Fibonacci anyons; pentagon + hexagon verified; `c = 14/5` ⇒ `(G2)₁` (v25, v28, v33) | full (S,T,F,R) data derived |
-| **audit #1** | golden angle makes ALL N fair — `N = F_k` is not selected by uniformity (v29) | ladder demoted to CONDITIONAL — T24 |
-| ensemble | no canonical ensemble exists (convex summand = negative-heat-capacity pathology); microcanonical forced (v30) | zero `ln A` coefficient stands |
-| **audit #2** | real string-net on the golden sphere: raw labelings give `1.1 nats/cell`, NOT `ln φ` (v35) | honest negative; located the right object |
-| quotient | punctured-disk fusion channels `= F_{B−1}` exactly; TEE `−2 ln D` derived (v36) | T31 — the credibility upgrade |
-| holography | entropy is a pure boundary function; `|S_{0a}|²` = entanglement spectrum (v37) | RT-type law — T32 |
-| bookkeeping | T·M 12% gap = secant-vs-endpoint artifact; midpoint → `1/(8π)` to 0.7% (v38) | open problem closed — T33 |
-| selection | `ΦRes` record highs sit **exactly** on `N = F_k` (best-approximant theorem) (v39) | conditional → stationarity rule — T34 |
-
-The pattern worth keeping: **every audit that "failed" located the right
-object.** v14's negative led to T15; v29's demotion led to T34; v35's
-negative led to T31.
-
-## The arc (v1 → v39)
-
-Harmonic toy → compact dimension → sourced geometry → dynamical matter →
-calibrated relativity → horizon → entropy audit → quantum boundary →
-derived microstate theory.
-
-| ver | result |
-|---|---|
-| v1 | 5D harmonic field — decorative constants |
-| v2 | compact `w`, Fibonacci spectrum; branch cut discovered; recurrence `Δw = φ²` |
-| v3 | KK charge quantization heals the cut; `K = −e^{−2u}∇²u` on the slice |
-| v4 | `∇²u = κρ` — geometry solved; Gauss–Bonnet `∫K e^{2u}dA ≈ 0` |
-| v5 | closed matter↔geometry loop; Keplerian shear + collapse |
-| v6 | Jeans instability; `P(k)` growth from noise alone |
-| v7 | null geodesics via `n = e^{2u}`; Eddington ratio **2.04** |
-| v8 | Shapiro delay + quadrupole `2ω` ripples + **no-horizon theorem** (0/40) |
-| v9 | lapse collapse `f = 1−2u` → true horizon; 43/44 rays captured |
-| v10 | accretion disk; frozen-infall shell at `r_h` |
-| v11 | infalling sky: escape cone `θ_c(r)` → fully dark inside ~5 `r_h` |
-| v12 | calibrated isotropic Schwarzschild: `b_crit = 5.230M` vs `5.196M` (**1.007**) |
-| v13 | full lifecycle: `r_h` grows by accretion, dies by `dM/dt ∝ −M⁻²` (`M³` linear, R²=0.95) |
-| v14 | entropy audit: Fibonacci windings give `S ~ ln A`, not `A/4` |
-| v15 | combinatorial ladder: compositions reach `S ~ √A` — the 1-D ceiling |
-| v16 | Tsirelson: fiber correlator is classical (CHSH ≤ 2); quantum `−cos δ` → **2.828** |
-| v17 | Hopf promotion: complex fiber over `S²` → `cos²(δ/2)`, CHSH → 2.825, `S ~ A` allowed |
-| v18 | **no-go**: Fibonacci charge selection impossible (Zeckendorf closure → ℤ); φ belongs in couplings |
-| v19 | phyllotaxis microstates: golden cells are area-fair → `S ~ A` holds; Fibonacci cell counts → staircase hugging `A/4`, undershoot `1/φ` |
-| v20 | binary merger: Peters `a⁴` inspiral → quadrupole chirp (rms ↑3×) → merger → damped ringdown |
-| v21 | the ladder IS the entropy: hard-core lattice gas counted by `F_{N+2}` (rings → Lucas numbers); `S/site → ln φ` = coupling slope; φ = Perron eigenvalue of `T` |
-| v22 | dynamical fiber: `Ψ` on base×S¹ with golden potential `Σφ⁻ⁿcos(Fₙw)` — **100% of excited-mode power lands on Fibonacci k**; ladder emerges, steepened by KK mass `1/k²` |
-| v23 | **3+1 ADM**: nonlinear Hamiltonian constraint `∇²u = −e^{2u}(8πρ+K²/4−Λ)` (exact in 2+1D); Λ self-determined by closed universe; K executes real Riccati blow-up → trapped-region freeze |
-| v24 | collapse of the lapse: 1+log-type slicing `α_t = α²K` → α dips to 0.03 at collapse sites, freezing them dynamically — the internal frozen-star mechanism |
-| v25 | Fibonacci anyons: `τ×τ = 1+τ` makes `N_τ` = the v21 transfer matrix; fusion dims `= Fₙ`, `d_τ = φ`, topological entropy `ln φ`; golden F-symbols + pentagon R-phases; braid orbit dense → universal gates |
-| v26 | Golden TEE correction: τ-anyon per cell → `S = ln F_{N−1}`; constant later identified as `−2 ln D` via `φ√5=φ+2=D²` (v34); Fibonacci TEE `−ln D = −0.643` per boundary; predicts `S = A/4 − n_c ln D` and cell area `4 ln φ = 1.925 l_p²` |
-| v27 | Golden thermodynamics: mass ladder `M_k = √(F_k·lnφ/4π)`, ratio → `√φ`; evaporation in bursts of `21.4%` of mass (`1−1/√φ`); burst temperature recovers `T·M → 0.045 = 1.12×` Hawking — `T~1/M` emerges; **zero `ln A` correction** vs LQG's `−3/2` |
-| v28 | Modular data identified: `S=(1/D)[[1,φ],[φ,−1]]`, `S²=I`, `(ST)³=e^{i7π/10}I` → **`c = 14/5 mod 8`** — the category is `(G2)₁`, an exceptional-group WZW; φ = q-dim of G2's 7-dim fundamental; horizon edge → thermal Hall `κ = (14/5)κ₀T` |
-| v29 | **Adversarial audit**: Fibonacci-N quantization is conjecture — uniformity scan of all N∈[180,1200] shows no Fibonacci advantage (percentiles 9–86). Core law `S=A/4−ln√5`, `A_cell=4lnφ`, c=14/5 survive unconditionally; mass ladder/bursts downgraded to conditional |
-| v30 | No canonical ensemble exists: `Z(β)=ΣF_{N−1}e^{−βM_N}` diverges ∀β (convex summand — the real-BH negative-heat-capacity pathology reproduced); boxed ensemble pins to ~2-state boundary layer with `O(1)` offset `= lnφ²` exactly; microcanonical forced → `ln A` coeff = 0 **stands** |
-| v31 | Golden remnant: cascade terminates at `N=2` → `Ω=F₁=1`, `S=0` (N=1 impossible, `F₀=0`; τ self-dual so `τ×τ→1` allowed); `M_rem=0.277` = 18% of mass; radiated entropy totals S₀ exactly; golden Page curve turns over mid-cascade |
-| v32 | Cloak ↔ hole dictionary: Pendry blow-up rays `F(straight virtual rays)` hug cavity + exit unshifted (golden-power map cloaks too — any monotone map); `detJ→0` ↔ lapse `α→0`, cavity ↔ horizon — the BH is a cloak run to its singular limit (capture, not guidance) |
-| v33 | **Coherence audit**: golden F-matrix passes pentagon on all 50 channel-tuples (dev 1e-16); hexagon scan on the phase torus **derives** `R^{ττ}_1=e^{4πi/5}`, `R^{ττ}_τ=e^{−3πi/5}` uniquely — pentagon phases are consistency outputs; category fully verified (S,T,F,R) |
-| v34 | Lucas sector: closed-edge horizon counts `tr(T^N)=L_N` → `S=A/4+(−1)^Nφ^{−2N}` no constant; identity `φ√5=φ+2=D²` recasts the open-chain constant as `−2 ln D` = TEE of two boundaries — corrects T21; sphere sector = open string-net problem |
-| v35 | **Microscopic test (honest negative)**: Fibonacci string-net on the golden sphere (hull→Delaunay→dual trivalent net, fusion-admissible labelings) → `lnΩ/N ≈ 1.1 nats/cell` = local constraint entropy, **not** `ln φ`; the anyon entropy lives in the F-move quotient (fusion channels), resolving audit point C consistently |
-| v36 | **The quotient computed**: punctured disk patches of the real net with B τ-legs → fusion-channel count via tree DP; comb/pairwise/reversed trees give **identical counts = F_{B−1}** on every patch (F-move invariance on the real geometry); slope `0.4811 = ln φ` (anyonic dof per boundary leg, derived) and intercept `−1.285 ≈ −2 ln D` (T21's TEE constant, derived); mixed-boundary labelings match the ordered fusion-matrix product |
-| v37 | **Toy holography**: fusion-space entropy is a *pure boundary function* — patches with different interiors but equal B carry identical `S = B ln d_τ − 2 ln D` (RT form: min-cut legs × `ln d_τ`); contiguous-arc entanglement saturates O(1) with sector probabilities `p_a = (d_a/D)² = |S_{0a}|²` — the modular S-matrix IS the vacuum entanglement spectrum |
-| v38 | **T·M prefactor resolved**: T22's `T_k = ΔM/ΔS` is a rung *secant*; quoting it at endpoint `M_k` gives 1.120× Hawking, at `M_{k−1}` gives 0.880 (Hawking bracketed), midpoint conventions land ~1.00, and the mean-value mass `M* = 0.893 M_k` gives `1/(8π)` exactly — the 12% gap was an evaluation-point artifact, residual ~0.7% is real discreteness |
-| v39 | **Why N = F_k — record-resonance stationarity**: the horizon count is a *record high* of the lattice coherence `ΦRes(N) = 1 − 2·dist(Nφ, ℤ)`; best-approximant theorem gives `ΦRes(N) ≤ ΦRes(F_k)` for all `N < F_{k+1}` (verified to N = 2583), so records = Fibonacci **exactly**; residual `F_k φ − F_{k+1} = (−1)^{k+1} φ^{−k}` — same family as T29/T31; an extremal principle (not yet a dynamics) that upgrades the last open problem |
-| v40 | **The dynamics — record-latched birth-death**: naive ΦRes-gating FAILS (honest negative — semiconvergent traps outnumber records 20:1 with vanishing deficits; fib-share saturates <1); the fix is the *resolution-normalized* landscape `Q(N) = N·dist(Nφ,ℤ)` — Fibonacci pins to the Markov floor `1/√5`, every non-Fibonacci ≥ 1.75 (**hard gap, never decays**); record-latched dynamics dwells only on rungs and descends `F_{k+1} → F_k → … → F_3` — the S=0 remnant |
-| v41 | **The decoherence mechanism — derived**: the closed edge is a Fibonacci quasicrystal — three-gap theorem gives exactly 2 gap sizes at `N = F_k` (perfect approximant) vs 3 at other N (a seam defect); tight-binding ring shows mean participation **locally maximal at every F_k (7/7)**, band-edge mode spans `~0.8N` at records vs `~3 sites` at traps, and off-record rings carry 4.6 vs 1.8 seam-localized states — off-record edge modes drain each winding; the T35 latching is now computed, not assumed |
-| v42 | **The golden Page curve — quantized peak**: rung cascade emits one quantum `e_k = F_{k−2}·lnφ` per burst (first burst = `1/φ²` = 38% of S₀, front-loaded); `E = min(R,S)` turns over at `F_k = F_K/2` — but the ladder jumps past it: both straddling rungs give `E = S_0/φ²` (golden identity `1−φ^{−1}=φ^{−2}`), so **the Page peak is quantized at 38.2%, flat over two rungs** — the continuum `S_0/2` is unreachable; E → 0 exactly at the `Ω=1` remnant |
-
-## Headline numbers
-
-| check | measured | theory |
-|---|---|---|
-| Eddington deflection factor | 2.04 | 2.00 |
-| capture cross-section `b_crit` | 5.230·M | 3√3·M = 5.196 |
-| evaporation `dM/dt` exponent | −2.00 | −2 |
-| CHSH (complex fiber) | 2.825 | 2√2 = 2.828 |
-| T·M product (midpoint) | 0.0401 | 1/(8π) = 0.0398 |
-| entropy slope per leg | 0.4811 | ln φ = 0.4812 |
-| TEE intercept | −1.285 | −2 ln D = −1.2859 |
-
-## Falsifiable signatures
-
-Numbers the framework commits to, where it differs from standard counts:
-
-| signature | value | vs |
-|---|---|---|
-| entropy constant per golden cell / leg | `ln φ = 0.4812` | `ln 2` (bits) |
-| coefficient of `ln A` correction | **0 (exact)** | `−3/2` (LQG/Cardy) |
-| cell area | `4 ln φ = 1.925 l_p²` | `4 ln 2 = 2.77 l_p²` |
-| TEE per boundary | `−ln D = −0.6428` | model-dependent |
-| burst fraction | `1 − φ^{−1/2} ≈ 21.4%` | continuum Hawking flux |
-| edge central charge | `c = 14/5` → `κ = (14/5)κ₀T` | `(G2)₁` / FQH ν=12/5 |
-| residual oscillation | `±φ^{−2N}`, alternating | smooth corrections |
-
-## Implications
-
-- **The Fibonacci category already exists in a laboratory.** The
-  fractional quantum Hall state at `ν = 12/5` (Read–Rezayi `k=3`) hosts
-  exactly Fibonacci anyons with edge `c = 14/5`. If the horizon edge is
-  this category, the toy's edge data are measurable quantities, not
-  metaphors — the falsifiable row is an experimental target, not a
-  consistency check.
-- **`ln φ` vs `ln 2`** is a sharp discriminator: any microstate count
-  (lattice, holographic, or thermodynamic) that returns entropy per
-  degree of freedom distinguishes golden counting from bit counting.
-- **Zero `ln A` coefficient** survives every audit (v29, v30): the
-  `±φ^{−2N}` residual decays exponentially with alternating sign.
-  A ln-correction measurement on any sufficiently fine count falsifies
-  or supports it.
-- **Holography as counting theorem**: T32's area law + entanglement
-  spectrum `|S_{0a}|²` is a compact model where RT emerges from fusion
-  combinatorics alone — useful as a testbed for entropy-first
-  approaches to quantum gravity.
-
-## Practicality — honest scope
-
-- **What it is**: a self-consistent toy microstate theory + calibrated
-  relativity demos, where every constant in the entropy chain is either
-  standard or *derived in-repo*. Every claim is a runnable script.
-- **What it isn't**: not a theory of quantum gravity. `N = F_k` is an
-  extremal principle, not yet a dynamics; no full BSSN slicing; no
-  S-matrix scattering; the staircase's `1/φ` undershoot is a real
-  structural gap.
-- **What it's good for**: a testbed for microstate-counting methods;
-  a worked example of honest-ledger methodology (tagged theorems,
-  recorded corrections); an educational ray-tracer; a compact set of
-  numbers (table above) that outside microstate counts could be checked
-  against.
-
-## Next steps
-
-1. **Close the dynamics gap**: T34 is an extremal principle — build the
-   relaxation rule (e.g. ΦRes-gradient coarsening on the net) and verify
-   it lands on `F_k`. That would convert the last conditional into a
-   derivation.
-2. **Full Page curve**: v31 computed the remnant; track radiation-vs-
-   remnant entropy through the whole burst cascade (fusion-channel
-   entanglement from v37 gives the machinery).
-3. **Edge interface**: punctured-disk anyon content vs `(G2)₁` edge
-   modes — sharpen the ν=12/5 contact.
-4. **BSSN/S³**: full slicing conditions and Hopf-S³ fiber dynamics —
-   the largest remaining lift.
-
-## Layout
-
-```
-fraymus/model.py     # PHI, ALPHA, FIB, v1–v3 fields, Poisson, curvature
-examples/            # v1–v39 runnable experiments (each → outputs/*.png)
-outputs/             # generated PNGs / GIFs / MP4s
-THEORY.md            # axioms, 34 theorems, std/new/cond/neg ledger
-PAPER.html           # reader's-edition synthesis monograph
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -c "from pathlib import Path; Path('outputs').mkdir(exist_ok=True)"
+python -m examples.v12_schwarzschild
+python -m examples.v42_pagecurve
+python -m examples.v43_evaporation
+python -m examples.v44_dwell
+python -m examples.v44_dwell --edge-preparation
+python -m examples.v45_resize
+python -m examples.v46_reservoir
+python -m examples.v47_collective
+python -m examples.v48_phased_bath
+python -m examples.v49_linewidth
+python -m examples.v49_linewidth --detuning-scan
+python -m examples.v50_elastic_ring
+python -m examples.v51_relaxed_ring
+python -m examples.v52_growth_front
+python -m examples.v53_live_geometry
+python -m examples.v54_site_loss
+python -m examples.v55_trap_trace
+python -m examples.v55_fixed_time
+python -m examples.v56_bounded_hopping
+python -m examples.v57_timed_relaxation
+python -m examples.v58_finite_thermalization
+python -m examples.v59_reset_sweep
+python -m examples.v60_wide_windows
 ```
 
-## Usage
+Set Matplotlib's `MPLBACKEND` environment variable to `Agg` on a headless
+machine. Examples reuse fixed filenames under `outputs/`. To preserve
+archived renders, run from a fresh directory with its own `outputs/`
+and the repository root on `PYTHONPATH`.
 
-```bash
-pip install -r requirements.txt
-python -m examples.v39_record_resonance    # from repo root
-```
+## Verified baseline
 
-Scripts save to `outputs/` (use `MPLBACKEND=Agg` headless).
-GIFs → MP4: `ffmpeg -i in.gif -pix_fmt yuv420p out.mp4`.
+| Experiment | What the current implementation checks |
+| --- | --- |
+| `v3_quantized`, `v4_poisson` | Curvature uses the unmixed second derivatives. On the torus the Poisson solve removes the mean density and sets the mean potential to zero. Gaussian density wraps with the box period when supplied. |
+| `v5_dynamics`, `v6_jeans` | The particle experiments step through periodic fields and save complete snapshots before drawing. Repeating or reordering a frame leaves the integration unchanged. |
+| `v12_schwarzschild` | The launch correction uses each ray's actual starting radius. A refined bracket at infinity contains the analytic critical impact parameter `3 sqrt(3) M` at time steps 0.03 and 0.015. |
+| `v26_tee`, `v27_golden_thermo`, `v30_ensemble`, `v31_remnant` | The vacuum count uses `F_(N-1)` for `N >= 2`. The large-`N` intercept is `-2 ln D`, with `D^2 = phi + 2`. The mass ladder uses the area calibration `A_cell = 4 ln phi`. |
+| `v37_holography`, `v38_tm_prefactor` | The cut-sector weights approach `d_a^2/D^2` when both arcs grow. The `1/(8 pi)` secant product for the smooth entropy holds at the arithmetic mean mass. |
+| `v42_pagecurve` | At initial rung `K=20`, the exact counts give envelope values of **38.212%** and **38.172%** of the initial entropy at the two rungs near turnover. They approach `1/phi^2` as the initial rung grows. The two-cell remnant has one vacuum state and exactly zero remaining entropy. |
+| `v43_evaporation` | Three coherent, charge-neutral radiation modes supply the missing capacity. All 6,765 vacuum basis paths at 21 initial anyons preserve charge and decode from radiation. A rank-3 entangled reference recovers with unit fidelity to numerical precision. The Haar mean peaks at **39.193%** at 21 anyons and **38.197%** at 46,368 anyons on the prescribed ladder. |
+| `v44_dwell` | All sizes in four windows evolve under the same growth and local-loss rules. None of the four Fibonacci centers passed the predeclared 5% dwell advantage at either time step. The exploratory band-edge preparation also missed the threshold. |
+| `v45_resize` | Births and deletions carry the conditioned wavefunction into the next size. All six golden-angle dwell-ratio estimates are below parity with the slower immediate neighbor. No window clears the 5% criterion. The 233-site dwell estimate at step 0.4 is 0.835 times the slower neighbor, with a 95% interval of 0.694–0.988. |
+| `v46_reservoir` | A local insertion-bond interaction gives growth and loss rates through reservoir spectral weights and Fermi factors. The one-bath calculation recovers grand canonical equilibrium. The driven two-bath model misses the Fibonacci selection criterion at both widths, including the energy-resolved check without forced thermalization. |
+| `v47_collective` | A common reservoir couples coherently to every old site at the same total strength as v46. Under the same controls, neither the coherent coupling nor the site-resolved control yields a Fibonacci occupancy or dwell peak. The coherent stationary mode follows the upper boundary when the 233-site window is widened. |
+| `v48_phased_bath` | Fixed spatial windings of one and two turns redistribute the coherent transition weights. Neither winding produces a Fibonacci occupancy or dwell peak at either reservoir width, with the v46 controls held fixed. |
+| `v49_linewidth` | Five narrower widths and two fixed detuning controls give 0/25 complete settings passing. A separate 25-point common-detuning scan finds dominant resolved lines in 14 golden target cases. None of those cases passes both local criteria, and no shared offset selects all three target sizes. |
+| `v50_elastic_ring` | A nearest-neighbor spring favors the rotation's convergent sizes in equilibrium over sizes 32–420. The thermalized driven sweep misses the joint criterion. At stiffness 0.4 and half-width 0.36, the state-by-state follow-up clears it at 89, 233, and 377 in five- and nine-size windows. Both geometry controls miss it. |
+| `v51_relaxed_ring` | The free ring relaxes to equal spacing and loses the Fibonacci peaks. Anchors as stiff as the bond springs retain all six golden equilibrium peaks. The driven state-by-state check passes at 89, 233, and 377 at anchor-to-spring ratio 100 and half-width 0.36, and in the rigid baseline. The 17-size thermalized sweep misses the joint criterion. |
+| `v52_growth_front` | Repulsive deposition generates a stable 139.679-degree divergence in one branch without site anchors. No autonomous setting gives more than one Fibonacci equilibrium peak across sizes 32–420. No driven setting favors all three tested Fibonacci sizes by the joint criterion. A local peak survives at 377 in the nine-size check. |
+| `v53_live_geometry` | Carrying geometry through growth and loss makes the 377-site dwell advantage depend on the order of the jumps. After four return cycles at half-width 0.36, the running front gives dwell ratios of 0.888 for growth first and 1.070 for loss first, compared with 1.416 on the frozen chain. Short paired walks also spend less time at 377 on average. |
+| `v54_site_loss` | The bath gives each possible deleted site a different loss rate. Over the last 64 of 128 jumps, the all-site model spends more time at 377 than either baseline at both widths. Rare, long waits at neighboring sizes dominate the mean dwell, and the joint 5% peak criterion is missed. |
+| `v55_trap_trace`, `v55_fixed_time` | In the two replayed long waits, a birth creates a very short bond and a deep ground state. Reservoir occupation suppresses escape from that state. Over a common time horizon the primary all-site model misses the joint 5% peak criterion at both widths. |
+| `v56_bounded_hopping` | Normalized exponential hopping caps each bond and reduces the two replayed mean waits to 184 and 128. The primary fixed-time comparisons still miss the joint criterion at 377 under both bath widths. |
+| `v57_timed_relaxation` | Continuous spring motion during bath waits reduces elastic energy. At half-width 0.36 the primary all-site model has a late 377 occupancy ratio of 1.062 and a restricted dwell ratio of 0.954. No late comparison clears the joint 5% threshold. |
+| `v58_finite_thermalization` | State-carried excitation populations give a late point pass at 377 for the narrow bath with no internal resets. Both intervals cross the threshold, and control groups also give isolated passes. A mean reset time of 1,000 gives no late primary pass. |
+| `v59_reset_sweep` | With 32 fresh seeds per condition, the original narrow-bath, no-reset peak fails to reproduce. Its late occupancy and restricted dwell ratios are 0.699 and 1.064. None of the five reset rates passes the joint threshold at either width on the primary front. |
+| `v60_wide_windows` | The same balanced sweep in 33-size windows with off-center starts yields no shared peak at 89, 233, and 377. One 89-site result clears the point cutoff from both sides with a wide interval. No primary condition gives a 377-site point peak. |
 
-## Honest caveats
+The vacuum entropy here is the log of a Hilbert-space dimension. The
+`v42` curve uses the prescribed envelope `min(transferred, remaining)`
+on an assumed ladder. `v43` builds a radiation state in a
+charge-preserving path-register model and evaluates the ordinary
+reduced-state entropy with the cut charge retained. Its terminal
+encoder assumes access to three orthogonal wave packets. The near-half
+cut of the same vacuum Hilbert space approaches 50%, so the 38.2%
+limit depends on the prescribed Fibonacci sampling schedule.
 
-- Newtonian-limit gravity on a torus for v4–v6; toy lapse for v9–v11;
-  calibrated isotropic Schwarzschild only for v12–v13.
-- "Quantum gravity" language is aspirational — the machinery (compact
-  dimensions, charge quantization, Gauss–Bonnet, geodesics, Hopf bundle,
-  fusion categories) is real; the ontological claim is not.
-- Every audit result is kept in the record — including the two that
-  forced corrections (v29 demotion, v35 negative) and the bookkeeping
-  fix (v38). Read the ledger before the headlines.
+See the [v43 model and benchmark](THEORY.md#v43-charge-preserving-evaporation)
+for the local encoding rule, recovery checks, and entropy convention.
+The [v44 dwell test](THEORY.md#v44-open-ring-dwell-test) records the
+protocol, controls, and negative result. Its measured rates do not
+support replacing the prescribed v43 ladder with this dynamics.
+The [v45 carry test](THEORY.md#v45-state-through-size-changes) compares
+state-preserving jumps with an exact reset calculation under the
+same bath. It records the conditioned deletion rule, uncertainty,
+and the difference between relative selection and absolute dwell.
+The [v46 reservoir test](THEORY.md#v46-reservoir-derived-size-transitions)
+specifies a weak-coupling interaction and derives both directions of
+each size transition. Its steady state favors the lower boundaries
+of the driven windows. Its results apply to the tested contact
+operator and reservoirs.
+The [v47 collective test](THEORY.md#v47-collective-insertion-coupling)
+keeps those reservoirs and changes the spatial coupling. At the
+233-to-234 link, coherence narrows the RMS internal energy mismatch
+to 0.0358, compared with 0.4925 for the local bond and 0.4112 for
+the site-resolved control. None of these couplings establishes the
+Fibonacci ladder.
+The [v48 phase test](THEORY.md#v48-spatial-phase-in-the-collective-bath)
+holds the bath and geometry protocol fixed and changes the phase
+across the old sites. At the 233-to-234 link, one winding
+redistributes about 64% of the normalized squared-amplitude weight
+between energy-state pairs. The 233-site occupancy ratio changes
+from 0.988463 to 0.988459 at the narrow width.
+The [v49 linewidth test](THEORY.md#v49-linewidth-and-transition-resolution)
+distinguishes a dominant, isolated transition from a narrow band
+fed mostly by Lorentzian tails. The size-blind detuning scan
+finds off-target peaks and occasional target peaks, with no
+shared setting favoring all three Fibonacci sizes.
+The [v50 spring model](THEORY.md#v50-elastic-free-energy-of-rotation-rings)
+uses the same nearest-neighbor spring at every size. In equilibrium,
+the golden and alternate rotations peak at their own continued-fraction
+denominators. The mechanism assumes a constrained rotation and a
+circumference proportional to the number of sites.
+The [v51 relaxation test](THEORY.md#v51-finite-anchoring-and-elastic-relaxation)
+lets sites move against finite anchors, recomputes the hopping and bath
+phase from the relaxed positions, and checks the released and rigid
+limits against the same selection protocol.
+The [v52 growth-front test](THEORY.md#v52-repulsive-growth-front-with-free-ring-relaxation)
+generates deposition angles from repulsion and lets the ring's springs
+move every site between births. It tracks the angle the front generates
+and tests the size preference of the resulting ring snapshots separately.
+The [v53 geometry-memory test](THEORY.md#v53-carry-the-geometry-through-growth-and-loss)
+carries the surviving coordinates through births and deletions. It tests
+matched return cycles and compares finite bath-driven trajectories with
+the frozen v52 chain.
+The [v54 site-loss test](THEORY.md#v54-site-resolved-bath-loss-on-long-walks)
+uses the bath spectrum to assign a loss rate to each candidate site.
+It compares 128-jump walks with those using the newest-site rule and
+the frozen size chain. Use `--workers` to run independent walks in
+parallel.
+The [v55 replay and fixed-time test](THEORY.md#v55-trap-replay-and-fixed-time-walks)
+checks the v54 long waits directly, then compares new walks on the same
+elapsed-time interval. The replay reads `outputs/fraymus_v54_site_loss.json`
+by default. Use `--v54-data` to point it at an archived run.
+The [v56 bounded-hopping test](THEORY.md#v56-bounded-gap-hopping)
+replays the same traps with exponential gap hopping. It keeps the
+mean hopping and repeats the elapsed-time comparison with v55's
+controls. The CLI accepts `replay` or `fixed-time` to run just one
+part of the experiment.
+The [v57 between-jump relaxation test](THEORY.md#v57-spring-relaxation-during-bath-waits)
+allows the springs to relax during the time between bath events.
+It reads `outputs/fraymus_v56_fixed_time.json` for the frozen
+control. Use `--v56-data` to point it at an archived comparison.
+The [v58 finite thermalization test](THEORY.md#v58-finite-internal-thermalization)
+carries an excitation through each resize. It compares no internal
+resets with a finite canonical reset clock and uses the archived v56
+walks as the instantaneous-thermalization comparison. The same
+`--v56-data` option selects the archive.
+The [v59 balanced reset sweep](THEORY.md#v59-reset-rate-sweep-with-balanced-controls)
+uses 32 fresh seeds per geometry and condition. It sweeps five
+reset rates with all-site loss and checks the two endpoints with
+newest-site loss. The runner writes the paths incrementally.
+The [v60 wide-window test](THEORY.md#v60-wider-windows-with-off-center-starts)
+repeats the balanced sweep around 89, 233, and 377. It starts
+half the paths below each center and half above, and counts
+which target and off-target comparisons have enough observations.
+
+## Research directions
+
+- **Ladder selection.** The resonance records are Fibonacci counts.
+  `v40` assumes these states in the latched chain, and `v41` measures
+  eigenmode participation on a closed ring. `v44` tests one local bath
+  model over all counts in each window. `v45` retains the state
+  across jumps and still finds no robust selection. `v46` tests one
+  explicit insertion-bond coupling with energy-resolved reservoir
+  rates; `v47` tests an equal-phase full-ring coupling at matched
+  strength. `v48` tests two fixed spatial windings, and `v49`
+  resolves individual transition lines without finding robust
+  selection. `v50` finds equilibrium and driven selection with
+  an imposed elastic constraint. `v51` shows that the driven
+  result survives strong finite anchors. `v52` finds a near-golden
+  angle in anchor-free growth and misses the joint size criterion.
+  `v53` shows that the isolated 377-site peak depends on the resize
+  history. `v54` finds elevated occupancy at 377 with site-specific
+  loss and a mean dwell comparison sensitive to long waits.
+  `v55` traces the long waits to short-bond hopping and bath
+  occupation and misses the fixed-time peak criterion.
+  `v56` removes the two replayed stalls with bounded hopping
+  and finds no joint peak in the primary fixed-time runs. `v57`
+  adds spring motion during the waits and also misses the late
+  joint threshold. `v58` finds a narrow-bath point pass when
+  excitation states carry through resizes without internal resets,
+  with broad uncertainty and isolated passes in controls. `v59`
+  does not reproduce the peak in a larger balanced sweep. `v60`
+  finds no shared peak in wider windows started away from the
+  three target sizes.
+  Dynamical selection during evaporation remains open.
+- **Geometry and entropy.** The exact boundary count follows from
+  Fibonacci fusion. An independent map from geometric area to the
+  boundary Hilbert space would test the physical area law.
+- **Benchmarks and assumptions.** The Schwarzschild experiment validates
+  the ray tracer for the specified metric. The reduced gravity and
+  thermodynamic examples each state the equations they impose.
+
+## Repository map
+
+- [fraymus/](fraymus/) contains the shared field, periodic numerical, and exact counting routines.
+- [examples/](examples/) contains the versioned experiments and visualizations.
+- [tests/](tests/) contains numerical regressions, exact entropy checks, and charge and recovery tests.
+- [THEORY.md](THEORY.md) and [PAPER.html](PAPER.html) describe the research arc and preserve its negative results.

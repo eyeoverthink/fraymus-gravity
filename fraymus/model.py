@@ -72,27 +72,39 @@ def k2_grid(n, dx):
 
 
 def make_rho(X, Y, positions, sigma=0.55, L=None):
-    """Gaussian matter density from a (N,2) array of positions."""
-    if L is None:
-        L = X.max() - X.min()
-    rho = np.zeros_like(X)
+    """Deposit Gaussian sources, using minimum-image distances if L is given."""
+    rho = np.zeros_like(X, dtype=float)
     for x, y in positions:
-        rho += np.exp(-(((X - x) ** 2 + (Y - y) ** 2) / (2 * sigma**2)))
+        offset_x, offset_y = X - x, Y - y
+        if L is not None:
+            offset_x = np.remainder(offset_x + L / 2, L) - L / 2
+            offset_y = np.remainder(offset_y + L / 2, L) - L / 2
+        rho += np.exp(-(offset_x**2 + offset_y**2) / (2 * sigma**2))
     return rho
 
 
 def solve_poisson(rho, K2, kappa=1.0):
-    """Solve lap u = kappa*rho on a periodic grid, zero-mode removed."""
-    u = np.real(np.fft.ifft2(-np.fft.fft2(rho) / K2))
-    return kappa * u
+    """Solve lap u = kappa * (rho - mean(rho)) with mean(u) = 0."""
+    rho_hat = np.fft.fft2(rho)
+    rho_hat[0, 0] = 0
+    return kappa * np.fft.ifft2(-rho_hat / K2).real
 
 
-def curvature(u, dg):
-    """Gaussian curvature of ds^2 = e^{2u}(dx^2+dy^2):  K = -e^{-2u} lap u."""
-    uy, ux = np.gradient(u, dg)
-    uxx, _ = np.gradient(ux, dg)
-    _, uyy = np.gradient(uy, dg)
-    return -np.exp(-2 * u) * (uxx + uyy)
+def periodic_gradient(field, dg):
+    """Return (dy, dx) central differences with periodic boundaries."""
+    return tuple((np.roll(field, -1, axis=axis) - np.roll(field, 1, axis=axis)) / (2 * dg)
+                 for axis in (0, 1))
+
+
+def curvature(u, dg, *, periodic=False):
+    """Gaussian curvature of ds^2 = e^{2u}(dx^2+dy^2), with optional periodic edges."""
+    if periodic:
+        laplacian = (np.roll(u, 1, axis=0) + np.roll(u, -1, axis=0)
+                     + np.roll(u, 1, axis=1) + np.roll(u, -1, axis=1) - 4 * u) / dg**2
+    else:
+        uy, ux = np.gradient(u, dg)
+        laplacian = np.gradient(ux, dg, axis=1) + np.gradient(uy, dg, axis=0)
+    return -np.exp(-2 * u) * laplacian
 
 
 def bilinear(field, pos, dg, L):

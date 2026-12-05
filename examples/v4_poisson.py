@@ -2,7 +2,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
-from fraymus import ALPHA, k2_grid, solve_poisson, curvature
+from fraymus import ALPHA, k2_grid, make_rho, solve_poisson, curvature
 
 N, L = 256, 20.0
 g = np.linspace(-L / 2, L / 2, N, endpoint=False)
@@ -12,14 +12,12 @@ N_MASS, SIGMA, C, KAPPA = 55, 0.55, 2.6, 0.9
 K2 = k2_grid(N, dg)
 
 
-def make_rho(w):
-    rho = np.zeros_like(X)
-    for n in range(1, N_MASS + 1):
-        r = C * np.sqrt(n)
-        a = n * ALPHA + w
-        rho += np.exp(-(((X - r * np.cos(a)) ** 2
-                         + (Y - r * np.sin(a)) ** 2) / (2 * SIGMA**2)))
-    return rho
+def spiral_density(w):
+    indices = np.arange(1, N_MASS + 1)
+    radii = C * np.sqrt(indices)
+    angles = indices * ALPHA + w
+    positions = np.column_stack((radii * np.cos(angles), radii * np.sin(angles)))
+    return make_rho(X, Y, positions, SIGMA, L=L)
 
 
 def solve(rho):
@@ -27,9 +25,9 @@ def solve(rho):
     return u * KAPPA / np.max(np.abs(u))
 
 
-rho0 = make_rho(0.0)
+rho0 = spiral_density(0.0)
 u0 = solve(rho0)
-K0 = curvature(u0, dg)
+K0 = curvature(u0, dg, periodic=True)
 gb = np.sum(K0 * np.exp(2 * u0)) * dg * dg
 print(f"Gauss-Bonnet: int(K dA) = {gb:.4f} (torus: ~0)")
 
@@ -61,10 +59,10 @@ NF = 72
 
 def update(i):
     wv = ALPHA * i / NF
-    u = solve(make_rho(wv))
-    Kv = curvature(u, dg)
+    u = solve(spiral_density(wv))
+    Kv = curvature(u, dg, periodic=True)
     ap.clear(); ak.clear()
-    ap.contourf(X, Y, u, 40, cmap='viridis', vmin=-KAPPA, vmax=0)
+    ap.contourf(X, Y, u, 40, cmap='viridis', vmin=-KAPPA, vmax=KAPPA)
     ap.set_title(f"u — spiral dragged by w={wv:.2f}")
     ap.set_aspect('equal'); ap.axis('off')
     ak.contourf(X, Y, Kv, 40, cmap='RdBu_r', vmin=-kl2, vmax=kl2)

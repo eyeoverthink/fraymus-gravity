@@ -32,6 +32,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+from fraymus.entropy import vacuum_entropies
 from fraymus.model import PHI
 
 def logsumexp(x):
@@ -43,19 +44,19 @@ c = np.sqrt(LNP / (4 * np.pi))
 A_CELL = 4 * LNP
 
 # ---- 1) divergence: summand vs N for several beta ------------------------
-N = np.arange(1, 60000)
-lnF = N * LNP - np.log(np.sqrt(5))
+N = np.arange(2, 60000)
+lnF = np.fromiter(vacuum_entropies(60000), dtype=float, count=len(N))
 M = c * np.sqrt(N)
 print("summand aN - beta*c*sqrt(N) at N = 10^4, 5x10^4:")
 for b in [0.5, 1.0, 2.0, 5.0]:
     g = lnF - b * M
-    print(f"  beta={b}:  g(1e4)={g[9999]:8.1f}  g(5e4)={g[49999]:8.1f}"
+    print(f"  beta={b}:  g(1e4)={g[10000 - N[0]]:8.1f}  g(5e4)={g[50000 - N[0]]:8.1f}"
           f"  -> rising at large N: diverges")
 
 # ---- 2) boxed ensemble: weight concentrates on boundary layer ------------
 Nmax = 5000
-Nn = np.arange(1, Nmax + 1)
-lnFn = Nn * LNP - np.log(np.sqrt(5))
+Nn = N[:Nmax - 1]
+lnFn = lnF[:Nmax - 1]
 Mn = c * np.sqrt(Nn)
 b = 1.0
 g = lnFn - b * Mn
@@ -77,8 +78,8 @@ p_box, Nmax_box, width90_box = p.copy(), Nmax, width90
 # ---- 3) ln-A coefficient in the boxed ensemble vs cutoff -----------------
 S_v, A_v = [], []
 for Nmax in np.arange(2000, 30001, 2000):
-    Nn = np.arange(1, Nmax + 1)
-    g = Nn * LNP - np.log(np.sqrt(5)) - b * c * np.sqrt(Nn)
+    Nn = N[:Nmax - 1]
+    g = lnF[:Nmax - 1] - b * c * np.sqrt(Nn)
     lz = logsumexp(g)
     p = np.exp(g - lz)
     S_v.append(lz + b * (p * c * np.sqrt(Nn)).sum())
@@ -102,7 +103,7 @@ axa.set(xlabel='N', ylabel='aN - beta c sqrt(N)  (shifted)',
 axa.legend(ncol=4); axa.grid(alpha=0.3)
 
 axb = fig.add_subplot(gs[1, 0])
-axb.plot(np.arange(1, Nmax_box + 1), np.log10(np.maximum(p_box, 1e-300)),
+axb.plot(np.arange(2, Nmax_box + 1), np.log10(np.maximum(p_box, 1e-300)),
          color='darkviolet')
 axb.axvline(Nmax_box - width90_box, color='r', ls='--',
             label=f'top {width90_box} states = 90% of Z')
@@ -116,8 +117,8 @@ axc.plot(np.log(A_v), S_v - A_v / 4, 'o', color='teal')
 xx = np.log(A_v)
 axc.plot(xx, fit[0] * xx + fit[1], 'r-', lw=2,
          label=f'slope = {fit[0]:+.3f}')
-axc.axhline(-np.log(np.sqrt(5)), color='gray', ls=':',
-            label='-ln sqrt5 (microcanonical)')
+axc.axhline(-np.log(PHI + 2), color='gray', ls=':',
+            label='-2 ln D (vacuum count)')
 axc.set(xlabel='ln A', ylabel='S - A/4',
         title='C) boxed ensemble still gives ~0 ln-A term')
 axc.legend(fontsize=8); axc.grid(alpha=0.3)

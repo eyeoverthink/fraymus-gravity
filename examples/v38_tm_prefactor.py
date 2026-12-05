@@ -18,8 +18,9 @@ Since S = A/4 - 2 ln D is a smooth curve in the continuum limit
 where secant = tangent:  M* = dS/(8 pi dM) = 0.8931 M_k, between the
 geometric (0.887) and entropy-midpoint (0.899) prescriptions — so ANY
 reasonable midpoint convention lands within ~1% of Hawking.  The 12%
-was an evaluation-point artifact, not a physics discrepancy; the
-residual ~0.7% is a genuine lattice discreteness correction.
+was an evaluation-point artifact. For the smooth entropy
+S = 4 pi M^2 - 2 ln D, M* is precisely the arithmetic mean mass.
+The residual ~0.7% compares other choices of evaluation mass.
 """
 import numpy as np
 import matplotlib.pyplot as plt
@@ -45,7 +46,7 @@ conventions = {
     'endpoint M_{k-1}': M[:-1],
     'geometric mean': np.sqrt(M[1:] * M[:-1]),
     'entropy midpoint': np.sqrt((F[k[1:]] + F[k[1:] - 1]) / 2 * LNP / (4 * np.pi)),
-    'mean-value M*': dS / (8 * np.pi * dM),
+    'mean-value M*': (M[1:] + M[:-1]) / 2,
 }
 print("T*M evaluated at different mass conventions:")
 for name, mvec in conventions.items():
@@ -104,8 +105,8 @@ axt.text(0, 1,
          "S = A/4 - 2 ln D is smooth -> the MVT\n"
          "point M* = ΔS/(8π ΔM) = 0.893 M_k exists\n"
          "in every rung.  Midpoint conventions\n"
-         "bracket it to <1%.  Residual ~0.7% =\n"
-         "genuine discreteness correction.\n\n"
+         "bracket it to <1%. The differences measure\n"
+         "the choice of evaluation mass.\n\n"
          "Open problem 8 closes as bookkeeping.",
          fontsize=9.5, family='monospace', va='top', transform=axt.transAxes)
 
